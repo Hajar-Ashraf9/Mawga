@@ -145,13 +145,21 @@ export default function Cart() {
         walletMobile:
           checkout.paymentMethod === "wallet" ? checkout.walletMobile.trim() : "",
         paymentProof:
-          checkout.paymentMethod === "wallet" ? checkout.paymentProof : "",
+          checkout.paymentMethod === "wallet" ? Boolean(checkout.paymentProof) : false,
         paymentStatus:
           checkout.paymentMethod === "cash"
             ? "pending"
             : "pending_verification",
       });
       setCompletedOrder(order);
+      setCheckout((current) => ({
+        ...current,
+        cardHolderName: "",
+        cardNumber: "",
+        cardExpiry: "",
+        cardCvv: "",
+        paymentProof: "",
+      }));
       dispatch(clearCart());
     } catch {
       setError(copy.saveError);
