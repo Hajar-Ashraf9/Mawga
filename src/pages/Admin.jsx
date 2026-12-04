@@ -1,6 +1,15 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import {
+  XAxis,
+  YAxis,
+  CartesianGrid,
+  Tooltip,
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+} from "recharts";
 import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
 import { translations } from "../data/translations";
 import { logoutAdmin } from "../store/authSlice";
@@ -73,7 +82,7 @@ export default function Admin() {
 
   const logout = () => {
     dispatch(logoutAdmin());
-    navigate("/admin/login", { replace: true });
+    navigate("/", { replace: true });
   };
 
   const openAdd = () => {
@@ -195,6 +204,69 @@ export default function Admin() {
   const formatPrice = (price) =>
     lang === "ar" ? `${price} ج.م` : `${price} EGP`;
 
+  const calculateStats = () => {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+    const oneWeekAgo = now.getTime() - 7 * 24 * 60 * 60 * 1000;
+    const oneMonthAgo = now.getTime() - 30 * 24 * 60 * 60 * 1000;
+
+    return orders.reduce(
+      (acc, order) => {
+        if (order.paymentStatus !== "verified") return acc;
+
+        const orderTime = new Date(order.createdAt).getTime();
+        const amount = Number(order.total) || 0;
+
+        if (orderTime >= today) {
+          acc.today += amount;
+        }
+        if (orderTime >= oneWeekAgo) {
+          acc.week += amount;
+        }
+        if (orderTime >= oneMonthAgo) {
+          acc.month += amount;
+        }
+        return acc;
+      },
+      { today: 0, week: 0, month: 0 }
+    );
+  };
+
+  const stats = calculateStats();
+
+  const getChartData = () => {
+    const last7Days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date();
+      d.setDate(d.getDate() - i);
+      d.setHours(0, 0, 0, 0);
+      last7Days.push({
+        timestamp: d.getTime(),
+        date: d.toLocaleDateString(lang === "ar" ? "ar-EG" : "en-EG", {
+          day: "numeric",
+          month: "short",
+        }),
+        amount: 0,
+      });
+    }
+
+    orders.forEach((order) => {
+      if (order.paymentStatus !== "verified") return;
+      const orderDate = new Date(order.createdAt);
+      orderDate.setHours(0, 0, 0, 0);
+      const orderTimestamp = orderDate.getTime();
+
+      const dayData = last7Days.find((d) => d.timestamp === orderTimestamp);
+      if (dayData) {
+        dayData.amount += Number(order.total) || 0;
+      }
+    });
+
+    return last7Days;
+  };
+
+  const chartData = getChartData();
+
   const formatDate = (createdAt) =>
     new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-EG", {
       dateStyle: "medium",
@@ -253,6 +325,83 @@ export default function Admin() {
             {copy.logout}
           </button>
         </header>
+
+        <section className="mt-8 grid gap-4 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#C9DAEE] bg-white p-6 transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636]">
+            <p className="text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+              {copy.todaySales}
+            </p>
+            <p className="mt-2 font-heading text-3xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+              {formatPrice(stats.today)}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#C9DAEE] bg-white p-6 transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636]">
+            <p className="text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+              {copy.weekSales}
+            </p>
+            <p className="mt-2 font-heading text-3xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+              {formatPrice(stats.week)}
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#C9DAEE] bg-white p-6 transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636]">
+            <p className="text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+              {copy.monthSales}
+            </p>
+            <p className="mt-2 font-heading text-3xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+              {formatPrice(stats.month)}
+            </p>
+          </div>
+        </section>
+
+        <section className="mt-8 rounded-2xl border border-[#C9DAEE] bg-white p-6 transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636]">
+          <h2 className="mb-6 font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            {lang === "ar" ? "تحليل مبيعات آخر 7 أيام" : "Sales Analysis (Last 7 Days)"}
+          </h2>
+          <div className="h-72 w-full" dir="ltr">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData}>
+                <defs>
+                  <linearGradient id="colorAmount" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#6BC7F8" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#6BC7F8" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#C9DAEE" opacity={0.5} />
+                <XAxis
+                  dataKey="date"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#4A5F85", fontSize: 12 }}
+                  dy={10}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#4A5F85", fontSize: 12 }}
+                  tickFormatter={(value) => (value >= 1000 ? `${value / 1000}k` : value)}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "#F7FAFF",
+                    border: "1px solid #C9DAEE",
+                    borderRadius: "12px",
+                    color: "#000438",
+                  }}
+                  itemStyle={{ color: "#1F6FB5", fontWeight: "bold" }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="amount"
+                  name={lang === "ar" ? "المبيعات" : "Sales"}
+                  stroke="#1F6FB5"
+                  strokeWidth={3}
+                  fillOpacity={1}
+                  fill="url(#colorAmount)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
 
         <section className="mt-8 rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">

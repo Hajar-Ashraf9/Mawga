@@ -313,6 +313,11 @@ export const translations = {
       todaySales: "مبيعات اليوم",
       weekSales: "مبيعات الأسبوع",
       monthSales: "مبيعات الشهر",
+      tabs: {
+        overview: "نظرة عامة",
+        orders: "الطلبات",
+        menu: "المنيو",
+      },
     },
     visit: {
       eyebrow: "زورنا",
@@ -704,6 +709,11 @@ export const translations = {
       todaySales: "Today's Sales",
       weekSales: "Weekly Sales",
       monthSales: "Monthly Sales",
+      tabs: {
+        overview: "Overview",
+        orders: "Orders",
+        menu: "Menu",
+      },
     },
     visit: {
       eyebrow: "Visit Us",

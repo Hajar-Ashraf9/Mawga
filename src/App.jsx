@@ -11,6 +11,7 @@ import Reservation from "./pages/Reservation";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
+import Admin from "./pages/Admin";
 
 export default function App() {
   const mode = useSelector((state) => state.theme.mode);
@@ -43,6 +44,7 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
+        {import.meta.env.DEV && <Route path="/admin" element={<Admin />} />}
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
