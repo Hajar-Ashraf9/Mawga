@@ -2,7 +2,6 @@ import { useSelector } from "react-redux";
 import { FiClock, FiMapPin, FiPhone } from "react-icons/fi";
 import { FaWhatsapp } from "react-icons/fa";
 import { translations } from "../data/translations";
-import VisitUs from "../components/VisitUs";
 import terraceImg from "../assets/mawga-terrace.png";
 import Reveal from "../components/Reveal";
 
@@ -18,15 +17,15 @@ export default function Contact() {
     contact.mapQuery
   )}`;
   const cardClass =
-    "card-lift animate-fade-up rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] p-6 text-start shadow-sm dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-7";
+    "card-lift animate-fade-up flex h-full min-h-[250px] flex-col rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] p-6 text-start shadow-[0_12px_30px_rgba(10,26,107,0.08)] dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-7";
   const iconClass =
     "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C9DAEE] bg-[#E3EEFA] text-xl text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#0C1636] dark:text-[#6BC7F8]";
   const linkClass =
-    "mt-5 inline-flex rounded-full bg-[#6BC7F8] px-5 py-2.5 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF]";
+    "mt-auto self-start inline-flex min-h-11 items-center justify-center rounded-full bg-[#6BC7F8] px-5 py-2.5 text-center text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF]";
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#050B24] pt-14 pb-12 sm:pt-20 sm:pb-16">
+      <section className="relative flex min-h-[155px] items-center overflow-hidden bg-[#050B24] py-8 sm:min-h-[185px] sm:py-10">
         <img
           src={terraceImg}
           alt=""
@@ -47,8 +46,8 @@ export default function Contact() {
         </Reveal>
       </section>
 
-      <section className="border-y border-[#C9DAEE] bg-[#E3EEFA] py-14 transition-colors duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:py-20">
-        <div className="mx-auto grid max-w-5xl gap-6 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+      <section className="border-y border-[#C9DAEE] bg-[#F7FAFF] py-14 transition-colors duration-300 dark:border-[#1C2B55] dark:bg-[#050B24] sm:pt-28 sm:pb-20">
+        <div className="mx-auto grid max-w-[1000px] gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <Reveal as="article" className={cardClass}>
             <span className={iconClass}><FiPhone aria-hidden="true" /></span>
             <h2 className="mt-4 font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF]">{contact.callTitle}</h2>
@@ -75,7 +74,6 @@ export default function Contact() {
           </Reveal>
         </div>
       </section>
-      <VisitUs />
     </>
   );
 }

@@ -241,7 +241,7 @@ export default function Cart() {
                 href={buildWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] ${focusRing}`}
+                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
               >
                 {copy.whatsappOrder}
               </a>
@@ -253,7 +253,7 @@ export default function Cart() {
               </p>
               <Link
                 to="/menu"
-                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] ${focusRing}`}
+                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
               >
                 {copy.browseMenu}
               </Link>
@@ -594,7 +594,7 @@ export default function Cart() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] ${focusRing}`}
+                  className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
                 >
                   {submitting ? copy.loading : copy.submitOrder}
                 </button>

@@ -1,19 +1,39 @@
-import React from 'react';
-import { FiPlus, FiEdit2, FiTrash2 } from 'react-icons/fi';
+import { useMemo, useState } from "react";
+import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
 
-export default function MenuTab({ 
-  items, 
-  loading, 
-  copy, 
-  lang, 
-  toggleAvailable, 
-  openEdit, 
-  removeDish, 
+export default function MenuTab({
+  items,
+  loading,
+  copy,
+  lang,
+  toggleAvailable,
+  openEdit,
+  removeDish,
   openAdd,
-  focusRing 
+  focusRing,
 }) {
+  const [search, setSearch] = useState("");
+  const [categoryFilter, setCategoryFilter] = useState("all");
+  const filteredItems = useMemo(() => {
+    const term = search.trim().toLowerCase();
+    return items.filter((item) => {
+      const matchesCategory =
+        categoryFilter === "all" || item.category === categoryFilter;
+      const searchable = [
+        item.nameAr,
+        item.nameEn,
+        item.descriptionAr,
+        item.descriptionEn,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+      return matchesCategory && (!term || searchable.includes(term));
+    });
+  }, [items, search, categoryFilter]);
+
   return (
-    <div className="rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6 animate-in fade-in duration-500">
+    <section className="mt-8 rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6">
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
           {copy.menuTitle}
@@ -21,11 +41,37 @@ export default function MenuTab({
         <button
           type="button"
           onClick={openAdd}
-          className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#6BC7F8] px-5 py-2.5 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-white dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] ${focusRing}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#6BC7F8] px-5 py-2.5 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
         >
           <FiPlus aria-hidden="true" />
           {copy.addDish}
         </button>
+      </div>
+
+      <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]" role="search">
+        <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+          {copy.searchDishes}
+          <input
+            type="search"
+            value={search}
+            onChange={(event) => setSearch(event.target.value)}
+            placeholder={copy.searchPlaceholder}
+            className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-sm font-normal outline-none focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+          />
+        </label>
+        <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+          {copy.category}
+          <select
+            value={categoryFilter}
+            onChange={(event) => setCategoryFilter(event.target.value)}
+            className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-sm font-normal outline-none focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] ${focusRing}`}
+          >
+            <option value="all">{copy.allCategories}</option>
+            {Object.entries(copy.categories).map(([id, label]) => (
+              <option key={id} value={id}>{label}</option>
+            ))}
+          </select>
+        </label>
       </div>
 
       {loading ? (
@@ -36,29 +82,48 @@ export default function MenuTab({
         <p className="py-10 text-center text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
           {copy.empty}
         </p>
+      ) : filteredItems.length === 0 ? (
+        <p className="py-10 text-center text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+          {copy.noDishesFound}
+        </p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-xl border border-[#C9DAEE] dark:border-[#1C2B55]">
-          <div className="hidden grid-cols-[minmax(0,1fr)_120px_110px_150px] gap-4 border-b border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] md:grid">
-            <span>{copy.dishNameEn}</span>
+          <div className="hidden grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] gap-4 border-b border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] md:grid">
+            <span>{copy.dishHeader}</span>
             <span>{copy.category}</span>
             <span>{copy.price}</span>
             <span>{copy.available}</span>
+            <span>{copy.actionsHeader}</span>
           </div>
           <ul className="divide-y divide-[#C9DAEE] dark:divide-[#1C2B55]">
-            {items.map((item) => {
+            {filteredItems.map((item) => {
               const name = lang === "ar" ? item.nameAr : item.nameEn;
               return (
                 <li
                   key={item.id}
-                  className="grid gap-4 bg-[#F7FAFF]/60 p-4 dark:bg-[#0C1636]/40 md:grid-cols-[minmax(0,1fr)_120px_110px_150px]"
+                  className="grid gap-4 bg-[#F7FAFF]/60 p-4 dark:bg-[#0C1636]/40 md:grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] md:items-center"
                 >
-                  <div className="min-w-0">
-                    <h3 className="font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
-                      {name}
-                    </h3>
-                    <p className="mt-1 line-clamp-2 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
-                      {lang === "ar" ? item.descriptionAr : item.descriptionEn}
-                    </p>
+                  <div className="flex min-w-0 items-center gap-3">
+                    {item.imageUrl ? (
+                      <img
+                        src={item.imageUrl}
+                        alt={name}
+                        className="h-14 w-14 shrink-0 rounded-xl border border-[#C9DAEE] object-cover dark:border-[#1C2B55]"
+                      />
+                    ) : (
+                      <div className="h-14 w-14 shrink-0 rounded-xl border border-[#C9DAEE] bg-[#E3EEFA] dark:border-[#1C2B55] dark:bg-[#050B24]" />
+                    )}
+                    <div className="min-w-0">
+                      <h3 className="font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
+                        {item.nameAr}
+                      </h3>
+                      <p className="mt-0.5 text-xs font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                        {item.nameEn}
+                      </p>
+                      <p className="mt-1 line-clamp-2 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+                        {lang === "ar" ? item.descriptionAr : item.descriptionEn}
+                      </p>
+                    </div>
                   </div>
                   <span className="text-sm font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
                     {copy.categories[item.category]}
@@ -66,10 +131,11 @@ export default function MenuTab({
                   <span className="font-heading font-bold text-[#000438] dark:text-[#EAF2FF]">
                     {lang === "ar" ? `${item.price} ج.م` : `${item.price} EGP`}
                   </span>
-                  <div className="flex flex-wrap items-center gap-2 md:justify-end">
+                  <div className="md:justify-self-start">
                     <button
                       type="button"
                       role="switch"
+                      aria-label={`${copy.available}: ${name}`}
                       aria-checked={item.available}
                       onClick={() => toggleAvailable(item)}
                       className={`relative h-7 w-12 rounded-full border transition-colors ${focusRing} ${
@@ -90,6 +156,8 @@ export default function MenuTab({
                         }`}
                       />
                     </button>
+                  </div>
+                  <div className="flex flex-wrap items-center gap-2 md:justify-end">
                     <button
                       type="button"
                       onClick={() => openEdit(item)}
@@ -113,6 +181,6 @@ export default function MenuTab({
           </ul>
         </div>
       )}
-    </div>
+    </section>
   );
 }

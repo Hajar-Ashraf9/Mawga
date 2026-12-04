@@ -82,7 +82,7 @@ export default function VisitUs() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] sm:w-auto ${focusRing}`}
+            className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] sm:w-auto ${focusRing}`}
           >
             <FaWhatsapp aria-hidden="true" className="text-xl" />
             <span>{visit.bookingCta}</span>

@@ -1,25 +1,54 @@
+import { useState } from "react";
 
-export default function OrdersTab({ 
-  orders, 
-  ordersLoading, 
-  copy, 
-  lang, 
-  statusLabels, 
-  formatPrice, 
-  formatDate, 
-  changeOrderStatus, 
-  getPaymentMethodLabel, 
-  getPaymentStatusLabel, 
-  paymentCopy, 
-  getPaymentProviderLabel, 
+export default function OrdersTab({
+  orders,
+  ordersLoading,
+  copy,
+  statusLabels,
+  formatPrice,
+  formatDate,
+  changeOrderStatus,
+  getPaymentMethodLabel,
+  getPaymentStatusLabel,
+  paymentCopy,
+  getPaymentProviderLabel,
   changePaymentStatus,
-  focusRing 
+  focusRing,
 }) {
+  const [statusFilter, setStatusFilter] = useState("all");
+  const statusFilters = [
+    ["all", copy.filterAll],
+    ["new", copy.statusNew],
+    ["preparing", copy.statusPreparing],
+    ["delivered", copy.statusDelivered],
+    ["cancelled", copy.statusCancelled],
+  ];
+  const filteredOrders = [...orders]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .filter((order) => statusFilter === "all" || order.status === statusFilter);
+
   return (
-    <div className="rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6 animate-in fade-in duration-500">
+    <section className="mt-8 rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6">
       <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
         {copy.ordersTitle}
       </h2>
+      <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={copy.filterByStatus}>
+        {statusFilters.map(([status, label]) => (
+          <button
+            key={status}
+            type="button"
+            aria-pressed={statusFilter === status}
+            onClick={() => setStatusFilter(status)}
+            className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRing} ${
+              statusFilter === status
+                ? "border-[#1F6FB5] bg-[#1F6FB5] text-white dark:border-[#6BC7F8] dark:bg-[#6BC7F8] dark:text-[#050B24]"
+                : "border-[#C9DAEE] bg-[#F7FAFF] text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6]"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
       {ordersLoading ? (
         <p role="status" className="py-10 text-center text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
@@ -29,21 +58,29 @@ export default function OrdersTab({
         <p className="py-10 text-center text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
           {copy.ordersEmpty}
         </p>
+      ) : filteredOrders.length === 0 ? (
+        <p className="py-10 text-center text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+          {copy.noOrdersForFilter}
+        </p>
       ) : (
         <div className="mt-6 space-y-4">
-          {[...orders]
-            .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-            .map((order) => (
+          {filteredOrders.map((order) => (
               <article
                 key={order.id}
                 className="rounded-xl border border-[#C9DAEE] bg-[#F7FAFF]/70 p-4 dark:border-[#1C2B55] dark:bg-[#050B24]/50 sm:p-5"
               >
-                {/* Content truncated for brevity - keeping logic consistent with original Admin.jsx */}
                 <div className="flex flex-col gap-3 border-b border-[#C9DAEE] pb-4 dark:border-[#1C2B55] sm:flex-row sm:items-start sm:justify-between">
                   <div>
-                    <p className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
-                      {copy.orderNumber} #{order.id.replace("order-", "").slice(-8)}
-                    </p>
+                    <div className="flex flex-wrap items-center gap-2">
+                      <p className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+                        {copy.orderNumber} #{order.id.replace("order-", "").slice(-8)}
+                      </p>
+                      {order.status === "new" && (
+                        <span className="rounded-full bg-[#F2704F] px-2.5 py-1 text-xs font-bold text-white">
+                          {copy.statusNew}
+                        </span>
+                      )}
+                    </div>
                     <p className="mt-1 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
                       {formatDate(order.createdAt)}
                     </p>
@@ -94,20 +131,68 @@ export default function OrdersTab({
                           <dt className="inline font-bold">{copy.paymentMethod}: </dt>
                           <dd className="inline">{getPaymentMethodLabel(order.paymentMethod)}</dd>
                         </div>
+                        {order.paymentReference && (
+                          <div>
+                            <dt className="inline font-bold">{copy.paymentReference}: </dt>
+                            <dd className="inline" dir="ltr">{order.paymentReference}</dd>
+                          </div>
+                        )}
+                        {order.paymentMethod === "wallet" && (
+                          <>
+                            <div>
+                              <dt className="inline font-bold">{paymentCopy.walletProviderLabel}: </dt>
+                              <dd className="inline">{getPaymentProviderLabel(order.paymentProvider)}</dd>
+                            </div>
+                            <div>
+                              <dt className="inline font-bold">{paymentCopy.walletMobileLabel}: </dt>
+                              <dd className="inline" dir="ltr">{order.walletMobile}</dd>
+                            </div>
+                          </>
+                        )}
                         <div>
                           <dt className="inline font-bold">{copy.paymentStatusTitle}: </dt>
-                          <dd className={`inline font-bold ${order.paymentStatus === "verified" ? "text-[#1F6FB5] dark:text-[#6BC7F8]" : "text-amber-700 dark:text-amber-300"}`}>
+                          <dd
+                            className={`inline font-bold ${
+                              order.paymentStatus === "verified"
+                                ? "text-[#1F6FB5] dark:text-[#6BC7F8]"
+                                : "text-amber-700 dark:text-amber-300"
+                            }`}
+                          >
                             {getPaymentStatusLabel(order.paymentStatus)}
                           </dd>
                         </div>
                       </dl>
+                      {order.paymentProof && (
+                        <div className="mt-3">
+                          <p className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+                            {paymentCopy.paymentProofPreview}
+                          </p>
+                          <img
+                            src={order.paymentProof}
+                            alt={paymentCopy.paymentProofPreview}
+                            className="mt-2 max-h-56 w-full rounded-xl border border-[#C9DAEE] object-contain dark:border-[#1C2B55]"
+                          />
+                        </div>
+                      )}
                       <div className="mt-3 flex flex-wrap gap-2">
                         <button
                           type="button"
                           onClick={() => changePaymentStatus(order.id, "verified")}
-                          className={`rounded-full bg-[#6BC7F8] px-4 py-2 text-xs font-bold text-[#000438] ${focusRing}`}
+                          className={`rounded-full bg-[#6BC7F8] px-4 py-2 text-xs font-bold text-[#000438] dark:bg-[#6BC7F8] dark:text-[#000438] ${focusRing}`}
                         >
                           {copy.verifyPayment}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            changePaymentStatus(
+                              order.id,
+                              order.paymentMethod === "cash" ? "pending" : "pending_verification"
+                            )
+                          }
+                          className={`rounded-full border border-[#C9DAEE] px-4 py-2 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6] ${focusRing}`}
+                        >
+                          {copy.rejectPayment}
                         </button>
                       </div>
                     </div>
@@ -119,7 +204,10 @@ export default function OrdersTab({
                     </h4>
                     <ul className="mt-2 space-y-2">
                       {order.items.map((item) => (
-                        <li key={item.id} className="flex items-start justify-between gap-3 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+                        <li
+                          key={item.id}
+                          className="flex items-start justify-between gap-3 text-sm text-[#4A5F85] dark:text-[#A5B5D6]"
+                        >
                           <span>{item.name} × {item.qty}</span>
                           <span className="shrink-0 font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
                             {formatPrice(item.price * item.qty)}
@@ -136,6 +224,6 @@ export default function OrdersTab({
             ))}
         </div>
       )}
-    </div>
+    </section>
   );
 }

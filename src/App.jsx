@@ -12,19 +12,12 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
 import Admin from "./pages/Admin";
+import AdminLogin from "./pages/AdminLogin";
+import ProtectedRoute from "./components/ProtectedRoute";
 
 export default function App() {
   const mode = useSelector((state) => state.theme.mode);
   const lang = useSelector((state) => state.language.lang);
-
-  useEffect(() => {
-    try {
-      localStorage.removeItem("mawga_orders");
-      localStorage.removeItem("mawga_is_admin");
-    } catch {
-      // Ignore storage failures in restricted browser contexts.
-    }
-  }, []);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -44,7 +37,14 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
-        {import.meta.env.DEV && <Route path="/admin" element={<Admin />} />}
+        {import.meta.env.DEV && (
+          <>
+            <Route path="/admin/login" element={<AdminLogin />} />
+            <Route element={<ProtectedRoute />}>
+              <Route path="/admin" element={<Admin />} />
+            </Route>
+          </>
+        )}
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />

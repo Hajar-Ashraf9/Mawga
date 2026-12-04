@@ -41,7 +41,7 @@ export default function Footer() {
           <div>
             <Link
               to="/"
-              className={`inline-block rounded-md px-1 font-heading text-3xl font-bold text-[#1F6FB5] transition-colors hover:text-[#000438] dark:text-[#6BC7F8] dark:hover:text-[#EAF2FF] ${focusRing}`}
+              className={`inline-block rounded-md px-1 font-heading text-3xl font-bold text-[#000438] transition-colors hover:text-[#1F6FB5] dark:text-[#EAF2FF] dark:hover:text-[#6BC7F8] ${focusRing}`}
             >
               {brand}
             </Link>

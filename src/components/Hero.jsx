@@ -58,7 +58,7 @@ export default function Hero() {
           <div className="hero-enter-actions mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
             <Link
               to="/menu"
-              className={`hero-primary-shine rounded-full bg-[#6BC7F8] px-7 py-3 text-center text-sm font-bold text-[#000438] transition-colors hover:bg-[#EAF2FF] sm:text-base ${focusRing}`}
+              className={`hero-primary-shine rounded-full bg-[#6BC7F8] px-7 py-3 text-center text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:hover:bg-[#F7FAFF] dark:hover:text-[#000438] sm:text-base ${focusRing}`}
             >
               {hero.primaryCta}
             </Link>
