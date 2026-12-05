@@ -4,7 +4,7 @@ import heroImg from "../assets/mawga-terrace.png";
 import { translations } from "../data/translations";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6BC7F8] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050B24]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90E2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050B24]";
 
 export default function Hero() {
   const lang = useSelector((state) => state.language.lang);
