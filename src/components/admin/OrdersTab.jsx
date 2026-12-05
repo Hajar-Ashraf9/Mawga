@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatOrderNumber } from "../../services/orderService";
 
 export default function OrdersTab({
   orders,
@@ -73,7 +74,7 @@ export default function OrdersTab({
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
-                        {copy.orderNumber} #{order.id.replace("order-", "").slice(-8)}
+                        {copy.orderNumber} #{formatOrderNumber(order)}
                       </p>
                       {order.status === "new" && (
                         <span className="rounded-full bg-[#F2704F] px-2.5 py-1 text-xs font-bold text-white">
@@ -155,14 +156,17 @@ export default function OrdersTab({
                             className={`inline font-bold ${
                               order.paymentStatus === "verified"
                                 ? "text-[#1F6FB5] dark:text-[#6BC7F8]"
-                                : "text-amber-700 dark:text-amber-300"
+                                : order.paymentStatus === "rejected"
+                                  ? "text-red-700 dark:text-red-300"
+                                  : "text-amber-700 dark:text-amber-300"
                             }`}
                           >
                             {getPaymentStatusLabel(order.paymentStatus)}
                           </dd>
                         </div>
                       </dl>
-                      {order.paymentProof && (
+                      {typeof order.paymentProof === "string" &&
+                        order.paymentProof.startsWith("data:image/") && (
                         <div className="mt-3">
                           <p className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
                             {paymentCopy.paymentProofPreview}
@@ -182,18 +186,15 @@ export default function OrdersTab({
                         >
                           {copy.verifyPayment}
                         </button>
-                        <button
-                          type="button"
-                          onClick={() =>
-                            changePaymentStatus(
-                              order.id,
-                              order.paymentMethod === "cash" ? "pending" : "pending_verification"
-                            )
-                          }
-                          className={`rounded-full border border-[#C9DAEE] px-4 py-2 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6] ${focusRing}`}
-                        >
-                          {copy.rejectPayment}
-                        </button>
+                        {order.paymentMethod !== "cash" && (
+                          <button
+                            type="button"
+                            onClick={() => changePaymentStatus(order.id, "rejected")}
+                            className={`rounded-full border border-[#C9DAEE] px-4 py-2 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6] ${focusRing}`}
+                          >
+                            {copy.rejectPayment}
+                          </button>
+                        )}
                       </div>
                     </div>
                   </div>

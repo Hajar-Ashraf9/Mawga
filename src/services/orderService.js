@@ -1,28 +1,73 @@
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const ORDERS_STORAGE_KEY = "mawga_orders";
+const ORDER_STATUSES = new Set(["new", "preparing", "delivered", "cancelled"]);
+const PAYMENT_STATUSES = new Set([
+  "pending",
+  "pending_verification",
+  "verified",
+  "rejected",
+  "cash_on_delivery",
+]);
 
 const readOrders = () => {
+  let saved;
   try {
-    const saved = localStorage.getItem(ORDERS_STORAGE_KEY);
-    if (saved) {
-      const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed)) return parsed;
-    }
+    saved = localStorage.getItem(ORDERS_STORAGE_KEY);
   } catch {
-    // Return an empty list if storage is unavailable or invalid.
+    throw new Error("Unable to read orders from browser storage.");
   }
-  return [];
+
+  if (saved === null) return [];
+
+  let orders;
+  try {
+    orders = JSON.parse(saved);
+  } catch {
+    throw new Error("Saved order data is invalid.");
+  }
+
+  if (
+    !Array.isArray(orders) ||
+    orders.some((order) => !order || typeof order !== "object" || Array.isArray(order))
+  ) {
+    throw new Error("Saved order data is invalid.");
+  }
+  return orders;
 };
 
 const writeOrders = (orders) => {
   try {
     localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
   } catch {
-    // The in-memory result still works in restricted contexts.
+    throw new Error("Unable to save orders to browser storage.");
   }
 };
 
+const normalizeOrderNumber = (value) =>
+  String(value ?? "")
+    .trim()
+    .replace(/^#/, "")
+    .toLowerCase();
+
+const normalizePhone = (value) => {
+  let digits = String(value ?? "").replace(/\D/g, "");
+  if (digits.startsWith("0020")) digits = digits.slice(4);
+  else if (digits.startsWith("20") && digits.length >= 12) digits = digits.slice(2);
+  if (digits.startsWith("0") && digits.length > 1) digits = digits.slice(1);
+  return digits;
+};
+
+export function formatOrderNumber(order) {
+  if (order?.orderNumber) return String(order.orderNumber);
+  const id = String(order?.id ?? "");
+  return id.toLowerCase().startsWith("order-") ? id.slice(-8) : id;
+}
+
 export async function createOrder(order) {
+  if (!order || typeof order !== "object" || Array.isArray(order) || !Array.isArray(order.items)) {
+    throw new Error("Invalid order data.");
+  }
+
   const orders = readOrders();
   const newOrder = {
     ...clone(order),
@@ -39,10 +84,33 @@ export async function getOrders() {
   return clone(readOrders());
 }
 
+export async function findOrderByNumberAndPhone(orderNumber, phone) {
+  const normalizedNumber = normalizeOrderNumber(orderNumber);
+  const normalizedPhone = normalizePhone(phone);
+  if (!normalizedNumber || !normalizedPhone) {
+    throw new Error("Order number and phone number are required.");
+  }
+
+  const order = readOrders().find((candidate) => {
+    const candidateNumbers = [
+      candidate.orderNumber,
+      candidate.id,
+      formatOrderNumber(candidate),
+    ].map(normalizeOrderNumber);
+    return (
+      candidateNumbers.includes(normalizedNumber) &&
+      normalizePhone(candidate.phone) === normalizedPhone
+    );
+  });
+  return order ? clone(order) : null;
+}
+
 export async function updateOrderStatus(id, status) {
+  if (!ORDER_STATUSES.has(status)) throw new Error("Invalid order status.");
+
   const orders = readOrders();
   const index = orders.findIndex((order) => order.id === id);
-  if (index === -1) throw new Error("Order not found");
+  if (index === -1) throw new Error("Order not found.");
 
   orders[index] = { ...orders[index], status };
   writeOrders(orders);
@@ -50,11 +118,38 @@ export async function updateOrderStatus(id, status) {
 }
 
 export async function updatePaymentStatus(id, paymentStatus) {
+  if (!PAYMENT_STATUSES.has(paymentStatus)) throw new Error("Invalid payment status.");
+
   const orders = readOrders();
   const index = orders.findIndex((order) => order.id === id);
-  if (index === -1) throw new Error("Order not found");
+  if (index === -1) throw new Error("Order not found.");
 
   orders[index] = { ...orders[index], paymentStatus };
+  writeOrders(orders);
+  return clone(orders[index]);
+}
+
+export async function updateOrderPaymentProof(id, paymentProof) {
+  if (
+    typeof paymentProof !== "string" ||
+    !/^data:image\/(?:png|jpe?g|webp|gif);base64,/i.test(paymentProof)
+  ) {
+    throw new Error("A valid image proof is required.");
+  }
+
+  const orders = readOrders();
+  const index = orders.findIndex((order) => order.id === id);
+  if (index === -1) throw new Error("Order not found.");
+  if (orders[index].paymentStatus !== "rejected") {
+    throw new Error("Payment proof can only be replaced after rejection.");
+  }
+
+  orders[index] = {
+    ...orders[index],
+    paymentProof,
+    paymentStatus: "pending_verification",
+    paymentProofUpdatedAt: new Date().toISOString(),
+  };
   writeOrders(orders);
   return clone(orders[index]);
 }

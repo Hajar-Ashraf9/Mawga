@@ -13,6 +13,7 @@ import {
   updateMenuItem,
 } from "../services/menuService";
 import {
+  formatOrderNumber,
   getOrders,
   updateOrderStatus,
   updatePaymentStatus,
@@ -128,7 +129,7 @@ export default function Admin() {
 
   const logout = () => {
     dispatch(logoutAdmin());
-    navigate("/admin/login", { replace: true });
+    navigate("/AdminLogin", { replace: true });
   };
 
   const openAdd = () => {
@@ -259,9 +260,13 @@ export default function Admin() {
   };
 
   const changePaymentStatus = async (orderId, paymentStatus) => {
-    await updatePaymentStatus(orderId, paymentStatus);
-    setOrders(await getOrders());
-    showToast(copy.toastPaymentStatus);
+    try {
+      await updatePaymentStatus(orderId, paymentStatus);
+      setOrders(await getOrders());
+      showToast(copy.toastPaymentStatus);
+    } catch {
+      showToast(copy.toastOrderUpdateError);
+    }
   };
 
   const formatPrice = (price) =>
@@ -353,7 +358,9 @@ export default function Admin() {
 
   const getPaymentStatusLabel = (status) => {
     if (status === "verified") return copy.paymentVerified;
-    if (status === "pending_verification") return copy.paymentPending;
+    if (status === "rejected") return copy.paymentRejected;
+    if (status === "cash_on_delivery") return paymentCopy.paymentCashPending;
+    if (status === "pending_verification" || status === "pending") return copy.paymentPending;
     return copy.paymentUnpaid;
   };
 

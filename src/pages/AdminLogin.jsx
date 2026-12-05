@@ -2,7 +2,6 @@ import { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { FiEye, FiEyeOff, FiLock } from "react-icons/fi";
-import { TEMP_ADMIN_PASSWORD } from "../config/adminAuth";
 import { loginAdmin } from "../store/authSlice";
 import { translations } from "../data/translations";
 
@@ -17,18 +16,23 @@ export default function AdminLogin() {
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
 
-  if (isAdmin) return <Navigate to="/admin" replace />;
+  if (isAdmin) return <Navigate to="/Admin" replace />;
 
-  const submitLogin = (event) => {
+  const submitLogin = async (event) => {
     event.preventDefault();
-    if (password !== TEMP_ADMIN_PASSWORD) {
-      setError(copy.invalidPassword);
-      return;
-    }
+    setError("");
 
-    dispatch(loginAdmin());
-    const destination = location.state?.from?.pathname || "/admin";
-    navigate(destination, { replace: true });
+    try {
+      await dispatch(loginAdmin(password)).unwrap();
+      const destination = location.state?.from?.pathname || "/Admin";
+      navigate(destination, { replace: true });
+    } catch (reason) {
+      setError(
+        reason === "not-configured"
+          ? copy.passwordNotConfigured
+          : copy.invalidPassword
+      );
+    }
   };
 
   const focusRing =

@@ -10,7 +10,7 @@ import {
   selectCartItems,
   selectCartTotal,
 } from "../store/cartSlice";
-import { createOrder } from "../services/orderService";
+import { createOrder, formatOrderNumber } from "../services/orderService";
 import Reveal from "../components/Reveal";
 
 const focusRing =
@@ -145,10 +145,10 @@ export default function Cart() {
         walletMobile:
           checkout.paymentMethod === "wallet" ? checkout.walletMobile.trim() : "",
         paymentProof:
-          checkout.paymentMethod === "wallet" ? Boolean(checkout.paymentProof) : false,
+          checkout.paymentMethod === "wallet" ? checkout.paymentProof : "",
         paymentStatus:
           checkout.paymentMethod === "cash"
-            ? "pending"
+            ? "cash_on_delivery"
             : "pending_verification",
       });
       setCompletedOrder(order);
@@ -176,6 +176,7 @@ export default function Cart() {
     const message = [
       copy.whatsappPrefix,
       "",
+      `${copy.whatsappOrderNumber}: ${formatOrderNumber(completedOrder)}`,
       `${copy.whatsappName}: ${completedOrder.customerName}`,
       `${copy.whatsappPhone}: ${completedOrder.phone}`,
       `${copy.whatsappAddress}: ${completedOrder.address}`,
@@ -232,11 +233,23 @@ export default function Cart() {
               <p className="mt-4 font-heading text-xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
                 {copy.total}: {formatPrice(completedOrder.total)}
               </p>
+              <p className="mt-2 text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+                {copy.orderNumberLabel}:{" "}
+                <span dir="ltr" className="inline-block text-[#0B3C5D] dark:text-[#1CA7C1]">
+                  {formatOrderNumber(completedOrder)}
+                </span>
+              </p>
               <p className="mt-3 text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
                 {completedOrder.paymentMethod === "cash"
                   ? copy.paymentCashPending
                   : copy.paymentPending}
               </p>
+              <Link
+                to="/order-tracking"
+                className={`mt-5 inline-block rounded-full border border-[#1CA7C1] px-7 py-3 text-sm font-bold text-[#0B3C5D] transition-colors hover:bg-[#1CA7C1] hover:text-white dark:text-[#EAF2FF] dark:hover:text-[#050B24] ${focusRing}`}
+              >
+                {copy.trackOrder}
+              </Link>
               <a
                 href={buildWhatsAppHref()}
                 target="_blank"

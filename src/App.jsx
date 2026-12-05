@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
@@ -13,11 +13,18 @@ import NotFound from "./pages/NotFound";
 import Cart from "./pages/Cart";
 import Admin from "./pages/Admin";
 import AdminLogin from "./pages/AdminLogin";
+import OrderTracking from "./pages/OrderTracking";
 import ProtectedRoute from "./components/ProtectedRoute";
+import { restoreAdminSession } from "./store/authSlice";
 
 export default function App() {
+  const dispatch = useDispatch();
   const mode = useSelector((state) => state.theme.mode);
   const lang = useSelector((state) => state.language.lang);
+
+  useEffect(() => {
+    dispatch(restoreAdminSession());
+  }, [dispatch]);
 
   useEffect(() => {
     const html = document.documentElement;
@@ -37,14 +44,9 @@ export default function App() {
     <>
       <ScrollToTop />
       <Routes>
-        {import.meta.env.DEV && (
-          <>
-            <Route path="/admin/login" element={<AdminLogin />} />
-            <Route element={<ProtectedRoute />}>
-              <Route path="/admin" element={<Admin />} />
-            </Route>
-          </>
-        )}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/Admin" element={<Admin />} />
+        </Route>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/menu" element={<Menu />} />
@@ -53,9 +55,10 @@ export default function App() {
           <Route path="/reservation" element={<Reservation />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
-          <Route path="*" element={<NotFound />} />
-          <Route path="/AdminLogin" element={<AdminLogin/>} />
+          <Route path="/order-tracking" element={<OrderTracking />} />
+          <Route path="/AdminLogin" element={<AdminLogin />} />
         </Route>
+        <Route path="*" element={<NotFound />} />
       </Routes>
     </>
   );

@@ -1,39 +1,74 @@
-import { createSlice } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
+import {
+  clearStoredAdminSession,
+  isAdminPasswordConfigured,
+  verifyAdminPassword,
+} from "../config/adminAuth";
 
-const ADMIN_STORAGE_KEY = "mawga_is_admin";
-
-const getInitialAuth = () => {
-  try {
-    return localStorage.getItem(ADMIN_STORAGE_KEY) === "true";
-  } catch {
+export const restoreAdminSession = createAsyncThunk(
+  "auth/restoreAdminSession",
+  async () => {
+    clearStoredAdminSession();
     return false;
   }
-};
+);
+
+export const loginAdmin = createAsyncThunk(
+  "auth/loginAdmin",
+  async (password, { rejectWithValue }) => {
+    if (!isAdminPasswordConfigured()) {
+      return rejectWithValue("not-configured");
+    }
+
+    if (!verifyAdminPassword(password)) {
+      return rejectWithValue("invalid-password");
+    }
+
+    return true;
+  }
+);
+
+export const logoutAdmin = createAsyncThunk("auth/logoutAdmin", async () => {
+  clearStoredAdminSession();
+});
 
 const authSlice = createSlice({
   name: "auth",
   initialState: {
-    isAdmin: getInitialAuth(),
+    isAdmin: false,
+    status: "checking",
   },
-  reducers: {
-    loginAdmin: (state) => {
-      state.isAdmin = true;
-      try {
-        localStorage.setItem(ADMIN_STORAGE_KEY, "true");
-      } catch {
-        // The Redux state still works for this session.
-      }
-    },
-    logoutAdmin: (state) => {
-      state.isAdmin = false;
-      try {
-        localStorage.removeItem(ADMIN_STORAGE_KEY);
-      } catch {
-        // The Redux state still works for this session.
-      }
-    },
+  reducers: {},
+  extraReducers: (builder) => {
+    builder
+      .addCase(restoreAdminSession.fulfilled, (state, action) => {
+        state.isAdmin = action.payload;
+        state.status = action.payload ? "authenticated" : "unauthenticated";
+      })
+      .addCase(restoreAdminSession.rejected, (state) => {
+        state.isAdmin = false;
+        state.status = "unauthenticated";
+      })
+      .addCase(loginAdmin.pending, (state) => {
+        state.status = "checking";
+      })
+      .addCase(loginAdmin.fulfilled, (state) => {
+        state.isAdmin = true;
+        state.status = "authenticated";
+      })
+      .addCase(loginAdmin.rejected, (state) => {
+        state.isAdmin = false;
+        state.status = "unauthenticated";
+      })
+      .addCase(logoutAdmin.pending, (state) => {
+        state.isAdmin = false;
+        state.status = "unauthenticated";
+      })
+      .addCase(logoutAdmin.fulfilled, (state) => {
+        state.isAdmin = false;
+        state.status = "unauthenticated";
+      });
   },
 });
 
-export const { loginAdmin, logoutAdmin } = authSlice.actions;
 export default authSlice.reducer;
