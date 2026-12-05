@@ -54,6 +54,7 @@ export default function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
+          <Route path="/Admin" element={<Admin />} />
         </Route>
       </Routes>
     </>
