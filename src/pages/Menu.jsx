@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
+import { FiImage } from "react-icons/fi";
 import { translations } from "../data/translations";
 import { getMenuItems } from "../services/menuService";
 import { addToCart } from "../store/cartSlice";
@@ -117,32 +118,60 @@ export default function Menu() {
                   </h2>
 
                   <ul className="mt-5 divide-y divide-[#C9DAEE] border-y border-[#C9DAEE] dark:divide-[#1C2B55] dark:border-[#1C2B55]">
-                    {dishes.map((dish, index) => (
-                      <Reveal as="li" key={dish.id} delay={index * 75} className="py-5 sm:py-6">
-                        <div className="flex items-baseline gap-3">
-                          <h3 className="font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-2xl">
-                            {lang === "ar" ? dish.nameAr : dish.nameEn}
-                          </h3>
-                          <span
-                            aria-hidden="true"
-                            className="min-w-[1.5rem] flex-1 border-b-2 border-dotted border-[#C9DAEE] dark:border-[#1C2B55]"
-                          />
-                          <span className="shrink-0 font-heading text-lg font-bold text-[#1F6FB5] dark:text-[#6BC7F8] sm:text-xl">
-                            {formatPrice(dish.price)}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-base">
-                          {lang === "ar" ? dish.descriptionAr : dish.descriptionEn}
-                        </p>
-                        <button
-                          type="button"
-                          onClick={() => dispatch(addToCart(dish))}
-                          className={`mt-4 rounded-full border border-[#C9DAEE] px-5 py-2 text-sm font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRingPage}`}
+                    {dishes.map((dish, index) => {
+                      const dishName = lang === "ar" ? dish.nameAr : dish.nameEn;
+                      return (
+                        <Reveal
+                          as="li"
+                          key={dish.id}
+                          delay={index * 75}
+                          className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:py-6"
                         >
-                          {menuPage.addToCart}
-                        </button>
-                      </Reveal>
-                    ))}
+                          <div className="shrink-0 overflow-hidden rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
+                            {dish.imageUrl ? (
+                              <img
+                                src={dish.imageUrl}
+                                alt={dishName}
+                                loading="lazy"
+                                className="h-44 w-full object-cover sm:h-24 sm:w-28"
+                              />
+                            ) : (
+                              <div
+                                aria-hidden="true"
+                                className="flex h-44 w-full items-center justify-center text-[#1F6FB5]/50 dark:text-[#6BC7F8]/50 sm:h-24 sm:w-28"
+                              >
+                                <FiImage className="text-2xl" />
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="min-w-0 flex-1">
+                            <div className="flex items-baseline gap-3">
+                              <h3 className="font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-2xl">
+                                {dishName}
+                              </h3>
+                              <span
+                                aria-hidden="true"
+                                className="min-w-[1.5rem] flex-1 border-b-2 border-dotted border-[#C9DAEE] dark:border-[#1C2B55]"
+                              />
+                              <span className="shrink-0 font-heading text-lg font-bold text-[#1F6FB5] dark:text-[#6BC7F8] sm:text-xl">
+                                {formatPrice(dish.price)}
+                              </span>
+                            </div>
+                            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-base">
+                              {lang === "ar" ? dish.descriptionAr : dish.descriptionEn}
+                            </p>
+                            <button
+                              type="button"
+                              onClick={() => dispatch(addToCart(dish))}
+                              className={`mt-3 rounded-full border border-[#C9DAEE] px-5 py-2 text-sm font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRingPage}`}
+                            >
+                              {menuPage.addToCart}
+                            </button>
+                          </div>
+                        </Reveal>
+                      );
+                    })}
                   </ul>
                 </Reveal>
               );

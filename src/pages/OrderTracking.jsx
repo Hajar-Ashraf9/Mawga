@@ -1,7 +1,9 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useSelector } from "react-redux";
+import { useSearchParams } from "react-router-dom";
 import {
   FiCheck,
+  FiCheckCircle,
   FiClock,
   FiPackage,
   FiSearch,
@@ -11,8 +13,12 @@ import {
 } from "react-icons/fi";
 import { translations } from "../data/translations";
 import {
+  findOrderByNumber,
   findOrderByNumberAndPhone,
   formatOrderNumber,
+  getOrdersByName,
+  getOrdersByPhone,
+  normalizeOrderStatus,
   updateOrderPaymentProof,
 } from "../services/orderService";
 
@@ -22,15 +28,42 @@ const focusRing =
 const orderSteps = [
   { key: "new", icon: FiPackage },
   { key: "preparing", icon: FiClock },
-  { key: "delivered", icon: FiTruck },
+  { key: "on_the_way", icon: FiTruck },
+  { key: "delivered", icon: FiCheckCircle },
 ];
 
 export default function OrderTracking() {
   const lang = useSelector((state) => state.language.lang);
   const copy = translations[lang].orderTracking;
   const cartCopy = translations[lang].cartPage;
-  const [form, setForm] = useState({ orderNumber: "", phone: "" });
+  const [searchParams, setSearchParams] = useSearchParams();
+  const getSearchValuesFromParams = (params) => ({
+    orderNumber:
+      params.get("orderNumber") ||
+      params.get("order") ||
+      params.get("number") ||
+      params.get("id") ||
+      "",
+    phone: params.get("phone") || params.get("mobile") || params.get("tel") || "",
+    name:
+      params.get("name") ||
+      params.get("customerName") ||
+      params.get("customer") ||
+      params.get("q") ||
+      params.get("query") ||
+      params.get("search") ||
+      "",
+  });
+  const [form, setForm] = useState(() => getSearchValuesFromParams(searchParams));
+  const [searchType, setSearchType] = useState(() => {
+    const values = getSearchValuesFromParams(searchParams);
+    if (values.orderNumber) return "orderNumber";
+    if (values.phone) return "phone";
+    if (values.name) return "name";
+    return "orderNumber";
+  });
   const [order, setOrder] = useState(null);
+  const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
   const [searchError, setSearchError] = useState("");
   const [selectedProof, setSelectedProof] = useState("");
@@ -38,6 +71,7 @@ export default function OrderTracking() {
   const [proofSuccess, setProofSuccess] = useState("");
   const [submittingProof, setSubmittingProof] = useState(false);
   const proofInputRef = useRef(null);
+  const lastSearchRef = useRef("");
 
   const formatPrice = (amount) =>
     new Intl.NumberFormat(lang === "ar" ? "ar-EG" : "en-EG", {
@@ -55,36 +89,175 @@ export default function OrderTracking() {
     }).format(date);
   };
 
-  const searchOrder = async (event) => {
-    event.preventDefault();
+  const statusLabels = {
+    new: copy.statusNew,
+    preparing: copy.statusPreparing,
+    on_the_way: copy.statusOnTheWay,
+    delivered: copy.statusDelivered,
+    cancelled: copy.statusCancelled,
+  };
+
+  const matchesSelectedOrder = (candidate, selectedValue) => {
+    const normalizedSelected = String(selectedValue ?? "")
+      .trim()
+      .replace(/^#/, "")
+      .toLowerCase();
+    return [candidate.orderNumber, candidate.id, formatOrderNumber(candidate)]
+      .map((value) =>
+        String(value ?? "")
+          .trim()
+          .replace(/^#/, "")
+          .toLowerCase()
+      )
+      .includes(normalizedSelected);
+  };
+
+  const runSearch = async (values, selectedOrderNumber = "", searchMode = "") => {
+    const orderNumber = values.orderNumber?.trim() ?? "";
+    const phone = values.phone?.trim() ?? "";
+    const name = values.name?.trim() ?? "";
+    const mode =
+      searchMode || (orderNumber ? "orderNumber" : phone ? "phone" : name ? "name" : "");
+
     setSearchError("");
     setProofError("");
     setProofSuccess("");
     setOrder(null);
+    setResults([]);
     setSelectedProof("");
 
-    if (!form.orderNumber.trim() || !form.phone.trim()) {
+    if (
+      !mode ||
+      !(mode === "orderNumber" ? orderNumber : mode === "phone" ? phone : name)
+    ) {
       setSearchError(copy.requiredError);
       return;
     }
 
     setSearching(true);
     try {
-      const foundOrder = await findOrderByNumberAndPhone(
-        form.orderNumber.trim(),
-        form.phone.trim()
-      );
-      if (!foundOrder) {
-        setSearchError(copy.notFound);
-        return;
+      let foundOrder = null;
+      let foundResults = [];
+
+      if (mode === "orderNumber") {
+        foundOrder = phone
+          ? await findOrderByNumberAndPhone(orderNumber, phone)
+          : await findOrderByNumber(orderNumber);
+        if (!foundOrder) {
+          setSearchError(copy.notFound);
+          return;
+        }
+      } else if (mode === "phone") {
+        foundResults = await getOrdersByPhone(phone);
+        if (name) {
+          const normalizedName = name.toLowerCase();
+          foundResults = foundResults.filter((candidate) =>
+            String(candidate.customerName ?? "")
+              .toLowerCase()
+              .includes(normalizedName)
+          );
+        }
+      } else {
+        foundResults = await getOrdersByName(name);
       }
-      setOrder(foundOrder);
+
+      if (mode !== "orderNumber") {
+        if (foundResults.length === 0) {
+          setSearchError(copy.notFound);
+          return;
+        }
+        foundResults = [...foundResults].sort(
+          (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
+        );
+        setResults(foundResults);
+
+        const selectedOrder = selectedOrderNumber
+          ? foundResults.find((candidate) =>
+              matchesSelectedOrder(candidate, selectedOrderNumber)
+            )
+          : null;
+        foundOrder = selectedOrder || (foundResults.length === 1 ? foundResults[0] : null);
+      }
+
+      if (foundOrder) {
+        setOrder(foundOrder);
+      }
     } catch {
       setSearchError(copy.searchError);
     } finally {
       setSearching(false);
     }
   };
+
+  const searchOrder = async (event) => {
+    event.preventDefault();
+
+    const values = {
+      orderNumber: "",
+      phone: "",
+      name: "",
+      [searchType]: form[searchType].trim(),
+    };
+    const params = new URLSearchParams();
+    if (values.orderNumber) params.set("orderNumber", values.orderNumber);
+    if (values.phone) params.set("phone", values.phone);
+    if (values.name) params.set("name", values.name);
+
+    lastSearchRef.current = params.toString();
+    setSearchParams(params, { replace: true });
+    await runSearch(values, "", searchType);
+  };
+
+  const handleSearchTypeChange = (event) => {
+    setSearchType(event.target.value);
+    setSearchError("");
+    setResults([]);
+    setOrder(null);
+    setSelectedProof("");
+    setProofError("");
+    setProofSuccess("");
+  };
+
+  const selectOrder = (candidate) => {
+    setOrder(candidate);
+    setSelectedProof("");
+    setProofError("");
+    setProofSuccess("");
+    setSearchError("");
+
+    const params = new URLSearchParams(searchParams);
+    params.set("selected", formatOrderNumber(candidate));
+    lastSearchRef.current = params.toString();
+    setSearchParams(params, { replace: true });
+  };
+
+  useEffect(() => {
+    const queryString = searchParams.toString();
+    if (!queryString || lastSearchRef.current === queryString) return undefined;
+
+    const values = getSearchValuesFromParams(searchParams);
+    const selectedOrderNumber =
+      searchParams.get("selected") ||
+      searchParams.get("selectedOrderNumber") ||
+      searchParams.get("selectedOrder") ||
+      "";
+
+    if (values.orderNumber || values.phone || values.name) {
+      const mode = values.orderNumber
+        ? "orderNumber"
+        : values.phone
+          ? "phone"
+          : "name";
+      const timeoutId = setTimeout(() => {
+        lastSearchRef.current = queryString;
+        void runSearch(values, selectedOrderNumber, mode);
+      }, 0);
+      return () => clearTimeout(timeoutId);
+    }
+    return undefined;
+    // runSearch reads the current translations/search helpers for this render.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchParams]);
 
   const handleProofSelection = (event) => {
     const file = event.currentTarget.files?.[0];
@@ -169,10 +342,11 @@ export default function OrderTracking() {
     }
   };
 
-  const normalizedOrderStatus = order?.status || "new";
-  const orderStatusIndex = orderSteps.findIndex(
+  const normalizedOrderStatus = normalizeOrderStatus(order?.status || "new");
+  const rawOrderStatusIndex = orderSteps.findIndex(
     (step) => step.key === normalizedOrderStatus
   );
+  const orderStatusIndex = rawOrderStatusIndex >= 0 ? rawOrderStatusIndex : 0;
   const paymentStatus = order
     ? order.paymentStatus === "pending" && order.paymentMethod === "cash"
       ? "cash_on_delivery"
@@ -196,6 +370,41 @@ export default function OrderTracking() {
           ? copy.paymentMethodWallet
           : copy.paymentMethodUnknown;
 
+  const searchTypeOptions = [
+    { value: "orderNumber", label: copy.orderNumberLabel },
+    { value: "phone", label: copy.phoneLabel },
+    { value: "name", label: copy.nameLabel },
+  ];
+  const activeSearchField = {
+    orderNumber: {
+      label: copy.orderNumberLabel,
+      placeholder: copy.orderNumberPlaceholder,
+      type: "text",
+      autoComplete: "off",
+      dir: "ltr",
+    },
+    phone: {
+      label: copy.phoneLabel,
+      placeholder: copy.phonePlaceholder,
+      type: "tel",
+      autoComplete: "tel",
+      dir: "ltr",
+    },
+    name: {
+      label: copy.nameLabel,
+      placeholder: copy.namePlaceholder,
+      type: "text",
+      autoComplete: "name",
+      dir: undefined,
+    },
+  }[searchType] || {
+    label: copy.orderNumberLabel,
+    placeholder: copy.orderNumberPlaceholder,
+    type: "text",
+    autoComplete: "off",
+    dir: "ltr",
+  };
+
   return (
     <main className="min-h-screen bg-[#F7FAFF] px-4 pb-16 pt-24 transition-colors duration-300 dark:bg-[#050B24] sm:px-6 sm:pt-28">
       <div className="mx-auto max-w-4xl">
@@ -214,30 +423,33 @@ export default function OrderTracking() {
         <section className="mt-8 rounded-3xl border border-[#C9DAEE] bg-white p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8">
           <form onSubmit={searchOrder} className="grid gap-5 sm:grid-cols-2">
             <label className="block text-sm font-bold text-[#0B3C5D] dark:text-[#EAF2FF]">
-              {copy.orderNumberLabel}
-              <input
-                type="text"
-                value={form.orderNumber}
-                onChange={(event) =>
-                  setForm((current) => ({ ...current, orderNumber: event.target.value }))
-                }
-                placeholder={copy.orderNumberPlaceholder}
-                autoComplete="off"
-                dir="ltr"
-                className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal text-[#0A1442] outline-none transition-colors placeholder:text-[#4A5F85] focus:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] ${focusRing}`}
-              />
+              {copy.searchTypeLabel}
+              <select
+                value={searchType}
+                onChange={handleSearchTypeChange}
+                className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal text-[#0A1442] outline-none transition-colors focus:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] ${focusRing}`}
+              >
+                {searchTypeOptions.map((option) => (
+                  <option key={option.value} value={option.value}>
+                    {option.label}
+                  </option>
+                ))}
+              </select>
             </label>
             <label className="block text-sm font-bold text-[#0B3C5D] dark:text-[#EAF2FF]">
-              {copy.phoneLabel}
+              {activeSearchField.label}
               <input
-                type="tel"
-                value={form.phone}
+                type={activeSearchField.type}
+                value={form[searchType]}
                 onChange={(event) =>
-                  setForm((current) => ({ ...current, phone: event.target.value }))
+                  setForm((current) => ({
+                    ...current,
+                    [searchType]: event.target.value,
+                  }))
                 }
-                placeholder={copy.phonePlaceholder}
-                autoComplete="tel"
-                dir="ltr"
+                placeholder={activeSearchField.placeholder}
+                autoComplete={activeSearchField.autoComplete}
+                dir={activeSearchField.dir}
                 className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal text-[#0A1442] outline-none transition-colors placeholder:text-[#4A5F85] focus:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] ${focusRing}`}
               />
             </label>
@@ -258,6 +470,62 @@ export default function OrderTracking() {
             </p>
           )}
         </section>
+
+        {results.length > 0 && (
+          <section
+            aria-labelledby="tracking-results-title"
+            className="mt-8 rounded-3xl border border-[#C9DAEE] bg-white p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8"
+          >
+            <h2
+              id="tracking-results-title"
+              className="font-heading text-xl font-bold text-[#0A1442] dark:text-[#EAF2FF]"
+            >
+              {copy.resultsTitle}
+            </h2>
+            <p className="mt-1 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+              {copy.selectOrder}
+            </p>
+            <ul className="mt-4 space-y-3">
+              {results.map((candidate) => {
+                const candidateStatus = normalizeOrderStatus(
+                  candidate.status || "new"
+                );
+                const isSelected =
+                  order?.id != null && order.id === candidate.id;
+                return (
+                  <li key={candidate.id || formatOrderNumber(candidate)}>
+                    <button
+                      type="button"
+                      onClick={() => selectOrder(candidate)}
+                      aria-pressed={isSelected}
+                      className={`flex w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border px-4 py-3 text-start text-sm transition-colors ${focusRing} ${
+                        isSelected
+                          ? "border-[#1CA7C1] bg-[#1CA7C1]/10 dark:bg-[#1CA7C1]/15"
+                          : "border-[#C9DAEE] bg-[#F7FAFF] hover:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24]/50"
+                      }`}
+                    >
+                      <span dir="ltr" className="font-heading font-bold text-[#0B3C5D] dark:text-[#6BC7F8]">
+                        #{formatOrderNumber(candidate)}
+                      </span>
+                      <span className="font-semibold text-[#0A1442] dark:text-[#EAF2FF]">
+                        {candidate.customerName || "—"}
+                      </span>
+                      <span className="text-[#4A5F85] dark:text-[#A5B5D6]">
+                        {statusLabels[candidateStatus] || copy.statusNew}
+                      </span>
+                      <span className="text-[#4A5F85] dark:text-[#A5B5D6]">
+                        {formatDate(candidate.createdAt)}
+                      </span>
+                      <span className="ms-auto font-bold text-[#0B3C5D] dark:text-[#1CA7C1]">
+                        {formatPrice(candidate.total)}
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
 
         {order && (
           <section
@@ -282,13 +550,7 @@ export default function OrderTracking() {
                   ) : (
                     <FiPackage aria-hidden="true" />
                   )}
-                  {normalizedOrderStatus === "cancelled"
-                    ? copy.statusCancelled
-                    : normalizedOrderStatus === "preparing"
-                      ? copy.statusPreparing
-                      : normalizedOrderStatus === "delivered"
-                        ? copy.statusDelivered
-                        : copy.statusNew}
+                  {statusLabels[normalizedOrderStatus] || copy.statusNew}
                 </span>
               </div>
 
@@ -325,12 +587,12 @@ export default function OrderTracking() {
                     <h3 className="font-heading text-lg font-bold text-[#0A1442] dark:text-[#EAF2FF]">
                       {copy.orderStatus}
                     </h3>
-                    <ol className="relative mt-6 grid grid-cols-3 gap-1">
-                      <div className="absolute inset-x-[16%] top-5 h-1 rounded-full bg-[#C9DAEE] dark:bg-[#1C2B55]" />
+                    <ol className="relative mt-6 grid grid-cols-4 gap-1">
+                      <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-[#C9DAEE] dark:bg-[#1C2B55]" />
                       <div
-                        className="absolute start-[16%] top-5 h-1 rounded-full bg-[#1CA7C1] transition-all duration-500"
+                        className="absolute start-[12.5%] top-5 h-1 rounded-full bg-[#1CA7C1] transition-all duration-500"
                         style={{
-                          width: `${Math.max(0, Math.min(orderStatusIndex, 2)) * 34}%`,
+                          width: `${(orderStatusIndex / (orderSteps.length - 1)) * 75}%`,
                         }}
                       />
                       {orderSteps.map((step, index) => {
@@ -342,7 +604,9 @@ export default function OrderTracking() {
                             ? copy.statusNew
                             : step.key === "preparing"
                               ? copy.statusPreparing
-                              : copy.statusDelivered;
+                              : step.key === "on_the_way"
+                                ? copy.statusOnTheWay
+                                : copy.statusDelivered;
                         return (
                           <li
                             key={step.key}

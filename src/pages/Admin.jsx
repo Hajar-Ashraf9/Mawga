@@ -337,6 +337,7 @@ export default function Admin() {
   const statusLabels = {
     new: copy.statusNew,
     preparing: copy.statusPreparing,
+    on_the_way: copy.statusOnTheWay,
     delivered: copy.statusDelivered,
     cancelled: copy.statusCancelled,
   };

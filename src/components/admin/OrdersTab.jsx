@@ -21,6 +21,7 @@ export default function OrdersTab({
     ["all", copy.filterAll],
     ["new", copy.statusNew],
     ["preparing", copy.statusPreparing],
+    ["on_the_way", copy.statusOnTheWay],
     ["delivered", copy.statusDelivered],
     ["cancelled", copy.statusCancelled],
   ];

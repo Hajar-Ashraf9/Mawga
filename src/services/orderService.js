@@ -1,6 +1,24 @@
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const ORDERS_STORAGE_KEY = "mawga_orders";
-const ORDER_STATUSES = new Set(["new", "preparing", "delivered", "cancelled"]);
+const ORDER_STATUSES = new Set(["new", "preparing", "on_the_way", "delivered", "cancelled"]);
+
+const ORDER_STATUS_ALIASES = {
+  received: "new",
+  confirmed: "new",
+  placed: "new",
+  on_the_way: "on_the_way",
+  "on-the-way": "on_the_way",
+  onway: "on_the_way",
+  out_for_delivery: "on_the_way",
+  "out-for-delivery": "on_the_way",
+  in_transit: "on_the_way",
+  shipped: "on_the_way",
+};
+
+export function normalizeOrderStatus(status) {
+  const key = String(status ?? "").trim().toLowerCase();
+  return ORDER_STATUS_ALIASES[key] ?? key;
+}
 const PAYMENT_STATUSES = new Set([
   "pending",
   "pending_verification",
@@ -72,7 +90,7 @@ export async function createOrder(order) {
   const newOrder = {
     ...clone(order),
     id: order.id || `order-${Date.now()}`,
-    status: order.status || "new",
+    status: normalizeOrderStatus(order.status || "new"),
     createdAt: order.createdAt || new Date().toISOString(),
   };
   orders.push(newOrder);
@@ -84,6 +102,27 @@ export async function getOrders() {
   return clone(readOrders());
 }
 
+const matchesOrderNumber = (candidate, normalizedNumber) =>
+  [
+    candidate.orderNumber,
+    candidate.id,
+    formatOrderNumber(candidate),
+  ]
+    .map(normalizeOrderNumber)
+    .includes(normalizedNumber);
+
+export async function findOrderByNumber(orderNumber) {
+  const normalizedNumber = normalizeOrderNumber(orderNumber);
+  if (!normalizedNumber) {
+    throw new Error("Order number is required.");
+  }
+
+  const order = readOrders().find((candidate) =>
+    matchesOrderNumber(candidate, normalizedNumber)
+  );
+  return order ? clone(order) : null;
+}
+
 export async function findOrderByNumberAndPhone(orderNumber, phone) {
   const normalizedNumber = normalizeOrderNumber(orderNumber);
   const normalizedPhone = normalizePhone(phone);
@@ -91,28 +130,64 @@ export async function findOrderByNumberAndPhone(orderNumber, phone) {
     throw new Error("Order number and phone number are required.");
   }
 
-  const order = readOrders().find((candidate) => {
-    const candidateNumbers = [
-      candidate.orderNumber,
-      candidate.id,
-      formatOrderNumber(candidate),
-    ].map(normalizeOrderNumber);
-    return (
-      candidateNumbers.includes(normalizedNumber) &&
+  const order = readOrders().find(
+    (candidate) =>
+      matchesOrderNumber(candidate, normalizedNumber) &&
       normalizePhone(candidate.phone) === normalizedPhone
-    );
-  });
+  );
   return order ? clone(order) : null;
 }
 
+export async function getOrdersByPhone(phone) {
+  const normalizedPhone = normalizePhone(phone);
+  if (!normalizedPhone) {
+    throw new Error("Phone number is required.");
+  }
+
+  return clone(
+    readOrders().filter(
+      (candidate) => normalizePhone(candidate.phone) === normalizedPhone
+    )
+  );
+}
+
+const normalizeCustomerName = (value) =>
+  String(value ?? "")
+    .trim()
+    .toLowerCase()
+    .replace(/[ً-ٰٟ]/g, "")
+    .replace(/ـ/g, "")
+    .replace(/[إأآ]/g, "ا")
+    .replace(/ة/g, "ه")
+    .replace(/\s+/g, " ");
+
+export async function getOrdersByName(name) {
+  const normalizedName = normalizeCustomerName(name);
+  if (!normalizedName) {
+    throw new Error("Customer name is required.");
+  }
+
+  return clone(
+    readOrders().filter((candidate) =>
+      normalizeCustomerName(candidate.customerName).includes(normalizedName)
+    )
+  );
+}
+
+export const findOrdersByPhone = getOrdersByPhone;
+export const searchOrdersByPhone = getOrdersByPhone;
+export const findOrdersByName = getOrdersByName;
+export const searchOrdersByName = getOrdersByName;
+
 export async function updateOrderStatus(id, status) {
-  if (!ORDER_STATUSES.has(status)) throw new Error("Invalid order status.");
+  const normalizedStatus = normalizeOrderStatus(status);
+  if (!ORDER_STATUSES.has(normalizedStatus)) throw new Error("Invalid order status.");
 
   const orders = readOrders();
   const index = orders.findIndex((order) => order.id === id);
   if (index === -1) throw new Error("Order not found.");
 
-  orders[index] = { ...orders[index], status };
+  orders[index] = { ...orders[index], status: normalizedStatus };
   writeOrders(orders);
   return clone(orders[index]);
 }

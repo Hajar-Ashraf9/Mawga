@@ -1,8 +1,19 @@
 import seafoodSpread from "../assets/mawga-seafood.png";
 import seabreamImage from "../assets/gallery-seabream.jpg";
+import seabassImage from "../assets/dish-seabass.jpg";
+import tagineImage from "../assets/dish-tagine.jpg";
+import calamariImage from "../assets/dish-calamari.jpg";
 import shrimpImage from "../assets/gallery-shrimp.jpg";
 import soupImage from "../assets/gallery-soup.jpg";
-import terraceImage from "../assets/mawga-terrace.png";
+import shrimpSoupImage from "../assets/dish-soup-shrimp.jpg";
+import clearSoupImage from "../assets/dish-soup-clear.jpg";
+import omAliImage from "../assets/dish-omali.jpg";
+import cheesecakeImage from "../assets/dish-cheesecake.jpg";
+import cakeImage from "../assets/dish-cake.jpg";
+import terraceDrinksImage from "../assets/gallery-terrace.jpg";
+import lemonMintImage from "../assets/dish-lemon-mint.jpg";
+import mangoImage from "../assets/dish-mango.jpg";
+import coffeeImage from "../assets/dish-coffee.jpg";
 
 export const menuItemsSeed = [
   {
@@ -24,7 +35,7 @@ export const menuItemsSeed = [
     descriptionEn: "Fresh sea bass grilled with olive oil, rosemary, and charred lemon.",
     price: 390,
     category: "grills",
-    imageUrl: seafoodSpread,
+    imageUrl: seabassImage,
     available: true,
   },
   {
@@ -46,7 +57,7 @@ export const menuItemsSeed = [
     descriptionEn: "Clay-pot baked fillet with caramelized onions and coastal spices.",
     price: 360,
     category: "grills",
-    imageUrl: seafoodSpread,
+    imageUrl: tagineImage,
     available: true,
   },
   {
@@ -57,7 +68,7 @@ export const menuItemsSeed = [
     descriptionEn: "Tender squid rings fried golden, served with house-made tartar sauce.",
     price: 250,
     category: "fried",
-    imageUrl: seafoodSpread,
+    imageUrl: calamariImage,
     available: true,
   },
   {
@@ -79,7 +90,7 @@ export const menuItemsSeed = [
     descriptionEn: "Fresh white fish strips fried to order with golden fries.",
     price: 280,
     category: "fried",
-    imageUrl: seabreamImage,
+    imageUrl: seafoodSpread,
     available: true,
   },
   {
@@ -101,7 +112,7 @@ export const menuItemsSeed = [
     descriptionEn: "Velvety bisque-style soup with tender shrimp and fresh dill.",
     price: 185,
     category: "soups",
-    imageUrl: soupImage,
+    imageUrl: shrimpSoupImage,
     available: true,
   },
   {
@@ -112,7 +123,7 @@ export const menuItemsSeed = [
     descriptionEn: "Light, aromatic fish broth with celery, lemon, and coastal shrimp.",
     price: 165,
     category: "soups",
-    imageUrl: soupImage,
+    imageUrl: clearSoupImage,
     available: true,
   },
   {
@@ -123,7 +134,7 @@ export const menuItemsSeed = [
     descriptionEn: "Warm Egyptian pastry pudding topped with whipped cream and roasted nuts.",
     price: 110,
     category: "desserts",
-    imageUrl: terraceImage,
+    imageUrl: omAliImage,
     available: true,
   },
   {
@@ -134,7 +145,7 @@ export const menuItemsSeed = [
     descriptionEn: "Chilled cheesecake finished with bright lemon glaze and fresh mint.",
     price: 125,
     category: "desserts",
-    imageUrl: terraceImage,
+    imageUrl: cheesecakeImage,
     available: true,
   },
   {
@@ -145,7 +156,7 @@ export const menuItemsSeed = [
     descriptionEn: "Rich molten chocolate cake served alongside vanilla ice cream.",
     price: 135,
     category: "desserts",
-    imageUrl: terraceImage,
+    imageUrl: cakeImage,
     available: true,
   },
   {
@@ -156,7 +167,7 @@ export const menuItemsSeed = [
     descriptionEn: "Chilled blend of fresh lime, mint, and sparkling coastal citrus.",
     price: 90,
     category: "drinks",
-    imageUrl: terraceImage,
+    imageUrl: terraceDrinksImage,
     available: true,
   },
   {
@@ -167,7 +178,7 @@ export const menuItemsSeed = [
     descriptionEn: "Crushed ice lemonade blended with garden-fresh mint leaves.",
     price: 65,
     category: "drinks",
-    imageUrl: terraceImage,
+    imageUrl: lemonMintImage,
     available: true,
   },
   {
@@ -178,7 +189,7 @@ export const menuItemsSeed = [
     descriptionEn: "Pure daily-pressed seasonal mango juice with no added sugar.",
     price: 80,
     category: "drinks",
-    imageUrl: terraceImage,
+    imageUrl: mangoImage,
     available: true,
   },
   {
@@ -189,7 +200,7 @@ export const menuItemsSeed = [
     descriptionEn: "Freshly brewed from selected single-origin beans.",
     price: 55,
     category: "drinks",
-    imageUrl: terraceImage,
+    imageUrl: coffeeImage,
     available: true,
   },
 ];

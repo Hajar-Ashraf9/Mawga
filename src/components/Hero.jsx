@@ -47,24 +47,24 @@ export default function Hero() {
             {hero.eyebrow}
           </span>
 
-          <h1 className="hero-enter-title mt-4 font-heading text-[clamp(4.25rem,11vw,8.5rem)] font-bold leading-[0.86] tracking-tight text-[#EAF2FF] drop-shadow-md md:text-[clamp(5.25rem,8vw,8.5rem)]">
+          <h1 className="hero-enter-title mt-4 font-heading text-[clamp(4.25rem,11vw,8.5rem)] font-bold leading-[0.86] tracking-tight text-[#EAF2FF] drop-shadow-md dark:text-[#EAF2FF] md:text-[clamp(5.25rem,8vw,8.5rem)]">
             {hero.title}
           </h1>
 
-          <p className="hero-enter-text mt-5 max-w-xl text-base leading-relaxed text-[#EAF2FF]/90 drop-shadow sm:text-lg">
+          <p className="hero-enter-text mt-5 max-w-xl text-base leading-relaxed text-[#EAF2FF]/90 drop-shadow dark:text-[#EAF2FF]/90 sm:text-lg">
             {hero.subtitle}
           </p>
 
           <div className="hero-enter-actions mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center md:justify-start">
             <Link
               to="/menu"
-              className={`hero-primary-shine rounded-full bg-[#6BC7F8] px-7 py-3 text-center text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:hover:bg-[#F7FAFF] dark:hover:text-[#000438] sm:text-base ${focusRing}`}
+              className={`hero-primary-shine rounded-full bg-[#6BC7F8] px-7 py-3 text-center text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#1F6FB5] dark:text-[#EAF2FF] dark:hover:bg-[#F7FAFF] dark:hover:text-[#000438] sm:text-base ${focusRing}`}
             >
               {hero.primaryCta}
             </Link>
             <Link
               to="/reservation"
-              className={`rounded-full border border-[#E3EEFA]/60 bg-[#050B24]/40 px-7 py-3 text-center text-sm font-bold text-[#EAF2FF] backdrop-blur-sm transition-colors hover:border-[#6BC7F8] hover:text-[#6BC7F8] sm:text-base ${focusRing}`}
+              className={`rounded-full border border-[#E3EEFA]/60 bg-[#050B24]/40 px-7 py-3 text-center text-sm font-bold text-[#EAF2FF] backdrop-blur-sm transition-colors hover:border-[#6BC7F8] hover:text-[#6BC7F8] dark:text-[#EAF2FF] sm:text-base ${focusRing}`}
             >
               {hero.secondaryCta}
             </Link>

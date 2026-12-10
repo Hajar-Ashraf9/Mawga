@@ -1,13 +1,23 @@
 import { menuItemsSeed } from "../data/menuItems";
 
 const MENU_STORAGE_KEY = "mawga_menu_items";
+const seedById = new Map(menuItemsSeed.map((item) => [item.id, item]));
 
 const clone = (value) => JSON.parse(JSON.stringify(value));
+
+const syncSeedImages = (items) =>
+  items.map((item) => {
+    const seed = seedById.get(item.id);
+    if (!seed) return item;
+    // Keep custom uploaded/external images, but refresh bundled seed asset paths.
+    const usesBundledAsset = !item.imageUrl || item.imageUrl.startsWith("/");
+    return usesBundledAsset ? { ...item, imageUrl: seed.imageUrl } : item;
+  });
 
 const readItems = () => {
   try {
     const saved = localStorage.getItem(MENU_STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) return syncSeedImages(JSON.parse(saved));
   } catch {
     // Fall back to seeded data if storage is unavailable or invalid.
   }

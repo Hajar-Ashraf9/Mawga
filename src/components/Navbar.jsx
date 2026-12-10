@@ -13,6 +13,7 @@ const navItems = [
   { id: "gallery", to: "/gallery" },
   { id: "reservation", to: "/reservation" },
   { id: "contact", to: "/contact" },
+  { id: "orderTracking", to: "/order-tracking" },
 ];
 
 export default function Navbar() {

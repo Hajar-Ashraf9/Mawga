@@ -10,6 +10,7 @@ const footerLinks = [
   { id: "gallery", to: "/gallery" },
   { id: "reservation", to: "/reservation" },
   { id: "contact", to: "/contact" },
+  { id: "orderTracking", to: "/order-tracking" },
 ];
 
 const focusRing =
@@ -107,7 +108,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-[#C9DAEE] pt-6 text-center text-xs text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6]">
-          © {new Date().getFullYear()} {brand}. {footer.rights}
+          {footer.copyright}
         </div>
       </div>
     </footer>
