@@ -1,7 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { FiGlobe, FiMoon, FiSun } from "react-icons/fi";
+import {
+  FiAward,
+  FiClipboard,
+  FiClock,
+  FiGlobe,
+  FiHome,
+  FiList,
+  FiLogOut,
+  FiMenu,
+  FiMoon,
+  FiSun,
+  FiX,
+} from "react-icons/fi";
 import { translations } from "../data/translations";
 import { logoutAdmin } from "../store/authSlice";
 import { toggleLanguage } from "../store/languageSlice";
@@ -15,12 +27,15 @@ import {
 import {
   formatOrderNumber,
   getOrders,
+  normalizeOrderStatus,
   updateOrderStatus,
   updatePaymentStatus,
 } from "../services/orderService";
 import MenuTab from "../components/admin/MenuTab";
 import OrdersTab from "../components/admin/OrdersTab";
 import OverviewTab from "../components/admin/OverviewTab";
+import TopDishesTab from "../components/admin/TopDishesTab";
+import RecentOrdersTab from "../components/admin/RecentOrdersTab";
 import DishForm from "../components/admin/DishForm";
 import ConfirmDialog from "../components/admin/ConfirmDialog";
 import Toast from "../components/admin/Toast";
@@ -42,9 +57,11 @@ export default function Admin() {
   const lang = useSelector((state) => state.language.lang);
   const mode = useSelector((state) => state.theme.mode);
   const publicNavCopy = translations[lang].nav;
+  const brandName = translations[lang].brand;
   const copy = translations[lang].adminDashboard;
   const paymentCopy = translations[lang].cartPage;
   const [activeTab, setActiveTab] = useState("overview");
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [editingId, setEditingId] = useState(null);
@@ -126,6 +143,15 @@ export default function Admin() {
     () => () => window.clearTimeout(toastTimeoutRef.current),
     []
   );
+
+  useEffect(() => {
+    if (!sidebarOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === "Escape") setSidebarOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [sidebarOpen]);
 
   const logout = () => {
     dispatch(logoutAdmin());
@@ -342,6 +368,71 @@ export default function Admin() {
     cancelled: copy.statusCancelled,
   };
 
+  const itemsById = new Map(items.map((menuItem) => [menuItem.id, menuItem]));
+
+  const getTopDishes = () => {
+    const dishMap = new Map();
+    orders.forEach((order) => {
+      if (order.status !== "delivered" || !Array.isArray(order.items)) return;
+      order.items.forEach((orderItem) => {
+        const key = orderItem.id || orderItem.name;
+        if (!key) return;
+        const qty = Number(orderItem.qty) || 0;
+        const sales = (Number(orderItem.price) || 0) * qty;
+        const matchedMenuDish = orderItem.id ? itemsById.get(orderItem.id) : null;
+        const displayName = matchedMenuDish
+          ? lang === "ar"
+            ? matchedMenuDish.nameAr
+            : matchedMenuDish.nameEn
+          : orderItem.name || "—";
+        const existing = dishMap.get(key);
+        if (existing) {
+          existing.count += qty;
+          existing.sales += sales;
+        } else {
+          dishMap.set(key, {
+            id: key,
+            name: displayName,
+            count: qty,
+            sales,
+          });
+        }
+      });
+    });
+    return Array.from(dishMap.values()).sort(
+      (a, b) => b.count - a.count || b.sales - a.sales
+    );
+  };
+
+  const allTopDishes = getTopDishes();
+  const topDishes = allTopDishes.slice(0, 5);
+
+  const allRecentOrders = [...orders]
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .map((order) => {
+      const normalizedStatus = normalizeOrderStatus(order.status || "new");
+      return {
+        id: order.id || formatOrderNumber(order),
+        orderNumber: formatOrderNumber(order),
+        customerName: order.customerName || "—",
+        total: order.total,
+        status: normalizedStatus,
+        statusLabel: statusLabels[normalizedStatus] || copy.statusNew,
+        formattedDate: formatDate(order.createdAt),
+      };
+    });
+
+  const recentOrders = allRecentOrders.slice(0, 5);
+
+  const extraStats = {
+    totalMenuItems: items.length,
+    totalOrders: orders.length,
+    pendingOrders: orders.filter((order) => {
+      const normalizedStatus = normalizeOrderStatus(order.status || "new");
+      return normalizedStatus !== "delivered" && normalizedStatus !== "cancelled";
+    }).length,
+  };
+
   const getPaymentMethodLabel = (method) => {
     if (method === "visa") return lang === "ar" ? "فيزا" : "Visa";
     if (method === "wallet" || ["vodafone", "etisalat", "orange"].includes(method)) {
@@ -381,176 +472,341 @@ export default function Admin() {
 
   const focusRing =
     "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
+  const focusRingSidebar =
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E3EEFA] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#0C1636]";
   const inputClass = `mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`;
   const tabs = [
-    ["overview", copy.tabs.overview],
-    ["orders", copy.tabs.orders],
-    ["menu", copy.tabs.menu],
+    { id: "overview", label: copy.tabs.overview, icon: FiHome },
+    { id: "top-dishes", label: copy.tabs.topDishes, icon: FiAward },
+    { id: "recent-orders", label: copy.tabs.recentOrders, icon: FiClock },
+    { id: "orders", label: copy.tabs.orders, icon: FiClipboard },
+    { id: "menu", label: copy.tabs.menu, icon: FiList },
   ];
 
+  const handleTabKeyDown = (event) => {
+    if (!["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) {
+      return;
+    }
+    event.preventDefault();
+    const tabIds = tabs.map((tab) => tab.id);
+    const currentIndex = tabIds.indexOf(activeTab);
+    let nextIndex = currentIndex;
+    if (event.key === "Home") {
+      nextIndex = 0;
+    } else if (event.key === "End") {
+      nextIndex = tabIds.length - 1;
+    } else if (event.key === "ArrowDown") {
+      nextIndex = (currentIndex + 1) % tabIds.length;
+    } else if (event.key === "ArrowUp") {
+      nextIndex = (currentIndex - 1 + tabIds.length) % tabIds.length;
+    } else if (event.key === "ArrowRight") {
+      nextIndex =
+        lang === "ar"
+          ? (currentIndex - 1 + tabIds.length) % tabIds.length
+          : (currentIndex + 1) % tabIds.length;
+    } else if (event.key === "ArrowLeft") {
+      nextIndex =
+        lang === "ar"
+          ? (currentIndex + 1) % tabIds.length
+          : (currentIndex - 1 + tabIds.length) % tabIds.length;
+    }
+    const nextTab = tabIds[nextIndex];
+    setActiveTab(nextTab);
+    document.getElementById(`admin-tab-${nextTab}`)?.focus();
+  };
+
+  const brandMark = (
+    <svg
+      viewBox="0 0 36 28"
+      fill="none"
+      aria-hidden="true"
+      className="h-7 w-9 shrink-0 text-[#1F6FB5] dark:text-[#6BC7F8]"
+    >
+      <path
+        d="M25 14c-3.5-5-9.5-7.5-16-6.5C11 11 11 17 9 20.5c6.5 1 12.5-1.5 16-6.5Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path
+        d="M9 14 3.5 9.5v9L9 14Z"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <circle cx="20.5" cy="13.5" r="1.25" fill="currentColor" />
+      <path
+        d="M27.5 3.5v4.5a2 2 0 0 0 4 0v-.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+
   return (
-    <main className="min-h-screen bg-[#F7FAFF] px-4 py-8 transition-colors duration-300 dark:bg-[#050B24] sm:px-6 sm:py-10">
-      <div className="mx-auto max-w-6xl">
-        <header className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <p className="text-sm font-bold tracking-wide text-[#1F6FB5] dark:text-[#6BC7F8]">
-              Mawga
-            </p>
-            <h1 className="mt-1 font-heading text-3xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-4xl">
-              {copy.title}
-            </h1>
+    <div className="min-h-screen bg-[#F7FAFF] text-[#000438] transition-colors duration-300 dark:bg-[#050B24] dark:text-[#EAF2FF] lg:flex">
+      {/* Mobile top bar */}
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#C9DAEE] bg-[#E3EEFA]/95 px-4 py-3 backdrop-blur dark:border-[#1C2B55] dark:bg-[#0C1636]/95 lg:hidden">
+        <div className="flex items-center gap-2.5">
+          {brandMark}
+          <span className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            {brandName}
+          </span>
+        </div>
+        <button
+          type="button"
+          onClick={() => setSidebarOpen(true)}
+          aria-expanded={sidebarOpen}
+          aria-controls="admin-sidebar"
+          aria-label={publicNavCopy.toggleMenu}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] text-xl text-[#000438] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] ${focusRingSidebar}`}
+        >
+          <FiMenu aria-hidden="true" />
+        </button>
+      </div>
+
+      {/* Mobile drawer backdrop */}
+      {sidebarOpen && (
+        <div
+          aria-hidden="true"
+          onClick={() => setSidebarOpen(false)}
+          className="fixed inset-0 z-40 bg-[#050B24]/65 backdrop-blur-sm lg:hidden"
+        />
+      )}
+
+      {/* Sidebar */}
+      <aside
+        id="admin-sidebar"
+        className={`fixed inset-y-0 start-0 z-50 flex w-64 shrink-0 flex-col justify-between border-e border-[#C9DAEE] bg-[#E3EEFA] p-5 transition-transform duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+          sidebarOpen
+            ? "translate-x-0"
+            : lang === "ar"
+              ? "translate-x-full"
+              : "-translate-x-full"
+        }`}
+      >
+        <div>
+          <div className="flex items-center justify-between gap-2 pb-6">
+            <div className="flex items-center gap-2.5">
+              {brandMark}
+              <span className="font-heading text-3xl font-bold tracking-wide text-[#000438] dark:text-[#EAF2FF]">
+                {brandName}
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => setSidebarOpen(false)}
+              aria-label={publicNavCopy.toggleMenu}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9DAEE] text-lg text-[#4A5F85] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#A5B5D6] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] lg:hidden ${focusRingSidebar}`}
+            >
+              <FiX aria-hidden="true" />
+            </button>
           </div>
-          <div className="flex flex-wrap items-center gap-2">
+
+          <nav
+            role="tablist"
+            aria-label={copy.title}
+            aria-orientation="vertical"
+            onKeyDown={handleTabKeyDown}
+            className="mt-2 flex flex-col gap-2"
+          >
+            {tabs.map((tab) => {
+              const Icon = tab.icon;
+              const isActive = activeTab === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  id={`admin-tab-${tab.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="admin-tab-panel"
+                  tabIndex={isActive ? 0 : -1}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setSidebarOpen(false);
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm font-bold transition-colors ${focusRingSidebar} ${
+                    isActive
+                      ? "bg-[#6BC7F8] text-[#000438] shadow-sm"
+                      : "text-[#4A5F85] hover:bg-[#F7FAFF] hover:text-[#1F6FB5] dark:text-[#A5B5D6] dark:hover:bg-[#050B24]/60 dark:hover:text-[#6BC7F8]"
+                  }`}
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className={`shrink-0 text-lg ${
+                      isActive
+                        ? "text-[#000438]"
+                        : "text-[#1F6FB5] dark:text-[#6BC7F8]"
+                    }`}
+                  />
+                  <span>{tab.label}</span>
+                </button>
+              );
+            })}
+          </nav>
+        </div>
+
+        <div className="space-y-3 border-t border-[#C9DAEE] pt-4 dark:border-[#1C2B55]">
+          <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => dispatch(toggleLanguage())}
               aria-label={publicNavCopy.switchLang}
               title={publicNavCopy.switchLang}
-              className={`inline-flex h-10 items-center gap-1.5 rounded-full border border-[#C9DAEE] px-3 text-sm font-bold text-[#000438] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#EAF2FF] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] ${focusRing}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#C9DAEE] bg-[#F7FAFF] px-3.5 text-sm font-bold text-[#000438] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] ${focusRingSidebar}`}
             >
               <FiGlobe aria-hidden="true" className="text-[#1F6FB5] dark:text-[#6BC7F8]" />
               <span>{publicNavCopy.langBadge}</span>
             </button>
+
             <button
               type="button"
               onClick={() => dispatch(toggleTheme())}
               aria-label={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
               title={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C9DAEE] text-lg text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#E3EEFA] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#0C1636] ${focusRing}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#C9DAEE] bg-[#F7FAFF] px-3 text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] ${focusRingSidebar}`}
             >
-              {mode === "light" ? <FiMoon aria-hidden="true" /> : <FiSun aria-hidden="true" />}
-            </button>
-            <button
-              type="button"
-              onClick={logout}
-              className={`rounded-full border border-[#C9DAEE] px-5 py-2.5 text-sm font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRing}`}
-            >
-              {copy.logout}
+              <FiSun
+                aria-hidden="true"
+                className={`text-base transition-opacity ${mode === "light" ? "opacity-100" : "opacity-45"}`}
+              />
+              <span className="h-5 w-9 rounded-full bg-[#C9DAEE] p-0.5 transition-colors dark:bg-[#1C2B55]">
+                <span
+                  className={`block h-4 w-4 rounded-full bg-[#1F6FB5] transition-transform dark:bg-[#6BC7F8] ${
+                    mode === "dark"
+                      ? lang === "ar"
+                        ? "-translate-x-4"
+                        : "translate-x-4"
+                      : "translate-x-0"
+                  }`}
+                />
+              </span>
+              <FiMoon
+                aria-hidden="true"
+                className={`text-base transition-opacity ${mode === "dark" ? "opacity-100" : "opacity-45"}`}
+              />
             </button>
           </div>
-        </header>
 
-        <nav
-          role="tablist"
-          aria-label={copy.title}
-          className="mt-8 flex gap-2 overflow-x-auto border-b border-[#C9DAEE] dark:border-[#1C2B55]"
-          onKeyDown={(event) => {
-            if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-            event.preventDefault();
-            const tabIds = ["overview", "orders", "menu"];
-            const currentIndex = tabIds.indexOf(activeTab);
-            const nextIndex =
-              event.key === "Home"
-                ? 0
-                : event.key === "End"
-                  ? tabIds.length - 1
-                  : event.key === "ArrowRight"
-                    ? lang === "ar"
-                      ? (currentIndex - 1 + tabIds.length) % tabIds.length
-                      : (currentIndex + 1) % tabIds.length
-                    : lang === "ar"
-                      ? (currentIndex + 1) % tabIds.length
-                      : (currentIndex - 1 + tabIds.length) % tabIds.length;
-            const nextTab = tabIds[nextIndex];
-            setActiveTab(nextTab);
-            document.getElementById(`admin-tab-${nextTab}`)?.focus();
-          }}
-        >
-          {tabs.map(([tab, label]) => (
-            <button
-              key={tab}
-              id={`admin-tab-${tab}`}
-              type="button"
-              role="tab"
-              aria-selected={activeTab === tab}
-              aria-controls="admin-tab-panel"
-              tabIndex={activeTab === tab ? 0 : -1}
-              onClick={() => setActiveTab(tab)}
-              className={`shrink-0 rounded-t-xl px-5 py-3 text-sm font-bold transition-colors ${focusRing} ${
-                activeTab === tab
-                  ? "bg-[#E3EEFA] text-[#000438] dark:bg-[#0C1636] dark:text-[#EAF2FF]"
-                  : "text-[#4A5F85] hover:bg-[#E3EEFA]/70 dark:text-[#A5B5D6] dark:hover:bg-[#0C1636]/70"
-              }`}
-            >
-              {label}
-            </button>
-          ))}
-        </nav>
-
-        <div
-          id="admin-tab-panel"
-          role="tabpanel"
-          aria-labelledby={`admin-tab-${activeTab}`}
-          className="mt-8"
-        >
-          {activeTab === "overview" && (
-            <OverviewTab
-              stats={stats}
-              chartData={chartData}
-              copy={copy}
-              formatPrice={formatPrice}
-            />
-          )}
-          {activeTab === "orders" && (
-            <OrdersTab
-              orders={orders}
-              ordersLoading={ordersLoading}
-              copy={copy}
-              statusLabels={statusLabels}
-              formatPrice={formatPrice}
-              formatDate={formatDate}
-              changeOrderStatus={changeOrderStatus}
-              getPaymentMethodLabel={getPaymentMethodLabel}
-              getPaymentStatusLabel={getPaymentStatusLabel}
-              paymentCopy={paymentCopy}
-              getPaymentProviderLabel={getPaymentProviderLabel}
-              changePaymentStatus={changePaymentStatus}
-              focusRing={focusRing}
-            />
-          )}
-          {activeTab === "menu" && (
-            <MenuTab
-              items={items}
-              loading={loading}
-              copy={copy}
-              lang={lang}
-              toggleAvailable={toggleAvailable}
-              openEdit={openEdit}
-              removeDish={removeDish}
-              openAdd={openAdd}
-              focusRing={focusRing}
-            />
-          )}
+          <button
+            type="button"
+            onClick={logout}
+            className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-2.5 text-sm font-bold text-[#4A5F85] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRingSidebar}`}
+          >
+            <FiLogOut aria-hidden="true" className="text-base" />
+            <span>{copy.logout}</span>
+          </button>
         </div>
-      </div>
+      </aside>
 
-      <ConfirmDialog
-        open={Boolean(confirmation)}
-        title={confirmation?.title || ""}
-        message={confirmation?.message || ""}
-        confirmLabel={copy.confirmAction}
-        cancelLabel={copy.cancel}
-        onConfirm={confirmAction}
-        onCancel={() => setConfirmation(null)}
-        focusRing={focusRing}
-      />
-      <Toast toast={toast} />
+      {/* Main content */}
+      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
+        <div className="mx-auto max-w-6xl">
+          <header className="mb-8">
+            <h1 className="font-heading text-3xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-4xl">
+              {copy.title}
+            </h1>
+          </header>
 
-      {formOpen && (
-        <DishForm
-          editingId={editingId}
-          form={form}
-          copy={copy}
-          inputClass={inputClass}
+          <div
+            id="admin-tab-panel"
+            role="tabpanel"
+            aria-labelledby={`admin-tab-${activeTab}`}
+          >
+            {activeTab === "overview" && (
+              <OverviewTab
+                stats={stats}
+                chartData={chartData}
+                topDishes={topDishes}
+                recentOrders={recentOrders}
+                extraStats={extraStats}
+                copy={copy}
+                lang={lang}
+                formatPrice={formatPrice}
+                onGoToTopDishes={() => setActiveTab("top-dishes")}
+                onGoToRecentOrders={() => setActiveTab("recent-orders")}
+                focusRing={focusRing}
+              />
+            )}
+            {activeTab === "top-dishes" && (
+              <TopDishesTab
+                dishes={allTopDishes}
+                loading={ordersLoading}
+                copy={copy}
+                formatPrice={formatPrice}
+              />
+            )}
+            {activeTab === "recent-orders" && (
+              <RecentOrdersTab
+                orders={allRecentOrders}
+                loading={ordersLoading}
+                copy={copy}
+                formatPrice={formatPrice}
+              />
+            )}
+            {activeTab === "orders" && (
+              <OrdersTab
+                orders={orders}
+                ordersLoading={ordersLoading}
+                copy={copy}
+                statusLabels={statusLabels}
+                formatPrice={formatPrice}
+                formatDate={formatDate}
+                changeOrderStatus={changeOrderStatus}
+                getPaymentMethodLabel={getPaymentMethodLabel}
+                getPaymentStatusLabel={getPaymentStatusLabel}
+                paymentCopy={paymentCopy}
+                getPaymentProviderLabel={getPaymentProviderLabel}
+                changePaymentStatus={changePaymentStatus}
+                focusRing={focusRing}
+              />
+            )}
+            {activeTab === "menu" && (
+              <MenuTab
+                items={items}
+                loading={loading}
+                copy={copy}
+                lang={lang}
+                toggleAvailable={toggleAvailable}
+                openEdit={openEdit}
+                removeDish={removeDish}
+                openAdd={openAdd}
+                focusRing={focusRing}
+              />
+            )}
+          </div>
+        </div>
+
+        <ConfirmDialog
+          open={Boolean(confirmation)}
+          title={confirmation?.title || ""}
+          message={confirmation?.message || ""}
+          confirmLabel={copy.confirmAction}
+          cancelLabel={copy.cancel}
+          onConfirm={confirmAction}
+          onCancel={() => setConfirmation(null)}
           focusRing={focusRing}
-          updateField={updateField}
-          handleImageUpload={handleImageUpload}
-          submitDish={submitDish}
-          setFormOpen={setFormOpen}
-          setForm={setForm}
-          error={error}
         />
-      )}
-    </main>
+        <Toast toast={toast} />
+
+        {formOpen && (
+          <DishForm
+            editingId={editingId}
+            form={form}
+            copy={copy}
+            inputClass={inputClass}
+            focusRing={focusRing}
+            updateField={updateField}
+            handleImageUpload={handleImageUpload}
+            submitDish={submitDish}
+            setFormOpen={setFormOpen}
+            setForm={setForm}
+            error={error}
+          />
+        )}
+      </main>
+    </div>
   );
 }

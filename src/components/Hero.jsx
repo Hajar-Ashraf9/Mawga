@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import heroImg from "../assets/mawga-terrace.png";
 import { translations } from "../data/translations";
+import { getHeroImage } from "../services/siteSettingsService";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4A90E2] focus-visible:ring-offset-2 focus-visible:ring-offset-[#050B24]";
@@ -9,12 +10,13 @@ const focusRing =
 export default function Hero() {
   const lang = useSelector((state) => state.language.lang);
   const { hero } = translations[lang];
+  const heroImageSrc = getHeroImage() || heroImg;
 
   return (
     <section
       id="hero"
       aria-label={hero.title}
-      style={{ backgroundImage: `url(${heroImg})` }}
+      style={{ backgroundImage: `url("${heroImageSrc}")` }}
       className="relative flex min-h-[580px] items-end overflow-hidden bg-[#050B24] bg-cover bg-[22%_center] bg-no-repeat pt-24 pb-24 sm:min-h-[640px] md:items-center md:bg-center md:pt-28 md:pb-32 lg:min-h-[700px]"
     >
       {/* Mobile-only bottom gradient so text stays readable over the photo */}

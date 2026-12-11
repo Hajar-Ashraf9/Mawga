@@ -4,6 +4,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { FiGlobe, FiMenu, FiMoon, FiShoppingCart, FiSun, FiX } from "react-icons/fi";
 import { toggleTheme } from "../store/themeSlice";
 import { toggleLanguage } from "../store/languageSlice";
+import { selectCartCount } from "../store/cartSlice";
 import { translations } from "../data/translations";
 
 const navItems = [
@@ -20,9 +21,7 @@ export default function Navbar() {
   const dispatch = useDispatch();
   const mode = useSelector((state) => state.theme.mode);
   const lang = useSelector((state) => state.language.lang);
-  const cartCount = useSelector((state) =>
-    state.cart.items.reduce((count, item) => count + item.qty, 0)
-  );
+  const cartCount = useSelector(selectCartCount);
   const { pathname } = useLocation();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);

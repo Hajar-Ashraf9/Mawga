@@ -174,11 +174,6 @@ export async function getOrdersByName(name) {
   );
 }
 
-export const findOrdersByPhone = getOrdersByPhone;
-export const searchOrdersByPhone = getOrdersByPhone;
-export const findOrdersByName = getOrdersByName;
-export const searchOrdersByName = getOrdersByName;
-
 export async function updateOrderStatus(id, status) {
   const normalizedStatus = normalizeOrderStatus(status);
   if (!ORDER_STATUSES.has(normalizedStatus)) throw new Error("Invalid order status.");

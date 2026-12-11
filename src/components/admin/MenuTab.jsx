@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { FiEdit2, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiEdit2, FiList, FiPlus, FiTrash2 } from "react-icons/fi";
 
 export default function MenuTab({
   items,
@@ -33,11 +33,16 @@ export default function MenuTab({
   }, [items, search, categoryFilter]);
 
   return (
-    <section className="mt-8 rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA] p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-6">
-      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
-          {copy.menuTitle}
-        </h2>
+    <section className="rounded-2xl border border-[#C9DAEE] bg-white p-5 shadow-sm transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8">
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6BC7F8] text-xl text-[#000438] shadow-sm">
+            <FiList aria-hidden="true" />
+          </span>
+          <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            {copy.menuTitle}
+          </h2>
+        </div>
         <button
           type="button"
           onClick={openAdd}
@@ -48,7 +53,7 @@ export default function MenuTab({
         </button>
       </div>
 
-      <div className="mt-5 grid gap-3 sm:grid-cols-[minmax(0,1fr)_220px]" role="search">
+      <div className="mt-6 grid gap-4 sm:grid-cols-[minmax(0,1fr)_220px]" role="search">
         <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
           {copy.searchDishes}
           <input
@@ -88,7 +93,7 @@ export default function MenuTab({
         </p>
       ) : (
         <div className="mt-6 overflow-hidden rounded-xl border border-[#C9DAEE] dark:border-[#1C2B55]">
-          <div className="hidden grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] gap-4 border-b border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] md:grid">
+          <div className="hidden grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] gap-4 border-b border-[#C9DAEE] bg-[#F7FAFF] px-5 py-3.5 text-xs font-bold text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] md:grid">
             <span>{copy.dishHeader}</span>
             <span>{copy.category}</span>
             <span>{copy.price}</span>
@@ -101,17 +106,17 @@ export default function MenuTab({
               return (
                 <li
                   key={item.id}
-                  className="grid gap-4 bg-[#F7FAFF]/60 p-4 dark:bg-[#0C1636]/40 md:grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] md:items-center"
+                  className="grid gap-4 bg-[#F7FAFF]/60 px-5 py-4 transition-colors hover:bg-[#E3EEFA]/70 dark:bg-[#050B24]/40 dark:hover:bg-[#0C1636]/70 md:grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] md:items-center"
                 >
-                  <div className="flex min-w-0 items-center gap-3">
+                  <div className="flex min-w-0 items-center gap-4">
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
                         alt={name}
-                        className="h-14 w-14 shrink-0 rounded-xl border border-[#C9DAEE] object-cover dark:border-[#1C2B55]"
+                        className="h-16 w-16 shrink-0 rounded-xl border border-[#C9DAEE] object-cover dark:border-[#1C2B55]"
                       />
                     ) : (
-                      <div className="h-14 w-14 shrink-0 rounded-xl border border-[#C9DAEE] bg-[#E3EEFA] dark:border-[#1C2B55] dark:bg-[#050B24]" />
+                      <div className="h-16 w-16 shrink-0 rounded-xl border border-[#C9DAEE] bg-[#E3EEFA] dark:border-[#1C2B55] dark:bg-[#050B24]" />
                     )}
                     <div className="min-w-0">
                       <h3 className="font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
@@ -138,7 +143,7 @@ export default function MenuTab({
                       aria-label={`${copy.available}: ${name}`}
                       aria-checked={item.available}
                       onClick={() => toggleAvailable(item)}
-                      className={`relative h-7 w-12 rounded-full border transition-colors ${focusRing} ${
+                      className={`relative h-7 w-12 shrink-0 rounded-full border transition-colors ${focusRing} ${
                         item.available
                           ? "border-[#1F6FB5] bg-[#6BC7F8] dark:border-[#6BC7F8] dark:bg-[#6BC7F8]"
                           : "border-[#C9DAEE] bg-[#C9DAEE] dark:border-[#1C2B55] dark:bg-[#1C2B55]"
@@ -162,7 +167,7 @@ export default function MenuTab({
                       type="button"
                       onClick={() => openEdit(item)}
                       aria-label={`${copy.edit} ${name}`}
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DAEE] text-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#6BC7F8] ${focusRing}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C9DAEE] text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRing}`}
                     >
                       <FiEdit2 aria-hidden="true" />
                     </button>
@@ -170,7 +175,7 @@ export default function MenuTab({
                       type="button"
                       onClick={() => removeDish(item)}
                       aria-label={`${copy.delete} ${name}`}
-                      className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DAEE] text-red-700 dark:border-[#1C2B55] dark:text-red-300 ${focusRing}`}
+                      className={`inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C9DAEE] text-red-700 transition-colors hover:border-[#FECACA] hover:bg-[#FEF2F2] dark:border-[#1C2B55] dark:text-red-300 dark:hover:border-[#7F1D1D] dark:hover:bg-[#450A0A]/60 ${focusRing}`}
                     >
                       <FiTrash2 aria-hidden="true" />
                     </button>

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { FiList } from "react-icons/fi";
 
 const imageUrlIsValid = (value) => {
   if (!value.trim()) return true;
@@ -78,12 +79,17 @@ export default function DishForm({
       <form
         onSubmit={submitDish}
         noValidate
-        className="my-6 w-full max-w-2xl rounded-3xl border border-[#C9DAEE] bg-[#F7FAFF] p-5 shadow-2xl dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-7"
+        className="my-6 w-full max-w-2xl rounded-3xl border border-[#C9DAEE] bg-[#F7FAFF] p-6 shadow-2xl dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-8"
       >
-        <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
-          {editingId ? copy.editDish : copy.addDish}
-        </h2>
-        <div className="mt-5 grid gap-4 sm:grid-cols-2">
+        <div className="flex items-center gap-3">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6BC7F8] text-xl text-[#000438] shadow-sm">
+            <FiList aria-hidden="true" />
+          </span>
+          <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            {editingId ? copy.editDish : copy.addDish}
+          </h2>
+        </div>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
           <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
             {copy.dishNameAr}
             <input
@@ -198,7 +204,7 @@ export default function DishForm({
               </span>
             )}
           </label>
-          <div className="sm:col-span-2">
+          <div className="rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA]/60 p-4 dark:border-[#1C2B55] dark:bg-[#0C1636]/60 sm:col-span-2 sm:p-5">
             <label className="block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
               {copy.uploadImage}
               <input
@@ -230,7 +236,7 @@ export default function DishForm({
               </div>
             )}
           </div>
-          <label className="flex items-center gap-3 text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+          <label className="flex items-center gap-3 rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA]/60 px-4 py-3 text-sm font-bold text-[#000438] dark:border-[#1C2B55] dark:bg-[#0C1636]/60 dark:text-[#EAF2FF] sm:col-span-2">
             <input
               name="available"
               type="checkbox"
@@ -246,7 +252,7 @@ export default function DishForm({
             {error}
           </p>
         )}
-        <div className="mt-6 flex flex-col-reverse gap-3 sm:flex-row sm:justify-end">
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#C9DAEE] pt-6 dark:border-[#1C2B55] sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={() => setFormOpen(false)}
