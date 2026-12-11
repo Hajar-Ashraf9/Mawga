@@ -5,7 +5,6 @@ import { FiImage } from "react-icons/fi";
 import { translations } from "../data/translations";
 import { getMenuItems } from "../services/menuService";
 import { addToCart } from "../store/cartSlice";
-import Reveal from "../components/Reveal";
 
 const focusRingPage =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
@@ -44,7 +43,7 @@ export default function Menu() {
     <>
       {/* Page Header & Category Filter */}
       <section className="bg-[#F7FAFF] pt-14 pb-10 transition-colors duration-300 dark:bg-[#050B24] sm:pt-20 sm:pb-12">
-        <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#1F6FB5] dark:text-[#6BC7F8]">
             {menuPage.eyebrow}
           </p>
@@ -93,7 +92,7 @@ export default function Menu() {
               );
             })}
           </div>
-        </Reveal>
+        </div>
       </section>
 
       {/* Categorized Dotted-Leader Menu List */}
@@ -112,19 +111,17 @@ export default function Menu() {
               if (dishes.length === 0) return null;
 
               return (
-                <Reveal key={category.id}>
+                <div key={category.id}>
                   <h2 className="font-heading text-2xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8] sm:text-3xl">
                     {category.title}
                   </h2>
 
                   <ul className="mt-5 divide-y divide-[#C9DAEE] border-y border-[#C9DAEE] dark:divide-[#1C2B55] dark:border-[#1C2B55]">
-                    {dishes.map((dish, index) => {
+                    {dishes.map((dish) => {
                       const dishName = lang === "ar" ? dish.nameAr : dish.nameEn;
                       return (
-                        <Reveal
-                          as="li"
+                        <li
                           key={dish.id}
-                          delay={index * 75}
                           className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:py-6"
                         >
                           <div className="shrink-0 overflow-hidden rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
@@ -169,11 +166,11 @@ export default function Menu() {
                               {menuPage.addToCart}
                             </button>
                           </div>
-                        </Reveal>
+                        </li>
                       );
                     })}
                   </ul>
-                </Reveal>
+                </div>
               );
             })
           )}

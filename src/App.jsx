@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Route, Routes } from "react-router-dom";
+import { Route, Routes, useNavigate } from "react-router-dom";
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import Home from "./pages/Home";
@@ -15,16 +15,58 @@ import Admin from "./pages/Admin";
 import AdminLogin from "./pages/AdminLogin";
 import OrderTracking from "./pages/OrderTracking";
 import ProtectedRoute from "./components/ProtectedRoute";
-import { restoreAdminSession } from "./store/authSlice";
+import { logoutAdmin, restoreAdminSession } from "./store/authSlice";
+import { INACTIVITY_TIMEOUT_MS } from "./config/adminAuth";
 
 export default function App() {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const mode = useSelector((state) => state.theme.mode);
   const lang = useSelector((state) => state.language.lang);
+  const isAdmin = useSelector((state) => state.auth.isAdmin);
 
   useEffect(() => {
     dispatch(restoreAdminSession());
   }, [dispatch]);
+
+  useEffect(() => {
+    if (!isAdmin) return undefined;
+
+    let timeoutId;
+    const logoutDueToInactivity = () => {
+      dispatch(logoutAdmin());
+      navigate("/AdminLogin", { replace: true });
+    };
+    const resetInactivityTimer = () => {
+      window.clearTimeout(timeoutId);
+      timeoutId = window.setTimeout(
+        logoutDueToInactivity,
+        INACTIVITY_TIMEOUT_MS
+      );
+    };
+    const activityEvents = [
+      "mousemove",
+      "mousedown",
+      "keydown",
+      "touchstart",
+      "scroll",
+      "pointerdown",
+    ];
+
+    activityEvents.forEach((eventName) => {
+      window.addEventListener(eventName, resetInactivityTimer, {
+        passive: true,
+      });
+    });
+    resetInactivityTimer();
+
+    return () => {
+      window.clearTimeout(timeoutId);
+      activityEvents.forEach((eventName) => {
+        window.removeEventListener(eventName, resetInactivityTimer);
+      });
+    };
+  }, [dispatch, isAdmin, navigate]);
 
   useEffect(() => {
     const html = document.documentElement;

@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
 import { FiEye, FiEyeOff, FiLock } from "react-icons/fi";
 import { loginAdmin } from "../store/authSlice";
+import { getLoginLockState } from "../config/adminAuth";
 import { translations } from "../data/translations";
 
 export default function AdminLogin() {
@@ -15,11 +16,53 @@ export default function AdminLogin() {
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+  const [lockedUntil, setLockedUntil] = useState(
+    () => getLoginLockState().lockedUntil
+  );
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    if (!lockedUntil) return undefined;
+    const intervalId = window.setInterval(() => {
+      const currentTime = Date.now();
+      setNow(currentTime);
+      if (currentTime >= lockedUntil) {
+        setLockedUntil(0);
+      }
+    }, 1000);
+    return () => window.clearInterval(intervalId);
+  }, [lockedUntil]);
+
+  const remainingMs = Math.max(0, lockedUntil - now);
+  const isLocked = remainingMs > 0;
+  const remainingSeconds = Math.ceil(remainingMs / 1000);
+  const remainingMinutes = Math.floor(remainingSeconds / 60);
+  const remainingClock = `${String(remainingMinutes).padStart(2, "0")}:${String(
+    remainingSeconds % 60
+  ).padStart(2, "0")}`;
+  const lockoutMessage =
+    lang === "ar"
+      ? `تم قفل تسجيل الدخول مؤقتًا بعد 5 محاولات خاطئة. حاول مرة أخرى بعد ${remainingMinutes} ${
+          remainingMinutes === 1
+            ? "دقيقة"
+            : remainingMinutes === 2
+              ? "دقيقتين"
+              : "دقائق"
+        } (${remainingClock}).`
+      : `Too many incorrect password attempts. Login is locked. Try again in ${remainingMinutes} ${
+          remainingMinutes === 1 ? "minute" : "minutes"
+        } (${remainingClock}).`;
 
   if (isAdmin) return <Navigate to="/Admin" replace />;
 
   const submitLogin = async (event) => {
     event.preventDefault();
+
+    if (isLocked) {
+      setNow(Date.now());
+      return;
+    }
+
     setError("");
 
     try {
@@ -27,11 +70,17 @@ export default function AdminLogin() {
       const destination = location.state?.from?.pathname || "/Admin";
       navigate(destination, { replace: true });
     } catch (reason) {
-      setError(
-        reason === "not-configured"
-          ? copy.passwordNotConfigured
-          : copy.invalidPassword
-      );
+      if (reason === "locked") {
+        setLockedUntil(getLoginLockState().lockedUntil);
+        setNow(Date.now());
+        setError("");
+      } else {
+        setError(
+          reason === "not-configured"
+            ? copy.passwordNotConfigured
+            : copy.invalidPassword
+        );
+      }
     }
   };
 
@@ -64,7 +113,8 @@ export default function AdminLogin() {
                 }}
                 placeholder={copy.passwordPlaceholder}
                 required
-                className={`w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                disabled={isLocked}
+                className={`w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
               />
               <button
                 type="button"
@@ -81,9 +131,15 @@ export default function AdminLogin() {
               {error}
             </p>
           )}
+          {isLocked && (
+            <p role="alert" className="mt-3 text-sm font-bold text-red-700 dark:text-red-300">
+              {lockoutMessage}
+            </p>
+          )}
           <button
             type="submit"
-            className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-3.5 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
+            disabled={isLocked}
+            className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-3.5 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
           >
             {copy.submit}
           </button>

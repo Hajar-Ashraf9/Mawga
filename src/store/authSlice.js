@@ -1,7 +1,10 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import {
+  clearLoginAttempts,
   clearStoredAdminSession,
+  getLoginLockState,
   isAdminPasswordConfigured,
+  recordFailedLoginAttempt,
   verifyAdminPassword,
 } from "../config/adminAuth";
 
@@ -20,16 +23,23 @@ export const loginAdmin = createAsyncThunk(
       return rejectWithValue("not-configured");
     }
 
-    if (!verifyAdminPassword(password)) {
-      return rejectWithValue("invalid-password");
+    if (getLoginLockState().isLocked) {
+      return rejectWithValue("locked");
     }
 
+    if (!verifyAdminPassword(password)) {
+      const nextState = recordFailedLoginAttempt();
+      return rejectWithValue(nextState.isLocked ? "locked" : "invalid-password");
+    }
+
+    clearLoginAttempts();
     return true;
   }
 );
 
 export const logoutAdmin = createAsyncThunk("auth/logoutAdmin", async () => {
   clearStoredAdminSession();
+  clearLoginAttempts();
 });
 
 const authSlice = createSlice({
