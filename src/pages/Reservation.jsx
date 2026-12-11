@@ -1,11 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { useSearchParams } from "react-router-dom";
 import { FiCalendar, FiCheckCircle, FiClock, FiUsers } from "react-icons/fi";
+import { FaWhatsapp } from "react-icons/fa";
 import { translations } from "../data/translations";
 import VisitUs from "../components/VisitUs";
 import terraceImg from "../assets/mawga-terrace.png";
 import Reveal from "../components/Reveal";
+import DishImage from "../components/DishImage";
+import { getMenuItems } from "../services/menuService";
 
 const RESERVATION_STORAGE_KEY = "mawga_reservation_confirmation";
 
@@ -70,6 +73,23 @@ export default function Reservation() {
         notes: "",
       }
   );
+  const [featuredDishes, setFeaturedDishes] = useState([]);
+
+  useEffect(() => {
+    let active = true;
+    getMenuItems()
+      .then((items) => {
+        if (active) {
+          setFeaturedDishes(items.filter((item) => item.available).slice(0, 3));
+        }
+      })
+      .catch(() => {
+        // Ignore menu load failures; confirmation details still render.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const updateField = (event) => {
     setForm((current) => ({ ...current, [event.target.name]: event.target.value }));
@@ -80,24 +100,27 @@ export default function Reservation() {
     .toISOString()
     .split("T")[0];
 
-  const submitReservation = (event) => {
-    event.preventDefault();
-
+  const buildWhatsAppHref = (data) => {
     const guestLabel =
-      form.guests === "1" ? reservation.guestLabel : reservation.guestsLabelSuffix;
+      data.guests === "1" ? reservation.guestLabel : reservation.guestsLabelSuffix;
     const message = [
       reservation.whatsappPrefix,
       "",
-      `${reservation.messageName}: ${form.name}`,
-      `${reservation.messagePhone}: ${form.phone}`,
-      `${reservation.messageDate}: ${form.date}`,
-      `${reservation.messageTime}: ${form.time}`,
-      `${reservation.messageGuests}: ${form.guests} ${guestLabel}`,
-      `${reservation.messageOccasion}: ${form.occasion}`,
-      form.notes ? `${reservation.messageNotes}: ${form.notes}` : "",
+      `${reservation.messageName}: ${data.name}`,
+      `${reservation.messagePhone}: ${data.phone}`,
+      `${reservation.messageDate}: ${data.date}`,
+      `${reservation.messageTime}: ${data.time}`,
+      `${reservation.messageGuests}: ${data.guests} ${guestLabel}`,
+      `${reservation.messageOccasion}: ${data.occasion}`,
+      data.notes ? `${reservation.messageNotes}: ${data.notes}` : "",
     ]
       .filter(Boolean)
       .join("\n");
+    return `https://wa.me/${visit.whatsappNumber}?text=${encodeURIComponent(message)}`;
+  };
+
+  const submitReservation = (event) => {
+    event.preventDefault();
 
     const confirmationData = { ...form };
     setConfirmation(confirmationData);
@@ -121,12 +144,6 @@ export default function Reservation() {
     if (form.notes) params.set("notes", form.notes);
     params.set("confirmed", "true");
     setSearchParams(params, { replace: true });
-
-    window.open(
-      `https://wa.me/${visit.whatsappNumber}?text=${encodeURIComponent(message)}`,
-      "_blank",
-      "noopener,noreferrer"
-    );
   };
 
   const startNewReservation = () => {
@@ -228,13 +245,58 @@ export default function Reservation() {
                     </div>
                   ))}
                 </dl>
-                <button
-                  type="button"
-                  onClick={startNewReservation}
-                  className="mt-6 w-full rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] sm:w-auto"
-                >
-                  {reservation.newReservation}
-                </button>
+                {featuredDishes.length > 0 && (
+                  <div className="mx-auto mt-6 max-w-lg text-start">
+                    <h3 className="text-center font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
+                      {reservation.featuredDishesTitle}
+                    </h3>
+                    <ul className="mt-3 grid gap-3 sm:grid-cols-3">
+                      {featuredDishes.map((dish) => {
+                        const dishName = lang === "ar" ? dish.nameAr : dish.nameEn;
+                        return (
+                          <li
+                            key={dish.id}
+                            className="overflow-hidden rounded-2xl border border-[#C9DAEE] bg-white dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                          >
+                            <DishImage
+                              dish={dish}
+                              alt={dishName}
+                              width={160}
+                              height={112}
+                              className="h-36 w-full object-cover sm:h-28"
+                            />
+                            <div className="p-2.5 text-center">
+                              <p className="truncate font-heading text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                                {dishName}
+                              </p>
+                              <p className="mt-0.5 text-xs font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                                {lang === "ar" ? `${dish.price} ج.م` : `${dish.price} EGP`}
+                              </p>
+                            </div>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                )}
+                <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <a
+                    href={buildWhatsAppHref(confirmation)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6BC7F8] px-7 py-3.5 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] sm:w-auto"
+                  >
+                    <FaWhatsapp aria-hidden="true" className="text-xl" />
+                    <span>{reservation.whatsappCta}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={startNewReservation}
+                    className="w-full rounded-full border border-[#C9DAEE] bg-white px-7 py-3.5 text-base font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#E3EEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#0C1636] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] sm:w-auto"
+                  >
+                    {reservation.newReservation}
+                  </button>
+                </div>
               </div>
             </Reveal>
           ) : (
