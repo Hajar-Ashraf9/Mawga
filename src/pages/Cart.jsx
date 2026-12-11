@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
@@ -11,7 +11,9 @@ import {
   selectCartTotal,
 } from "../store/cartSlice";
 import { createOrder, formatOrderNumber } from "../services/orderService";
+import { getMenuItems } from "../services/menuService";
 import Reveal from "../components/Reveal";
+import DishImage from "../components/DishImage";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
@@ -41,6 +43,24 @@ export default function Cart() {
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
+  const [menuImagesById, setMenuImagesById] = useState(() => new Map());
+
+  useEffect(() => {
+    let active = true;
+    getMenuItems()
+      .then((menuItems) => {
+        if (!active) return;
+        setMenuImagesById(
+          new Map(menuItems.map((menuItem) => [menuItem.id, menuItem.imageUrl]))
+        );
+      })
+      .catch(() => {
+        // Fallback to seed/gallery images when menu storage is unavailable.
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const formatPrice = (price) =>
     lang === "ar" ? `${price} ج.م` : `${price} EGP`;
@@ -230,6 +250,38 @@ export default function Cart() {
               <p className="mt-3 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-base">
                 {copy.successText}
               </p>
+              {Array.isArray(completedOrder.items) && completedOrder.items.length > 0 && (
+                <ul className="mt-5 divide-y divide-[#C9DAEE] rounded-2xl border border-[#C9DAEE] bg-white px-4 text-start dark:divide-[#1C2B55] dark:border-[#1C2B55] dark:bg-[#0C1636]">
+                  {completedOrder.items.map((item, index) => (
+                    <li
+                      key={`${item.id ?? item.name ?? "item"}-${index}`}
+                      className="flex items-center gap-3 py-3"
+                    >
+                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
+                        <DishImage
+                          dish={item}
+                          menuImagesById={menuImagesById}
+                          alt={item.name}
+                          width={56}
+                          height={56}
+                          className="h-12 w-12 object-cover sm:h-14 sm:w-14"
+                        />
+                      </div>
+                      <div className="min-w-0 flex-1">
+                        <p className="truncate font-heading text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-base">
+                          {item.name}
+                        </p>
+                        <p className="text-xs text-[#4A5F85] dark:text-[#A5B5D6]" dir="ltr">
+                          × {item.qty}
+                        </p>
+                      </div>
+                      <span className="shrink-0 text-sm font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                        {formatPrice((Number(item.price) || 0) * (Number(item.qty) || 0))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="mt-4 font-heading text-xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
                 {copy.total}: {formatPrice(completedOrder.total)}
               </p>
@@ -278,7 +330,18 @@ export default function Cart() {
                   const name = lang === "ar" ? item.nameAr : item.nameEn;
                   return (
                     <li key={item.id} className="py-5 sm:py-6">
-                      <div className="flex items-center gap-3">
+                      <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
+                        <div className="shrink-0 overflow-hidden rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
+                          <DishImage
+                            dish={item}
+                            menuImagesById={menuImagesById}
+                            alt={name}
+                            width={80}
+                            height={80}
+                            className="h-16 w-16 object-cover sm:h-20 sm:w-20"
+                          />
+                        </div>
+
                         <div className="min-w-0 flex-1">
                           <h2 className="font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF]">
                             {name}
@@ -288,7 +351,10 @@ export default function Cart() {
                           </p>
                         </div>
 
-                        <div className="flex items-center gap-2" aria-label={copy.quantity}>
+                        <div
+                          className="ms-auto flex items-center gap-2"
+                          aria-label={copy.quantity}
+                        >
                           <button
                             type="button"
                             onClick={() =>

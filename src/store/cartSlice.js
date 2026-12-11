@@ -38,6 +38,7 @@ const cartSlice = createSlice({
           nameAr: dish.nameAr,
           nameEn: dish.nameEn,
           price: dish.price,
+          imageUrl: dish.imageUrl || "",
           qty: 1,
         });
       }
