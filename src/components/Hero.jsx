@@ -53,13 +53,7 @@ export default function Hero() {
             {hero.title}
           </h1>
 
-          <p
-            className={`hero-enter-text mt-5 max-w-xl text-base leading-relaxed text-[#FFF4E6]/90 drop-shadow dark:text-[#FFF4E6]/90 sm:text-lg ${
-              lang === "en"
-                ? "rounded-2xl bg-[#062625]/55 px-4 py-3 backdrop-blur-[2px] [text-shadow:0_1px_12px_#062625,0_1px_3px_#062625]"
-                : ""
-            }`}
-          >
+          <p className="hero-enter-text mt-5 max-w-xl rounded-2xl bg-[#062625]/55 px-4 py-3 text-base leading-relaxed text-[#FFF4E6]/90 backdrop-blur-[2px] [text-shadow:0_1px_12px_#062625,0_1px_3px_#062625] drop-shadow dark:text-[#FFF4E6]/90 sm:text-lg">
             {hero.subtitle}
           </p>
 
