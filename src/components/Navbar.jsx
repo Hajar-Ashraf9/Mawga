@@ -6,6 +6,7 @@ import { toggleTheme } from "../store/themeSlice";
 import { toggleLanguage } from "../store/languageSlice";
 import { selectCartCount } from "../store/cartSlice";
 import { translations } from "../data/translations";
+import logoFull from "../assets/mawga-logo.png";
 
 const navItems = [
   { id: "home", to: "/", end: true },
@@ -80,13 +81,17 @@ export default function Navbar() {
         <Link
           to="/"
           onClick={() => setMobileOpen(false)}
-          className={`shrink-0 rounded-md px-1 font-heading text-2xl font-bold tracking-wide transition-colors sm:text-3xl ${
+          className={`flex shrink-0 items-center gap-2 rounded-md px-1 font-heading text-2xl font-bold tracking-wide transition-colors sm:text-3xl ${
             transparentOverHero
               ? "text-[#FFF4E6] hover:text-[#FF8A65]"
               : "text-[#0F766E] hover:text-[#073B3A] dark:text-[#2DD4BF] dark:hover:text-[#FFF4E6]"
           } ${focusRing}`}
         >
-          {copy.brand}
+          <img
+            src={logoFull}
+            alt="Mawga"
+            className="h-12 w-auto shrink-0 object-contain sm:h-14"
+          />
         </Link>
 
         {/* Desktop links */}

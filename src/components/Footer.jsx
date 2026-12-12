@@ -2,6 +2,7 @@ import { useSelector } from "react-redux";
 import { Link, NavLink } from "react-router-dom";
 import { FaFacebookF, FaInstagram, FaWhatsapp } from "react-icons/fa";
 import { translations } from "../data/translations";
+import logoFull from "../assets/mawga-logo.png";
 
 const footerLinks = [
   { id: "home", to: "/", end: true },
@@ -44,7 +45,11 @@ export default function Footer() {
               to="/"
               className={`inline-block rounded-md px-1 font-heading text-3xl font-bold text-[#073B3A] transition-colors hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:text-[#2DD4BF] ${focusRing}`}
             >
-              {brand}
+              <img
+                src={logoFull}
+                alt={brand}
+                className="block h-24 w-auto max-w-full object-contain"
+              />
             </Link>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
               {footer.tagline}

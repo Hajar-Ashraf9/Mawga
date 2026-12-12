@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Navigate, useLocation, useNavigate } from "react-router-dom";
-import { FiEye, FiEyeOff, FiLock } from "react-icons/fi";
+import { FiEye, FiEyeOff } from "react-icons/fi";
 import { loginAdmin } from "../store/authSlice";
 import { getLoginLockState } from "../config/adminAuth";
 import { translations } from "../data/translations";
+import logoFull from "../assets/mawga-logo.png";
 
 export default function AdminLogin() {
   const dispatch = useDispatch();
@@ -90,9 +91,11 @@ export default function AdminLogin() {
   return (
     <main className="flex min-h-screen items-center justify-center bg-[#FFF8EE] px-4 py-12 transition-colors duration-300 dark:bg-[#062625]">
       <section className="w-full max-w-md rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FF8A65] text-xl text-[#073B3A]">
-          <FiLock aria-hidden="true" />
-        </div>
+        <img
+          src={logoFull}
+          alt={translations[lang].hero.title}
+          className="mx-auto block h-36 w-auto max-w-full object-contain"
+        />
         <h1 className="mt-5 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
           {copy.title}
         </h1>
