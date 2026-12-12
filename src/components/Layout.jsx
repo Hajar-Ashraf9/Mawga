@@ -7,7 +7,7 @@ export default function Layout() {
   const isHome = pathname === "/";
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F7FAFF] text-[#000438] transition-colors duration-300 dark:bg-[#050B24] dark:text-[#EAF2FF]">
+    <div className="flex min-h-screen flex-col bg-[#FFF8EE] text-[#073B3A] transition-colors duration-300 dark:bg-[#062625] dark:text-[#FFF4E6]">
       <Navbar />
       <main className={isHome ? "flex-1" : "flex-1 pt-16"}>
         <Outlet />

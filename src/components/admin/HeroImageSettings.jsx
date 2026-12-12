@@ -131,43 +131,43 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
   return (
     <section
       aria-labelledby="hero-image-settings-title"
-      className="rounded-2xl border border-[#C9DAEE] bg-white p-6 shadow-sm transition-colors dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8"
+      className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8"
     >
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#6BC7F8] text-xl text-[#000438] shadow-sm">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
           <FiImage aria-hidden="true" />
         </span>
         <h2
           id="hero-image-settings-title"
-          className="font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-2xl"
+          className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl"
         >
           {heroCopy.settingsTitle}
         </h2>
       </div>
 
-      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+      <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
         {heroCopy.description}
       </p>
 
       <div className="mt-6">
-        <p className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+        <p className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
           {previewLabel}
         </p>
         <img
           src={previewSrc}
           alt={previewLabel}
-          className="mt-3 h-64 w-full rounded-xl border border-[#C9DAEE] object-cover dark:border-[#1C2B55] sm:h-80"
+          className="mt-3 h-64 w-full rounded-xl border border-[#E8D8C3] object-cover dark:border-[#1C4F4B] sm:h-80"
         />
       </div>
 
-      <label className="mt-6 block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+      <label className="mt-6 block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
         {heroCopy.uploadLabel}
         <input
           ref={fileInputRef}
           type="file"
           accept="image/*"
           onChange={handleFileChange}
-          className={`mt-2 block w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#6BC7F8] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#000438] outline-none focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] dark:file:bg-[#6BC7F8] dark:file:text-[#050B24] ${focusRing}`}
+          className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#062625] dark:file:bg-[#FF8A65] dark:file:text-[#062625] ${focusRing}`}
         />
       </label>
 
@@ -182,18 +182,18 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
       {success && (
         <p
           role="status"
-          className="mt-4 rounded-xl border border-[#C9DAEE] bg-[#E3EEFA] px-4 py-3 text-sm font-bold text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8]"
+          className="mt-4 rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-sm font-bold text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]"
         >
           {success}
         </p>
       )}
 
-      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#C9DAEE] pt-6 dark:border-[#1C2B55] sm:flex-row sm:justify-end">
+      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#E8D8C3] pt-6 dark:border-[#1C4F4B] sm:flex-row sm:justify-end">
         <button
           type="button"
           onClick={handleUseDefault}
           disabled={!canUseDefault}
-          className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#C9DAEE] px-6 py-3 text-sm font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRing}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#E8D8C3] px-6 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#1C4F4B] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
         >
           <FiTrash2 aria-hidden="true" />
           {heroCopy.useDefault}
@@ -202,7 +202,7 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
           type="button"
           onClick={handleSaveHeroImage}
           disabled={!canSave}
-          className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#6BC7F8] px-6 py-3 text-sm font-bold text-[#000438] shadow-sm transition-colors hover:bg-[#0A1A6B] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#F7FAFF] ${focusRing}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-full bg-[#FF8A65] px-6 py-3 text-sm font-bold text-[#073B3A] shadow-sm transition-colors hover:bg-[#0F766E] hover:text-white disabled:cursor-not-allowed disabled:opacity-50 dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#FFF8EE] ${focusRing}`}
         >
           <FiSave aria-hidden="true" />
           {saving ? heroCopy.saving : heroCopy.save}

@@ -471,10 +471,10 @@ export default function Admin() {
   };
 
   const focusRing =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
   const focusRingSidebar =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E3EEFA] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#0C1636]";
-  const inputClass = `mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`;
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#0B3533]";
+  const inputClass = `mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#062625] dark:placeholder:text-[#B9D2CC] ${focusRing}`;
   const tabs = [
     { id: "overview", label: copy.tabs.overview, icon: FiHome },
     { id: "top-dishes", label: copy.tabs.topDishes, icon: FiAward },
@@ -520,7 +520,7 @@ export default function Admin() {
       viewBox="0 0 36 28"
       fill="none"
       aria-hidden="true"
-      className="h-7 w-9 shrink-0 text-[#1F6FB5] dark:text-[#6BC7F8]"
+      className="h-7 w-9 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]"
     >
       <path
         d="M25 14c-3.5-5-9.5-7.5-16-6.5C11 11 11 17 9 20.5c6.5 1 12.5-1.5 16-6.5Z"
@@ -545,12 +545,12 @@ export default function Admin() {
   );
 
   return (
-    <div className="min-h-screen bg-[#F7FAFF] text-[#000438] transition-colors duration-300 dark:bg-[#050B24] dark:text-[#EAF2FF] lg:flex">
+    <div className="min-h-screen bg-[#FFF8EE] text-[#073B3A] transition-colors duration-300 dark:bg-[#062625] dark:text-[#FFF4E6] lg:flex">
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#C9DAEE] bg-[#E3EEFA]/95 px-4 py-3 backdrop-blur dark:border-[#1C2B55] dark:bg-[#0C1636]/95 lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E8D8C3] bg-[#FFF1E0]/95 px-4 py-3 backdrop-blur dark:border-[#1C4F4B] dark:bg-[#0B3533]/95 lg:hidden">
         <div className="flex items-center gap-2.5">
           {brandMark}
-          <span className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+          <span className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
             {brandName}
           </span>
         </div>
@@ -560,7 +560,7 @@ export default function Admin() {
           aria-expanded={sidebarOpen}
           aria-controls="admin-sidebar"
           aria-label={publicNavCopy.toggleMenu}
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] text-xl text-[#000438] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] ${focusRingSidebar}`}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingSidebar}`}
         >
           <FiMenu aria-hidden="true" />
         </button>
@@ -571,14 +571,14 @@ export default function Admin() {
         <div
           aria-hidden="true"
           onClick={() => setSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-[#050B24]/65 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-40 bg-[#062625]/65 backdrop-blur-sm lg:hidden"
         />
       )}
 
       {/* Sidebar */}
       <aside
         id="admin-sidebar"
-        className={`fixed inset-y-0 start-0 z-50 flex w-64 shrink-0 flex-col justify-between border-e border-[#C9DAEE] bg-[#E3EEFA] p-5 transition-transform duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 start-0 z-50 flex w-64 shrink-0 flex-col justify-between border-e border-[#E8D8C3] bg-[#FFF1E0] p-5 transition-transform duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
           sidebarOpen
             ? "translate-x-0"
             : lang === "ar"
@@ -590,7 +590,7 @@ export default function Admin() {
           <div className="flex items-center justify-between gap-2 pb-6">
             <div className="flex items-center gap-2.5">
               {brandMark}
-              <span className="font-heading text-3xl font-bold tracking-wide text-[#000438] dark:text-[#EAF2FF]">
+              <span className="font-heading text-3xl font-bold tracking-wide text-[#073B3A] dark:text-[#FFF4E6]">
                 {brandName}
               </span>
             </div>
@@ -598,7 +598,7 @@ export default function Admin() {
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label={publicNavCopy.toggleMenu}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#C9DAEE] text-lg text-[#4A5F85] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#A5B5D6] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] lg:hidden ${focusRingSidebar}`}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8D8C3] text-lg text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#B9D2CC] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] lg:hidden ${focusRingSidebar}`}
             >
               <FiX aria-hidden="true" />
             </button>
@@ -629,16 +629,16 @@ export default function Admin() {
                   }}
                   className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm font-bold transition-colors ${focusRingSidebar} ${
                     isActive
-                      ? "bg-[#6BC7F8] text-[#000438] shadow-sm"
-                      : "text-[#4A5F85] hover:bg-[#F7FAFF] hover:text-[#1F6FB5] dark:text-[#A5B5D6] dark:hover:bg-[#050B24]/60 dark:hover:text-[#6BC7F8]"
+                      ? "bg-[#FF8A65] text-[#073B3A] shadow-sm"
+                      : "text-[#5C7A76] hover:bg-[#FFF8EE] hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:bg-[#062625]/60 dark:hover:text-[#2DD4BF]"
                   }`}
                 >
                   <Icon
                     aria-hidden="true"
                     className={`shrink-0 text-lg ${
                       isActive
-                        ? "text-[#000438]"
-                        : "text-[#1F6FB5] dark:text-[#6BC7F8]"
+                        ? "text-[#073B3A]"
+                        : "text-[#0F766E] dark:text-[#2DD4BF]"
                     }`}
                   />
                   <span>{tab.label}</span>
@@ -648,16 +648,16 @@ export default function Admin() {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-[#C9DAEE] pt-4 dark:border-[#1C2B55]">
+        <div className="space-y-3 border-t border-[#E8D8C3] pt-4 dark:border-[#1C4F4B]">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => dispatch(toggleLanguage())}
               aria-label={publicNavCopy.switchLang}
               title={publicNavCopy.switchLang}
-              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#C9DAEE] bg-[#F7FAFF] px-3.5 text-sm font-bold text-[#000438] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] dark:hover:border-[#6BC7F8] dark:hover:text-[#6BC7F8] ${focusRingSidebar}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-3.5 text-sm font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingSidebar}`}
             >
-              <FiGlobe aria-hidden="true" className="text-[#1F6FB5] dark:text-[#6BC7F8]" />
+              <FiGlobe aria-hidden="true" className="text-[#0F766E] dark:text-[#2DD4BF]" />
               <span>{publicNavCopy.langBadge}</span>
             </button>
 
@@ -666,15 +666,15 @@ export default function Admin() {
               onClick={() => dispatch(toggleTheme())}
               aria-label={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
               title={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
-              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#C9DAEE] bg-[#F7FAFF] px-3 text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] ${focusRingSidebar}`}
+              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-3 text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] ${focusRingSidebar}`}
             >
               <FiSun
                 aria-hidden="true"
                 className={`text-base transition-opacity ${mode === "light" ? "opacity-100" : "opacity-45"}`}
               />
-              <span className="h-5 w-9 rounded-full bg-[#C9DAEE] p-0.5 transition-colors dark:bg-[#1C2B55]">
+              <span className="h-5 w-9 rounded-full bg-[#E8D8C3] p-0.5 transition-colors dark:bg-[#1C4F4B]">
                 <span
-                  className={`block h-4 w-4 rounded-full bg-[#1F6FB5] transition-transform dark:bg-[#6BC7F8] ${
+                  className={`block h-4 w-4 rounded-full bg-[#0F766E] transition-transform dark:bg-[#FF8A65] ${
                     mode === "dark"
                       ? lang === "ar"
                         ? "-translate-x-4"
@@ -693,7 +693,7 @@ export default function Admin() {
           <button
             type="button"
             onClick={logout}
-            className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-2.5 text-sm font-bold text-[#4A5F85] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRingSidebar}`}
+            className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2.5 text-sm font-bold text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#B9D2CC] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRingSidebar}`}
           >
             <FiLogOut aria-hidden="true" className="text-base" />
             <span>{copy.logout}</span>
@@ -705,7 +705,7 @@ export default function Admin() {
       <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-6xl">
           <header className="mb-8">
-            <h1 className="font-heading text-3xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-4xl">
+            <h1 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl">
               {copy.title}
             </h1>
           </header>

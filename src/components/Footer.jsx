@@ -14,7 +14,7 @@ const footerLinks = [
 ];
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#E3EEFA] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#0C1636]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#0B3533]";
 
 export default function Footer() {
   const lang = useSelector((state) => state.language.lang);
@@ -28,32 +28,32 @@ export default function Footer() {
   const linkClass = ({ isActive }) =>
     `inline-block rounded-md px-1 py-0.5 text-sm transition-colors ${focusRing} ${
       isActive
-        ? "font-bold text-[#1F6FB5] dark:text-[#6BC7F8]"
-        : "font-medium text-[#4A5F85] hover:text-[#1F6FB5] dark:text-[#A5B5D6] dark:hover:text-[#6BC7F8]"
+        ? "font-bold text-[#0F766E] dark:text-[#2DD4BF]"
+        : "font-medium text-[#5C7A76] hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF]"
     }`;
 
-  const socialBtnClass = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#C9DAEE] bg-[#F7FAFF] text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRing}`;
+  const socialBtnClass = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`;
 
   return (
-    <footer className="border-t border-[#C9DAEE] bg-[#E3EEFA] transition-colors duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636]">
+    <footer className="border-t border-[#E8D8C3] bg-[#FFF1E0] transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand & Tagline */}
           <div>
             <Link
               to="/"
-              className={`inline-block rounded-md px-1 font-heading text-3xl font-bold text-[#000438] transition-colors hover:text-[#1F6FB5] dark:text-[#EAF2FF] dark:hover:text-[#6BC7F8] ${focusRing}`}
+              className={`inline-block rounded-md px-1 font-heading text-3xl font-bold text-[#073B3A] transition-colors hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:text-[#2DD4BF] ${focusRing}`}
             >
               {brand}
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
               {footer.tagline}
             </p>
           </div>
 
           {/* Route Links */}
           <div>
-            <h3 className="font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
+            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {footer.linksTitle}
             </h3>
             <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
@@ -69,13 +69,13 @@ export default function Footer() {
 
           {/* Contact & Social */}
           <div>
-            <h3 className="font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
+            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {footer.contactTitle}
             </h3>
-            <p className="mt-3 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-3 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
               {visit.locationPrimary}
             </p>
-            <p className="mt-1 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-1 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
               {visit.hoursPrimary}
             </p>
 
@@ -107,7 +107,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#C9DAEE] pt-6 text-center text-xs text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6]">
+        <div className="mt-10 border-t border-[#E8D8C3] pt-6 text-center text-xs text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC]">
           {footer.copyright}
         </div>
       </div>

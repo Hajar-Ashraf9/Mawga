@@ -23,7 +23,7 @@ import {
 } from "../services/orderService";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1CA7C1] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-offset-[#050B24]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-offset-[#062625]";
 
 const orderSteps = [
   { key: "new", icon: FiPackage },
@@ -406,28 +406,28 @@ export default function OrderTracking() {
   };
 
   return (
-    <main className="min-h-screen bg-[#F7FAFF] px-4 pb-16 pt-24 transition-colors duration-300 dark:bg-[#050B24] sm:px-6 sm:pt-28">
+    <main className="min-h-screen bg-[#FFF8EE] px-4 pb-16 pt-24 transition-colors duration-300 dark:bg-[#062625] sm:px-6 sm:pt-28">
       <div className="mx-auto max-w-4xl">
         <header className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-bold tracking-wide text-[#1CA7C1]">
+          <p className="text-sm font-bold tracking-wide text-[#0F766E]">
             {copy.eyebrow}
           </p>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#0B3C5D] dark:text-[#EAF2FF] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl">
             {copy.title}
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+          <p className="mt-4 text-base leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
             {copy.description}
           </p>
         </header>
 
-        <section className="mt-8 rounded-3xl border border-[#C9DAEE] bg-white p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8">
+        <section className="mt-8 rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
           <form onSubmit={searchOrder} className="grid gap-5 sm:grid-cols-2">
-            <label className="block text-sm font-bold text-[#0B3C5D] dark:text-[#EAF2FF]">
+            <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {copy.searchTypeLabel}
               <select
                 value={searchType}
                 onChange={handleSearchTypeChange}
-                className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal text-[#0A1442] outline-none transition-colors focus:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] ${focusRing}`}
+                className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-base font-normal text-[#073B3A] outline-none transition-colors focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#FFF4E6] ${focusRing}`}
               >
                 {searchTypeOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -436,7 +436,7 @@ export default function OrderTracking() {
                 ))}
               </select>
             </label>
-            <label className="block text-sm font-bold text-[#0B3C5D] dark:text-[#EAF2FF]">
+            <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {activeSearchField.label}
               <input
                 type={activeSearchField.type}
@@ -450,14 +450,14 @@ export default function OrderTracking() {
                 placeholder={activeSearchField.placeholder}
                 autoComplete={activeSearchField.autoComplete}
                 dir={activeSearchField.dir}
-                className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 text-base font-normal text-[#0A1442] outline-none transition-colors placeholder:text-[#4A5F85] focus:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#EAF2FF] ${focusRing}`}
+                className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-base font-normal text-[#073B3A] outline-none transition-colors placeholder:text-[#5C7A76] focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#FFF4E6] ${focusRing}`}
               />
             </label>
             <div className="sm:col-span-2">
               <button
                 type="submit"
                 disabled={searching}
-                className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3C5D] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#1CA7C1] disabled:cursor-wait disabled:opacity-70 sm:w-auto ${focusRing}`}
+                className={`inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#073B3A] px-7 py-3.5 text-sm font-bold text-white transition-colors hover:bg-[#0F766E] disabled:cursor-wait disabled:opacity-70 sm:w-auto ${focusRing}`}
               >
                 <FiSearch aria-hidden="true" />
                 {searching ? copy.searching : copy.searchButton}
@@ -474,15 +474,15 @@ export default function OrderTracking() {
         {results.length > 0 && (
           <section
             aria-labelledby="tracking-results-title"
-            className="mt-8 rounded-3xl border border-[#C9DAEE] bg-white p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8"
+            className="mt-8 rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8"
           >
             <h2
               id="tracking-results-title"
-              className="font-heading text-xl font-bold text-[#0A1442] dark:text-[#EAF2FF]"
+              className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6]"
             >
               {copy.resultsTitle}
             </h2>
-            <p className="mt-1 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-1 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
               {copy.selectOrder}
             </p>
             <ul className="mt-4 space-y-3">
@@ -500,23 +500,23 @@ export default function OrderTracking() {
                       aria-pressed={isSelected}
                       className={`flex w-full flex-wrap items-center gap-x-4 gap-y-1 rounded-2xl border px-4 py-3 text-start text-sm transition-colors ${focusRing} ${
                         isSelected
-                          ? "border-[#1CA7C1] bg-[#1CA7C1]/10 dark:bg-[#1CA7C1]/15"
-                          : "border-[#C9DAEE] bg-[#F7FAFF] hover:border-[#1CA7C1] dark:border-[#1C2B55] dark:bg-[#050B24]/50"
+                          ? "border-[#0F766E] bg-[#0F766E]/10 dark:bg-[#0F766E]/15"
+                          : "border-[#E8D8C3] bg-[#FFF8EE] hover:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625]/50"
                       }`}
                     >
-                      <span dir="ltr" className="font-heading font-bold text-[#0B3C5D] dark:text-[#6BC7F8]">
+                      <span dir="ltr" className="font-heading font-bold text-[#073B3A] dark:text-[#2DD4BF]">
                         #{formatOrderNumber(candidate)}
                       </span>
-                      <span className="font-semibold text-[#0A1442] dark:text-[#EAF2FF]">
+                      <span className="font-semibold text-[#073B3A] dark:text-[#FFF4E6]">
                         {candidate.customerName || "—"}
                       </span>
-                      <span className="text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <span className="text-[#5C7A76] dark:text-[#B9D2CC]">
                         {statusLabels[candidateStatus] || copy.statusNew}
                       </span>
-                      <span className="text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <span className="text-[#5C7A76] dark:text-[#B9D2CC]">
                         {formatDate(candidate.createdAt)}
                       </span>
-                      <span className="ms-auto font-bold text-[#0B3C5D] dark:text-[#1CA7C1]">
+                      <span className="ms-auto font-bold text-[#073B3A] dark:text-[#2DD4BF]">
                         {formatPrice(candidate.total)}
                       </span>
                     </button>
@@ -533,8 +533,8 @@ export default function OrderTracking() {
             aria-live="polite"
             className="mt-8 space-y-5 motion-safe:animate-[fadeIn_350ms_ease-out]"
           >
-            <article className="overflow-hidden rounded-3xl border border-[#C9DAEE] bg-white shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636]">
-              <div className="flex flex-col gap-3 bg-[#0B3C5D] px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <article className="overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533]">
+              <div className="flex flex-col gap-3 bg-[#073B3A] px-5 py-5 text-white sm:flex-row sm:items-center sm:justify-between sm:px-8">
                 <div>
                   <p className="text-sm font-semibold text-white/75">{copy.detailsTitle}</p>
                   <h2 id="tracking-details-title" className="mt-1 font-heading text-2xl font-bold">
@@ -544,7 +544,7 @@ export default function OrderTracking() {
                     </span>
                   </h2>
                 </div>
-                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-bold">
+                <span className="inline-flex w-fit items-center gap-2 rounded-full bg-[#FFF1E0]/10 px-4 py-2 text-sm font-bold">
                   {normalizedOrderStatus === "cancelled" ? (
                     <FiXCircle aria-hidden="true" />
                   ) : (
@@ -554,20 +554,20 @@ export default function OrderTracking() {
                 </span>
               </div>
 
-              <div className="grid gap-4 border-b border-[#C9DAEE] p-5 dark:border-[#1C2B55] sm:grid-cols-2 sm:p-8">
+              <div className="grid gap-4 border-b border-[#E8D8C3] p-5 dark:border-[#1C4F4B] sm:grid-cols-2 sm:p-8">
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-[#4A5F85] dark:text-[#A5B5D6]">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#5C7A76] dark:text-[#B9D2CC]">
                     {copy.customerName}
                   </p>
-                  <p className="mt-1 font-semibold text-[#0A1442] dark:text-[#EAF2FF]">
+                  <p className="mt-1 font-semibold text-[#073B3A] dark:text-[#FFF4E6]">
                     {order.customerName || "—"}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs font-bold uppercase tracking-wide text-[#4A5F85] dark:text-[#A5B5D6]">
+                  <p className="text-xs font-bold uppercase tracking-wide text-[#5C7A76] dark:text-[#B9D2CC]">
                     {copy.orderDate}
                   </p>
-                  <p className="mt-1 text-sm font-semibold text-[#0A1442] dark:text-[#EAF2FF]">
+                  <p className="mt-1 text-sm font-semibold text-[#073B3A] dark:text-[#FFF4E6]">
                     {formatDate(order.createdAt)}
                   </p>
                 </div>
@@ -575,7 +575,7 @@ export default function OrderTracking() {
 
               <div className="p-5 sm:p-8">
                 {normalizedOrderStatus === "cancelled" ? (
-                  <div className="flex gap-3 rounded-2xl border border-[#F2E3C6] bg-[#F2E3C6]/50 p-4 text-[#0B3C5D] dark:border-[#7A6339] dark:bg-[#7A6339]/20 dark:text-[#F2E3C6]">
+                  <div className="flex gap-3 rounded-2xl border border-[#F2E3C6] bg-[#F2E3C6]/50 p-4 text-[#073B3A] dark:border-[#7A6339] dark:bg-[#7A6339]/20 dark:text-[#F2E3C6]">
                     <FiXCircle className="mt-0.5 shrink-0 text-xl" aria-hidden="true" />
                     <div>
                       <h3 className="font-bold">{copy.statusCancelled}</h3>
@@ -584,13 +584,13 @@ export default function OrderTracking() {
                   </div>
                 ) : (
                   <div>
-                    <h3 className="font-heading text-lg font-bold text-[#0A1442] dark:text-[#EAF2FF]">
+                    <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.orderStatus}
                     </h3>
                     <ol className="relative mt-6 grid grid-cols-4 gap-1">
-                      <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-[#C9DAEE] dark:bg-[#1C2B55]" />
+                      <div className="absolute inset-x-[12.5%] top-5 h-1 rounded-full bg-[#E8D8C3] dark:bg-[#1C4F4B]" />
                       <div
-                        className="absolute start-[12.5%] top-5 h-1 rounded-full bg-[#1CA7C1] transition-all duration-500"
+                        className="absolute start-[12.5%] top-5 h-1 rounded-full bg-[#0F766E] transition-all duration-500"
                         style={{
                           width: `${(orderStatusIndex / (orderSteps.length - 1)) * 75}%`,
                         }}
@@ -616,13 +616,13 @@ export default function OrderTracking() {
                             <span
                               className={`flex h-10 w-10 items-center justify-center rounded-full border-2 transition-colors ${
                                 complete
-                                  ? "border-[#1CA7C1] bg-[#1CA7C1] text-white"
-                                  : "border-[#C9DAEE] bg-white text-[#4A5F85] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#A5B5D6]"
-                              } ${current ? "motion-safe:animate-pulse ring-4 ring-[#1CA7C1]/20" : ""}`}
+                                  ? "border-[#0F766E] bg-[#0F766E] text-white"
+                                  : "border-[#E8D8C3] bg-[#FFF1E0] text-[#5C7A76] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#B9D2CC]"
+                              } ${current ? "motion-safe:animate-pulse ring-4 ring-[#0F766E]/20" : ""}`}
                             >
                               <Icon aria-hidden="true" />
                             </span>
-                            <span className={`mt-2 text-xs font-bold sm:text-sm ${complete ? "text-[#0B3C5D] dark:text-[#6BC7F8]" : "text-[#4A5F85] dark:text-[#A5B5D6]"}`}>
+                            <span className={`mt-2 text-xs font-bold sm:text-sm ${complete ? "text-[#073B3A] dark:text-[#2DD4BF]" : "text-[#5C7A76] dark:text-[#B9D2CC]"}`}>
                               {label}
                             </span>
                           </li>
@@ -633,44 +633,44 @@ export default function OrderTracking() {
                 )}
               </div>
 
-              <div className="grid gap-6 border-t border-[#C9DAEE] bg-[#F7FAFF]/70 p-5 dark:border-[#1C2B55] dark:bg-[#050B24]/40 sm:grid-cols-[1.2fr_0.8fr] sm:p-8">
+              <div className="grid gap-6 border-t border-[#E8D8C3] bg-[#FFF8EE]/70 p-5 dark:border-[#1C4F4B] dark:bg-[#062625]/40 sm:grid-cols-[1.2fr_0.8fr] sm:p-8">
                 <div>
-                  <h3 className="font-heading text-lg font-bold text-[#0A1442] dark:text-[#EAF2FF]">
+                  <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                     {copy.itemsTitle}
                   </h3>
                   {Array.isArray(order.items) && order.items.length > 0 ? (
-                    <ul className="mt-3 divide-y divide-[#C9DAEE] dark:divide-[#1C2B55]">
+                    <ul className="mt-3 divide-y divide-[#E8D8C3] dark:divide-[#1C4F4B]">
                       {order.items.map((item, index) => (
                         <li key={`${item.id ?? item.name ?? "item"}-${index}`} className="flex items-start justify-between gap-3 py-3 text-sm">
-                          <span className="min-w-0 text-[#4A5F85] dark:text-[#A5B5D6]">
+                          <span className="min-w-0 text-[#5C7A76] dark:text-[#B9D2CC]">
                             {item.name || "—"} <span dir="ltr">× {item.qty}</span>
                           </span>
-                          <span className="shrink-0 font-bold text-[#0B3C5D] dark:text-[#1CA7C1]">
+                          <span className="shrink-0 font-bold text-[#073B3A] dark:text-[#2DD4BF]">
                             {formatPrice((Number(item.price) || 0) * (Number(item.qty) || 0))}
                           </span>
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="mt-3 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+                    <p className="mt-3 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
                       {copy.noItems}
                     </p>
                   )}
-                  <p className="mt-4 flex items-center justify-between border-t border-[#C9DAEE] pt-4 font-heading text-lg font-bold text-[#0A1442] dark:border-[#1C2B55] dark:text-[#EAF2FF]">
+                  <p className="mt-4 flex items-center justify-between border-t border-[#E8D8C3] pt-4 font-heading text-lg font-bold text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#FFF4E6]">
                     <span>{copy.total}</span>
-                    <span className="text-[#0B3C5D] dark:text-[#1CA7C1]">
+                    <span className="text-[#073B3A] dark:text-[#2DD4BF]">
                       {formatPrice(order.total)}
                     </span>
                   </p>
                 </div>
 
-                <div className="rounded-2xl border border-[#C9DAEE] bg-white p-4 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-5">
+                <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-4 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-5">
                   <dl className="space-y-4">
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wide text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <dt className="text-xs font-bold uppercase tracking-wide text-[#5C7A76] dark:text-[#B9D2CC]">
                         {copy.paymentMethod}
                       </dt>
-                      <dd className="mt-1 font-semibold text-[#0A1442] dark:text-[#EAF2FF]">
+                      <dd className="mt-1 font-semibold text-[#073B3A] dark:text-[#FFF4E6]">
                         {paymentMethodText}
                         {order.paymentMethod === "wallet" && order.paymentProvider
                           ? ` · ${order.paymentProvider === "vodafone" ? cartCopy.paymentVodafone : order.paymentProvider === "etisalat" ? cartCopy.paymentEtisalat : order.paymentProvider === "orange" ? cartCopy.paymentOrange : ""}`
@@ -678,7 +678,7 @@ export default function OrderTracking() {
                       </dd>
                     </div>
                     <div>
-                      <dt className="text-xs font-bold uppercase tracking-wide text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <dt className="text-xs font-bold uppercase tracking-wide text-[#5C7A76] dark:text-[#B9D2CC]">
                         {copy.paymentStatus}
                       </dt>
                       <dd>
@@ -688,12 +688,12 @@ export default function OrderTracking() {
                               ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-200"
                               : paymentStatus === "rejected"
                                 ? "bg-red-100 text-red-800 dark:bg-red-950/50 dark:text-red-200"
-                                : "bg-[#F2E3C6] text-[#0B3C5D] dark:bg-[#7A6339]/40 dark:text-[#F2E3C6]"
+                                : "bg-[#F2E3C6] text-[#073B3A] dark:bg-[#7A6339]/40 dark:text-[#F2E3C6]"
                           }`}
                         >
                           {paymentStatusText[0]}
                         </span>
-                        <p className="mt-2 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+                        <p className="mt-2 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
                           {paymentStatusText[1]}
                         </p>
                       </dd>
@@ -703,22 +703,22 @@ export default function OrderTracking() {
                   {paymentStatus === "rejected" && (
                     <form
                       onSubmit={submitReplacementProof}
-                      className="mt-5 border-t border-[#C9DAEE] pt-5 dark:border-[#1C2B55]"
+                      className="mt-5 border-t border-[#E8D8C3] pt-5 dark:border-[#1C4F4B]"
                     >
-                      <h3 className="font-heading text-base font-bold text-[#0A1442] dark:text-[#EAF2FF]">
+                      <h3 className="font-heading text-base font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                         {copy.uploadTitle}
                       </h3>
-                      <p className="mt-1 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <p className="mt-1 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
                         {copy.uploadInstructions}
                       </p>
-                      <label className="mt-4 block text-sm font-bold text-[#0A1442] dark:text-[#EAF2FF]">
+                      <label className="mt-4 block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                         {copy.uploadLabel}
                         <input
                           ref={proofInputRef}
                           type="file"
                           accept="image/*"
                           onChange={handleProofSelection}
-                          className={`mt-2 block w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#1CA7C1] file:px-4 file:py-2 file:font-bold file:text-white dark:border-[#1C2B55] dark:bg-[#050B24] ${focusRing}`}
+                          className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#0F766E] file:px-4 file:py-2 file:font-bold file:text-white dark:border-[#1C4F4B] dark:bg-[#062625] ${focusRing}`}
                         />
                       </label>
                       {selectedProof && (
@@ -726,12 +726,12 @@ export default function OrderTracking() {
                           <img
                             src={selectedProof}
                             alt={copy.uploadLabel}
-                            className="max-h-56 w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] object-contain dark:border-[#1C2B55] dark:bg-[#050B24]"
+                            className="max-h-56 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] object-contain dark:border-[#1C4F4B] dark:bg-[#062625]"
                           />
                           <button
                             type="button"
                             onClick={removeSelectedProof}
-                            className={`mt-2 rounded-full border border-[#C9DAEE] px-4 py-2 text-sm font-bold text-[#0B3C5D] transition-colors hover:border-[#1CA7C1] hover:bg-[#1CA7C1]/10 dark:border-[#1C2B55] dark:text-[#EAF2FF] ${focusRing}`}
+                            className={`mt-2 rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:bg-[#0F766E]/10 dark:border-[#1C4F4B] dark:text-[#FFF4E6] ${focusRing}`}
                           >
                             {copy.removeImage}
                           </button>
@@ -750,7 +750,7 @@ export default function OrderTracking() {
                       <button
                         type="submit"
                         disabled={submittingProof}
-                        className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#0B3C5D] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#1CA7C1] disabled:cursor-wait disabled:opacity-70 ${focusRing}`}
+                        className={`mt-4 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#073B3A] px-5 py-3 text-sm font-bold text-white transition-colors hover:bg-[#0F766E] disabled:cursor-wait disabled:opacity-70 ${focusRing}`}
                       >
                         <FiUpload aria-hidden="true" />
                         {submittingProof ? copy.submittingProof : copy.submitProof}

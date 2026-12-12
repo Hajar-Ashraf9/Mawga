@@ -5,7 +5,7 @@ import { translations } from "../data/translations";
 import Reveal from "./Reveal";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
 
 export default function VisitUs() {
   const lang = useSelector((state) => state.language.lang);
@@ -19,56 +19,56 @@ export default function VisitUs() {
     <section
       id="visit"
       aria-labelledby="visit-heading"
-      className="bg-[#F7FAFF] py-16 transition-colors duration-300 dark:bg-[#050B24] sm:py-24"
+      className="bg-[#FFF8EE] py-16 transition-colors duration-300 dark:bg-[#062625] sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal className="text-center">
-          <p className="text-sm font-bold tracking-wide text-[#1F6FB5] dark:text-[#6BC7F8]">
+          <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {visit.eyebrow}
           </p>
           <h2
             id="visit-heading"
-            className="mt-2 font-heading text-4xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-5xl"
+            className="mt-2 font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl"
           >
             {visit.title}
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:text-lg">
             {visit.subtitle}
           </p>
         </Reveal>
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {/* Opening Hours */}
-          <div className="rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA]/45 p-6 dark:border-[#1C2B55] dark:bg-[#0C1636]/45 sm:p-8">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C9DAEE] bg-[#F7FAFF] text-xl text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8]">
+          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#1C4F4B] dark:bg-[#0B3533]/45 sm:p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]">
               <FiClock aria-hidden="true" />
             </div>
-            <h3 className="mt-4 font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {visit.hoursTitle}
             </h3>
-            <p className="mt-2 text-base font-medium text-[#000438] dark:text-[#EAF2FF]">
+            <p className="mt-2 text-base font-medium text-[#073B3A] dark:text-[#FFF4E6]">
               {visit.hoursPrimary}
             </p>
-            <p className="mt-1.5 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-1.5 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
               {visit.hoursNote}
             </p>
           </div>
 
           {/* Location & Phone */}
-          <div className="rounded-2xl border border-[#C9DAEE] bg-[#E3EEFA]/45 p-6 dark:border-[#1C2B55] dark:bg-[#0C1636]/45 sm:p-8">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#C9DAEE] bg-[#F7FAFF] text-xl text-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#050B24] dark:text-[#6BC7F8]">
+          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#1C4F4B] dark:bg-[#0B3533]/45 sm:p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]">
               <FiMapPin aria-hidden="true" />
             </div>
-            <h3 className="mt-4 font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+            <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {visit.locationTitle}
             </h3>
-            <p className="mt-2 text-base font-medium text-[#000438] dark:text-[#EAF2FF]">
+            <p className="mt-2 text-base font-medium text-[#073B3A] dark:text-[#FFF4E6]">
               {visit.locationPrimary}
             </p>
-            <p className="mt-1.5 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-1.5 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
               {visit.locationNote}
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+            <p className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
               <FiPhone aria-hidden="true" />
               <span className="sr-only">{visit.phoneLabel}: </span>
               <span dir="ltr">{visit.phoneDisplay}</span>
@@ -82,12 +82,12 @@ export default function VisitUs() {
             href={whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] sm:w-auto ${focusRing}`}
+            className={`inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#FF8A65] px-8 py-4 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] sm:w-auto ${focusRing}`}
           >
             <FaWhatsapp aria-hidden="true" className="text-xl" />
             <span>{visit.bookingCta}</span>
           </a>
-          <p className="mt-3 text-sm text-[#4A5F85] dark:text-[#A5B5D6]">
+          <p className="mt-3 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
             {visit.bookingNote}
           </p>
         </div>

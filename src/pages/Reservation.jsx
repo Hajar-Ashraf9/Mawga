@@ -188,57 +188,57 @@ export default function Reservation() {
 
   return (
     <>
-      <section className="relative overflow-hidden bg-[#050B24] pt-14 pb-12 text-white sm:pt-20 sm:pb-16">
+      <section className="relative overflow-hidden bg-[#062625] pt-14 pb-12 text-white sm:pt-20 sm:pb-16">
         <img
           src={terraceImg}
           alt=""
           aria-hidden="true"
           className="animate-image-zoom absolute inset-0 h-full w-full object-cover"
         />
-        <div aria-hidden="true" className="absolute inset-0 bg-[#050B24]/75" />
+        <div aria-hidden="true" className="absolute inset-0 bg-[#062625]/75" />
         <Reveal className="relative mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className="text-sm font-bold tracking-wide text-[#6BC7F8]">
+          <p className="text-sm font-bold tracking-wide text-[#FF8A65]">
             {reservation.eyebrow}
           </p>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#EAF2FF] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-bold text-[#FFF4E6] sm:text-5xl">
             {reservation.title}
           </h1>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#EAF2FF]/90 sm:text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#FFF4E6]/90 sm:text-lg">
             {reservation.subtitle}
           </p>
         </Reveal>
       </section>
 
-      <section className="border-y border-[#C9DAEE] bg-[#E3EEFA] py-14 transition-colors duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:py-20">
+      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
         <div className="mx-auto grid max-w-5xl gap-8 px-4 sm:px-6 lg:grid-cols-[1fr_280px]">
           {confirmation ? (
             <Reveal
               as="section"
-              className="animate-fade-up card-lift rounded-3xl border border-[#C9DAEE] bg-[#F7FAFF] p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-8"
+              className="animate-fade-up card-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-8"
             >
               <div role="status" aria-live="polite" className="text-center">
                 <FiCheckCircle
                   aria-hidden="true"
-                  className="mx-auto text-5xl text-[#1F6FB5] dark:text-[#6BC7F8]"
+                  className="mx-auto text-5xl text-[#0F766E] dark:text-[#2DD4BF]"
                 />
-                <h2 className="mt-4 font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-3xl">
+                <h2 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-3xl">
                   {reservation.confirmationTitle}
                 </h2>
-                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-base">
+                <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:text-base">
                   {reservation.confirmationMessage}
                 </p>
                 <dl className="mx-auto mt-6 grid max-w-md gap-3 text-start sm:grid-cols-2">
                   {confirmationRows.map((row) => (
                     <div
                       key={row.label}
-                      className="rounded-2xl border border-[#C9DAEE] bg-white px-4 py-3 dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                      className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                     >
-                      <dt className="text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+                      <dt className="text-xs font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                         {row.label}
                       </dt>
                       <dd
                         dir={row.ltr ? "ltr" : undefined}
-                        className="mt-1 font-semibold text-[#000438] dark:text-[#EAF2FF]"
+                        className="mt-1 font-semibold text-[#073B3A] dark:text-[#FFF4E6]"
                       >
                         {row.value}
                       </dd>
@@ -247,7 +247,7 @@ export default function Reservation() {
                 </dl>
                 {featuredDishes.length > 0 && (
                   <div className="mx-auto mt-6 max-w-lg text-start">
-                    <h3 className="text-center font-heading text-lg font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <h3 className="text-center font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {reservation.featuredDishesTitle}
                     </h3>
                     <ul className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -256,7 +256,7 @@ export default function Reservation() {
                         return (
                           <li
                             key={dish.id}
-                            className="overflow-hidden rounded-2xl border border-[#C9DAEE] bg-white dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                            className="overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                           >
                             <DishImage
                               dish={dish}
@@ -266,10 +266,10 @@ export default function Reservation() {
                               className="h-36 w-full object-cover sm:h-28"
                             />
                             <div className="p-2.5 text-center">
-                              <p className="truncate font-heading text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                              <p className="truncate font-heading text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                                 {dishName}
                               </p>
-                              <p className="mt-0.5 text-xs font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                              <p className="mt-0.5 text-xs font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                                 {lang === "ar" ? `${dish.price} ج.م` : `${dish.price} EGP`}
                               </p>
                             </div>
@@ -284,7 +284,7 @@ export default function Reservation() {
                     href={buildWhatsAppHref(confirmation)}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#6BC7F8] px-7 py-3.5 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] sm:w-auto"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#FF8A65] px-7 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] sm:w-auto"
                   >
                     <FaWhatsapp aria-hidden="true" className="text-xl" />
                     <span>{reservation.whatsappCta}</span>
@@ -292,7 +292,7 @@ export default function Reservation() {
                   <button
                     type="button"
                     onClick={startNewReservation}
-                    className="w-full rounded-full border border-[#C9DAEE] bg-white px-7 py-3.5 text-base font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#E3EEFA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#0C1636] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] sm:w-auto"
+                    className="w-full rounded-full border border-[#E8D8C3] bg-[#FFF1E0] px-7 py-3.5 text-base font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FFF1E0] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] sm:w-auto"
                   >
                     {reservation.newReservation}
                   </button>
@@ -302,10 +302,10 @@ export default function Reservation() {
           ) : (
           <Reveal as="form"
             onSubmit={submitReservation}
-            className="animate-fade-up card-lift rounded-3xl border border-[#C9DAEE] bg-[#F7FAFF] p-5 shadow-sm dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-8"
+            className="animate-fade-up card-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.nameLabel}
                 <input
                   name="name"
@@ -313,10 +313,10 @@ export default function Reservation() {
                   onChange={updateField}
                   placeholder={reservation.namePlaceholder}
                   required
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC]"
                 />
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.phoneLabel}
                 <input
                   name="phone"
@@ -325,10 +325,10 @@ export default function Reservation() {
                   onChange={updateField}
                   placeholder={reservation.phonePlaceholder}
                   required
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC]"
                 />
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.dateLabel}
                 <input
                   name="date"
@@ -337,10 +337,10 @@ export default function Reservation() {
                   value={form.date}
                   onChange={updateField}
                   required
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                 />
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.timeLabel}
                 <input
                   name="time"
@@ -348,16 +348,16 @@ export default function Reservation() {
                   value={form.time}
                   onChange={updateField}
                   required
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                 />
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.guestsLabel}
                 <select
                   name="guests"
                   value={form.guests}
                   onChange={updateField}
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                 >
                   {Array.from({ length: 12 }, (_, index) => index + 1).map((count) => (
                     <option key={count} value={count}>
@@ -366,13 +366,13 @@ export default function Reservation() {
                   ))}
                 </select>
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {reservation.occasionLabel}
                 <select
                   name="occasion"
                   value={form.occasion}
                   onChange={updateField}
-                  className="mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636]"
+                  className="mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533]"
                 >
                   {reservation.occasionOptions.map((option) => (
                     <option key={option} value={option}>
@@ -381,7 +381,7 @@ export default function Reservation() {
                   ))}
                 </select>
               </label>
-              <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+              <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
                 {reservation.notesLabel}
                 <textarea
                   name="notes"
@@ -389,32 +389,32 @@ export default function Reservation() {
                   onChange={updateField}
                   rows="4"
                   placeholder={reservation.notesPlaceholder}
-                  className="mt-2 w-full resize-y rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6]"
+                  className="mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC]"
                 />
               </label>
             </div>
             <button
               type="submit"
-              className="mt-6 w-full rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF]"
+              className="mt-6 w-full rounded-full bg-[#FF8A65] px-8 py-4 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF]"
             >
               {reservation.submit}
             </button>
           </Reveal>
           )}
 
-          <aside className="rounded-3xl border border-[#C9DAEE] bg-[#F7FAFF] p-6 dark:border-[#1C2B55] dark:bg-[#050B24]">
-            <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+          <aside className="rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 dark:border-[#1C4F4B] dark:bg-[#062625]">
+            <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {reservation.quickTitle}
             </h2>
-            <p className="mt-3 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+            <p className="mt-3 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
               {reservation.quickSubtitle}
             </p>
-            <ul className="mt-6 space-y-4 text-sm text-[#000438] dark:text-[#EAF2FF]">
-              <li className="flex items-center gap-3"><FiCalendar className="text-[#1F6FB5] dark:text-[#6BC7F8]" />{visit.hoursPrimary}</li>
-              <li className="flex items-center gap-3"><FiClock className="text-[#1F6FB5] dark:text-[#6BC7F8]" />{visit.hoursNote}</li>
-              <li className="flex items-center gap-3"><FiUsers className="text-[#1F6FB5] dark:text-[#6BC7F8]" />{visit.locationPrimary}</li>
+            <ul className="mt-6 space-y-4 text-sm text-[#073B3A] dark:text-[#FFF4E6]">
+              <li className="flex items-center gap-3"><FiCalendar className="text-[#0F766E] dark:text-[#2DD4BF]" />{visit.hoursPrimary}</li>
+              <li className="flex items-center gap-3"><FiClock className="text-[#0F766E] dark:text-[#2DD4BF]" />{visit.hoursNote}</li>
+              <li className="flex items-center gap-3"><FiUsers className="text-[#0F766E] dark:text-[#2DD4BF]" />{visit.locationPrimary}</li>
             </ul>
-            <p className="mt-6 border-t border-[#C9DAEE] pt-5 text-xs leading-relaxed text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6]">
+            <p className="mt-6 border-t border-[#E8D8C3] pt-5 text-xs leading-relaxed text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC]">
               {reservation.disclaimer}
             </p>
           </aside>

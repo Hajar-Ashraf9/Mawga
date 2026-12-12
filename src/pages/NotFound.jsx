@@ -6,7 +6,7 @@ export default function NotFound() {
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6">
-      <h1 className="font-heading text-4xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-5xl">
+      <h1 className="font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl">
         {translations[lang].pages.notFound}
       </h1>
     </section>

@@ -85,23 +85,23 @@ export default function AdminLogin() {
   };
 
   const focusRing =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#F7FAFF] px-4 py-12 transition-colors duration-300 dark:bg-[#050B24]">
-      <section className="w-full max-w-md rounded-3xl border border-[#C9DAEE] bg-[#E3EEFA] p-6 shadow-sm dark:border-[#1C2B55] dark:bg-[#0C1636] sm:p-8">
-        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#6BC7F8] text-xl text-[#000438]">
+    <main className="flex min-h-screen items-center justify-center bg-[#FFF8EE] px-4 py-12 transition-colors duration-300 dark:bg-[#062625]">
+      <section className="w-full max-w-md rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+        <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#FF8A65] text-xl text-[#073B3A]">
           <FiLock aria-hidden="true" />
         </div>
-        <h1 className="mt-5 font-heading text-3xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+        <h1 className="mt-5 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
           {copy.title}
         </h1>
-        <p className="mt-2 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+        <p className="mt-2 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
           {copy.subtitle}
         </p>
 
         <form onSubmit={submitLogin} className="mt-6">
-          <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+          <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
             {copy.passwordLabel}
             <span className="relative mt-2 block">
               <input
@@ -114,13 +114,13 @@ export default function AdminLogin() {
                 placeholder={copy.passwordPlaceholder}
                 required
                 disabled={isLocked}
-                className={`w-full rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#1C2B55] dark:bg-[#050B24] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                className={`w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#1C4F4B] dark:bg-[#062625] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
               />
               <button
                 type="button"
                 onClick={() => setShowPassword((current) => !current)}
                 aria-label={showPassword ? copy.hidePassword : copy.showPassword}
-                className={`absolute inset-y-0 end-2 my-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-[#1F6FB5] dark:text-[#6BC7F8] ${focusRing}`}
+                className={`absolute inset-y-0 end-2 my-auto inline-flex h-9 w-9 items-center justify-center rounded-full text-[#0F766E] dark:text-[#2DD4BF] ${focusRing}`}
               >
                 {showPassword ? <FiEyeOff /> : <FiEye />}
               </button>
@@ -139,13 +139,13 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isLocked}
-            className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-3.5 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
+            className={`mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
           >
             {copy.submit}
           </button>
         </form>
 
-        <p className="mt-5 rounded-xl border border-[#C9DAEE] px-4 py-3 text-xs leading-relaxed text-[#4A5F85] dark:border-[#1C2B55] dark:text-[#A5B5D6]">
+        <p className="mt-5 rounded-xl border border-[#E8D8C3] px-4 py-3 text-xs leading-relaxed text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC]">
           {copy.securityNotice}
         </p>
       </section>

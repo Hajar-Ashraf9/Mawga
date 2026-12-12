@@ -16,7 +16,7 @@ import Reveal from "../components/Reveal";
 import DishImage from "../components/DishImage";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1F6FB5] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F7FAFF] dark:focus-visible:ring-[#6BC7F8] dark:focus-visible:ring-offset-[#050B24]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
 
 export default function Cart() {
   const dispatch = useDispatch();
@@ -226,38 +226,38 @@ export default function Cart() {
 
   return (
     <>
-      <section className="bg-[#F7FAFF] pt-14 pb-10 transition-colors duration-300 dark:bg-[#050B24] sm:pt-20 sm:pb-12">
+      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#062625] sm:pt-20 sm:pb-12">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
-          <p className="text-sm font-bold tracking-wide text-[#1F6FB5] dark:text-[#6BC7F8]">
+          <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {copy.eyebrow}
           </p>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-5xl">
+          <h1 className="mt-2 font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl">
             {copy.title}
           </h1>
         </Reveal>
       </section>
 
-      <section className="border-y border-[#C9DAEE] bg-[#E3EEFA] py-14 transition-colors duration-300 dark:border-[#1C2B55] dark:bg-[#0C1636] sm:py-20">
+      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           {completedOrder ? (
             <div
               role="status"
-              className="mx-auto max-w-xl rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] p-6 text-center dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-8"
+              className="mx-auto max-w-xl rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-center dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-8"
             >
-              <h2 className="font-heading text-3xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+              <h2 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {copy.successTitle}
               </h2>
-              <p className="mt-3 text-sm leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:text-base">
+              <p className="mt-3 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:text-base">
                 {copy.successText}
               </p>
               {Array.isArray(completedOrder.items) && completedOrder.items.length > 0 && (
-                <ul className="mt-5 divide-y divide-[#C9DAEE] rounded-2xl border border-[#C9DAEE] bg-white px-4 text-start dark:divide-[#1C2B55] dark:border-[#1C2B55] dark:bg-[#0C1636]">
+                <ul className="mt-5 divide-y divide-[#E8D8C3] rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 text-start dark:divide-[#1C4F4B] dark:border-[#1C4F4B] dark:bg-[#0B3533]">
                   {completedOrder.items.map((item, index) => (
                     <li
                       key={`${item.id ?? item.name ?? "item"}-${index}`}
                       className="flex items-center gap-3 py-3"
                     >
-                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
+                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]">
                         <DishImage
                           dish={item}
                           menuImagesById={menuImagesById}
@@ -268,37 +268,37 @@ export default function Cart() {
                         />
                       </div>
                       <div className="min-w-0 flex-1">
-                        <p className="truncate font-heading text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:text-base">
+                        <p className="truncate font-heading text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-base">
                           {item.name}
                         </p>
-                        <p className="text-xs text-[#4A5F85] dark:text-[#A5B5D6]" dir="ltr">
+                        <p className="text-xs text-[#5C7A76] dark:text-[#B9D2CC]" dir="ltr">
                           × {item.qty}
                         </p>
                       </div>
-                      <span className="shrink-0 text-sm font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                      <span className="shrink-0 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                         {formatPrice((Number(item.price) || 0) * (Number(item.qty) || 0))}
                       </span>
                     </li>
                   ))}
                 </ul>
               )}
-              <p className="mt-4 font-heading text-xl font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+              <p className="mt-4 font-heading text-xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                 {copy.total}: {formatPrice(completedOrder.total)}
               </p>
-              <p className="mt-2 text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+              <p className="mt-2 text-sm font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                 {copy.orderNumberLabel}:{" "}
-                <span dir="ltr" className="inline-block text-[#0B3C5D] dark:text-[#1CA7C1]">
+                <span dir="ltr" className="inline-block text-[#073B3A] dark:text-[#2DD4BF]">
                   {formatOrderNumber(completedOrder)}
                 </span>
               </p>
-              <p className="mt-3 text-sm font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+              <p className="mt-3 text-sm font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                 {completedOrder.paymentMethod === "cash"
                   ? copy.paymentCashPending
                   : copy.paymentPending}
               </p>
               <Link
                 to="/order-tracking"
-                className={`mt-5 inline-block rounded-full border border-[#1CA7C1] px-7 py-3 text-sm font-bold text-[#0B3C5D] transition-colors hover:bg-[#1CA7C1] hover:text-white dark:text-[#EAF2FF] dark:hover:text-[#050B24] ${focusRing}`}
+                className={`mt-5 inline-block rounded-full border border-[#0F766E] px-7 py-3 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-white dark:text-[#FFF4E6] dark:hover:text-[#062625] ${focusRing}`}
               >
                 {copy.trackOrder}
               </Link>
@@ -306,32 +306,32 @@ export default function Cart() {
                 href={buildWhatsAppHref()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
+                className={`mt-6 inline-block rounded-full bg-[#FF8A65] px-7 py-3 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
               >
                 {copy.whatsappOrder}
               </a>
             </div>
           ) : items.length === 0 ? (
             <div className="text-center">
-              <p className="text-base leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+              <p className="text-base leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
                 {copy.empty}
               </p>
               <Link
                 to="/menu"
-                className={`mt-6 inline-block rounded-full bg-[#6BC7F8] px-7 py-3 text-sm font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
+                className={`mt-6 inline-block rounded-full bg-[#FF8A65] px-7 py-3 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
               >
                 {copy.browseMenu}
               </Link>
             </div>
           ) : (
             <>
-              <ul className="divide-y divide-[#C9DAEE] border-y border-[#C9DAEE] dark:divide-[#1C2B55] dark:border-[#1C2B55]">
+              <ul className="divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#1C4F4B] dark:border-[#1C4F4B]">
                 {items.map((item) => {
                   const name = lang === "ar" ? item.nameAr : item.nameEn;
                   return (
                     <li key={item.id} className="py-5 sm:py-6">
                       <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
-                        <div className="shrink-0 overflow-hidden rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] dark:border-[#1C2B55] dark:bg-[#050B24]">
+                        <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]">
                           <DishImage
                             dish={item}
                             menuImagesById={menuImagesById}
@@ -343,10 +343,10 @@ export default function Cart() {
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <h2 className="font-heading text-xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+                          <h2 className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                             {name}
                           </h2>
-                          <p className="mt-1 text-sm font-bold text-[#1F6FB5] dark:text-[#6BC7F8]">
+                          <p className="mt-1 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                             {formatPrice(item.price)}
                           </p>
                         </div>
@@ -361,13 +361,13 @@ export default function Cart() {
                               dispatch(changeQuantity({ id: item.id, qty: item.qty - 1 }))
                             }
                             aria-label={`${copy.decrease} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DAEE] text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#6BC7F8] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiMinus aria-hidden="true" />
                           </button>
                           <span
                             aria-live="polite"
-                            className="w-8 text-center font-bold text-[#000438] dark:text-[#EAF2FF]"
+                            className="w-8 text-center font-bold text-[#073B3A] dark:text-[#FFF4E6]"
                           >
                             {item.qty}
                           </span>
@@ -377,7 +377,7 @@ export default function Cart() {
                               dispatch(changeQuantity({ id: item.id, qty: item.qty + 1 }))
                             }
                             aria-label={`${copy.increase} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DAEE] text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#6BC7F8] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiPlus aria-hidden="true" />
                           </button>
@@ -385,7 +385,7 @@ export default function Cart() {
                             type="button"
                             onClick={() => dispatch(removeFromCart(item.id))}
                             aria-label={`${copy.remove} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#C9DAEE] text-[#4A5F85] transition-colors hover:border-[#1F6FB5] hover:text-[#1F6FB5] dark:border-[#1C2B55] dark:text-[#A5B5D6] dark:hover:text-[#6BC7F8] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiTrash2 aria-hidden="true" />
                           </button>
@@ -400,24 +400,24 @@ export default function Cart() {
                 <button
                   type="button"
                   onClick={() => dispatch(clearCart())}
-                  className={`text-sm font-bold text-[#4A5F85] underline decoration-2 underline-offset-4 transition-colors hover:text-[#1F6FB5] dark:text-[#A5B5D6] dark:hover:text-[#6BC7F8] ${focusRing}`}
+                  className={`text-sm font-bold text-[#5C7A76] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
                 >
                   {copy.clearCart}
                 </button>
-                <p className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
-                  {copy.total}: <span className="text-[#1F6FB5] dark:text-[#6BC7F8]">{formatPrice(total)}</span>
+                <p className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+                  {copy.total}: <span className="text-[#0F766E] dark:text-[#2DD4BF]">{formatPrice(total)}</span>
                 </p>
               </div>
 
               <form
                 onSubmit={submitOrder}
-                className="mt-8 rounded-2xl border border-[#C9DAEE] bg-[#F7FAFF] p-5 dark:border-[#1C2B55] dark:bg-[#050B24] sm:p-7"
+                className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-7"
               >
-                <h2 className="font-heading text-2xl font-bold text-[#000438] dark:text-[#EAF2FF]">
+                <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                   {copy.checkoutTitle}
                 </h2>
                 <div className="mt-5 grid gap-5 sm:grid-cols-2">
-                  <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                  <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                     {copy.nameLabel}
                     <input
                       name="name"
@@ -425,10 +425,10 @@ export default function Cart() {
                       onChange={updateCheckout}
                       placeholder={copy.namePlaceholder}
                       required
-                      className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
-                  <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                  <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                     {copy.phoneLabel}
                     <input
                       name="phone"
@@ -437,10 +437,10 @@ export default function Cart() {
                       onChange={updateCheckout}
                       placeholder={copy.phonePlaceholder}
                       required
-                      className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
-                  <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+                  <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
                     {copy.addressLabel}
                     <textarea
                       name="address"
@@ -449,10 +449,10 @@ export default function Cart() {
                       rows="3"
                       placeholder={copy.addressPlaceholder}
                       required
-                      className={`mt-2 w-full resize-y rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
-                  <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+                  <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
                     {copy.notesLabel}
                     <textarea
                       name="notes"
@@ -460,12 +460,12 @@ export default function Cart() {
                       onChange={updateCheckout}
                       rows="3"
                       placeholder={copy.notesPlaceholder}
-                      className={`mt-2 w-full resize-y rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
                 </div>
                 <fieldset className="mt-6">
-                  <legend className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                  <legend className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                     {copy.paymentMethodTitle}
                   </legend>
                   <div className="mt-3 grid gap-3 sm:grid-cols-3">
@@ -478,8 +478,8 @@ export default function Cart() {
                         key={value}
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold transition-colors ${
                           checkout.paymentMethod === value
-                            ? "border-[#1F6FB5] bg-[#E3EEFA] text-[#1F6FB5] dark:border-[#6BC7F8] dark:bg-[#0C1636] dark:text-[#6BC7F8]"
-                            : "border-[#C9DAEE] text-[#000438] dark:border-[#1C2B55] dark:text-[#EAF2FF]"
+                            ? "border-[#0F766E] bg-[#FFF1E0] text-[#0F766E] dark:border-[#2DD4BF] dark:bg-[#0B3533] dark:text-[#2DD4BF]"
+                            : "border-[#E8D8C3] text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#FFF4E6]"
                         }`}
                       >
                         <input
@@ -488,7 +488,7 @@ export default function Cart() {
                           value={value}
                           checked={checkout.paymentMethod === value}
                           onChange={updateCheckout}
-                          className="accent-[#1F6FB5]"
+                          className="accent-[#0F766E]"
                         />
                         {label}
                       </label>
@@ -498,7 +498,7 @@ export default function Cart() {
 
                 {checkout.paymentMethod === "visa" && (
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <label className="block text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+                    <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
                       {copy.cardHolderLabel}
                       <input
                         name="cardHolderName"
@@ -507,10 +507,10 @@ export default function Cart() {
                         placeholder={copy.cardHolderPlaceholder}
                         required
                         autoComplete="cc-name"
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                       />
                     </label>
-                    <label className="block text-sm font-bold text-[#000438] dark:text-[#EAF2FF] sm:col-span-2">
+                    <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
                       {copy.cardNumberLabel}
                       <input
                         name="cardNumber"
@@ -529,11 +529,11 @@ export default function Cart() {
                         maxLength="19"
                         required
                         autoComplete="cc-number"
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
-                    <label className="block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.cardExpiryLabel}
                       <input
                         name="cardExpiry"
@@ -552,11 +552,11 @@ export default function Cart() {
                         maxLength="7"
                         required
                         autoComplete="cc-exp"
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
-                    <label className="block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.cardCvvLabel}
                       <input
                         name="cardCvv"
@@ -573,11 +573,11 @@ export default function Cart() {
                         maxLength="4"
                         required
                         autoComplete="cc-csc"
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
-                    <p className="text-xs leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6] sm:col-span-2">
+                    <p className="text-xs leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:col-span-2">
                       {copy.cardDemoNotice}
                     </p>
                   </div>
@@ -585,20 +585,20 @@ export default function Cart() {
 
                 {checkout.paymentMethod === "wallet" && (
                   <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                    <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.walletProviderLabel}
                       <select
                         name="walletProvider"
                         value={checkout.walletProvider}
                         onChange={updateCheckout}
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none focus:border-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#0C1636] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533] ${focusRing}`}
                       >
                         <option value="vodafone">{copy.paymentVodafone}</option>
                         <option value="etisalat">{copy.paymentEtisalat}</option>
                         <option value="orange">{copy.paymentOrange}</option>
                       </select>
                     </label>
-                    <label className="text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.walletMobileLabel}
                       <input
                         name="walletMobile"
@@ -607,7 +607,7 @@ export default function Cart() {
                         onChange={updateCheckout}
                         placeholder={copy.walletMobilePlaceholder}
                         required
-                        className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none focus:border-[#1F6FB5] dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                       />
                     </label>
                   </div>
@@ -616,7 +616,7 @@ export default function Cart() {
                 {checkout.paymentMethod === "wallet" && (
                   <div className="mt-5">
                     {checkout.paymentMethod === "wallet" && (
-                      <label className="mt-2 block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                      <label className="mt-2 block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                         {copy.paymentReferenceLabel}
                         <input
                           name="paymentReference"
@@ -624,36 +624,36 @@ export default function Cart() {
                           onChange={updateCheckout}
                           placeholder={copy.paymentReferencePlaceholder}
                           required
-                          className={`mt-2 w-full rounded-xl border border-[#C9DAEE] bg-white px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#1F6FB5] focus:ring-2 focus:ring-[#1F6FB5]/20 dark:border-[#1C2B55] dark:bg-[#0C1636] dark:placeholder:text-[#A5B5D6] ${focusRing}`}
+                          className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         />
                       </label>
                     )}
-                    <label className="mt-4 block text-sm font-bold text-[#000438] dark:text-[#EAF2FF]">
+                    <label className="mt-4 block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                       {copy.paymentProofLabel}
                       <input
                         type="file"
                         accept="image/*"
                         onChange={handlePaymentProof}
                         required
-                        className={`mt-2 block w-full rounded-xl border border-[#C9DAEE] bg-white px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#6BC7F8] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#000438] dark:border-[#1C2B55] dark:bg-[#0C1636] dark:file:bg-[#6BC7F8] dark:file:text-[#050B24] ${focusRing}`}
+                        className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:file:bg-[#FF8A65] dark:file:text-[#062625] ${focusRing}`}
                       />
                     </label>
                     {checkout.paymentProof && (
                       <div className="mt-3 flex items-end gap-4">
                         <div>
-                          <p className="mb-2 text-xs font-bold text-[#4A5F85] dark:text-[#A5B5D6]">
+                          <p className="mb-2 text-xs font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                             {copy.paymentProofPreview}
                           </p>
                           <img
                             src={checkout.paymentProof}
                             alt={copy.paymentProofPreview}
-                            className="h-28 w-40 rounded-xl border border-[#C9DAEE] object-cover dark:border-[#1C2B55]"
+                            className="h-28 w-40 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#1C4F4B]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={() => setCheckout((current) => ({ ...current, paymentProof: "" }))}
-                          className={`rounded-full border border-[#C9DAEE] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#1C2B55] dark:text-red-300 ${focusRing}`}
+                          className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#1C4F4B] dark:text-red-300 ${focusRing}`}
                         >
                           {copy.removePaymentProof}
                         </button>
@@ -662,7 +662,7 @@ export default function Cart() {
                   </div>
                 )}
 
-                <p className="mt-4 text-xs leading-relaxed text-[#4A5F85] dark:text-[#A5B5D6]">
+                <p className="mt-4 text-xs leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
                   {copy.paymentDemoNote}
                 </p>
                 {error && (
@@ -673,7 +673,7 @@ export default function Cart() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`mt-5 w-full rounded-full bg-[#6BC7F8] px-8 py-4 text-base font-bold text-[#000438] transition-colors hover:bg-[#0A1A6B] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#6BC7F8] dark:text-[#000438] dark:hover:bg-[#0A1A6B] dark:hover:text-[#FFFFFF] ${focusRing}`}
+                  className={`mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-4 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
                 >
                   {submitting ? copy.loading : copy.submitOrder}
                 </button>
@@ -682,7 +682,7 @@ export default function Cart() {
               <div className="mt-8 text-center">
                 <Link
                   to="/menu"
-                  className={`inline-block rounded-full border border-[#C9DAEE] px-7 py-3 text-sm font-bold text-[#1F6FB5] transition-colors hover:border-[#1F6FB5] hover:bg-[#6BC7F8] hover:text-[#000438] dark:border-[#1C2B55] dark:text-[#6BC7F8] dark:hover:border-[#6BC7F8] dark:hover:bg-[#6BC7F8] dark:hover:text-[#050B24] ${focusRing}`}
+                  className={`inline-block rounded-full border border-[#E8D8C3] px-7 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
                 >
                   {copy.continueShopping}
                 </Link>
