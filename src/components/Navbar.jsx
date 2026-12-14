@@ -50,32 +50,25 @@ export default function Navbar() {
 
   const desktopLinkClass = ({ isActive }) => {
     const base = `nav-underline whitespace-nowrap rounded-md px-1.5 py-1 text-sm font-medium transition-colors lg:text-base ${focusRing}`;
-    if (transparentOverHero) {
-      if (mode === "dark") {
-        return `${base} ${
-          isActive
-            ? "font-bold text-[#FF8A65]"
-            : "text-[#FFF4E6]/90 hover:text-[#FF8A65]"
-        }`;
-      }
+    if (mode === "dark") {
       return `${base} ${
         isActive
-          ? "font-bold text-[#F2704F]"
-          : "text-[#0F766E] hover:text-[#F2704F]"
+          ? "font-bold text-[#FF8A65]"
+          : "text-[#FFF4E6]/90 hover:text-[#FF8A65]"
       }`;
     }
     return `${base} ${
       isActive
-        ? "font-bold text-[#F2704F] underline decoration-2 underline-offset-8 dark:text-[#2DD4BF]"
-        : "text-[#0F766E] hover:text-[#F2704F] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF]"
+        ? "font-bold text-[#F2704F]"
+        : "text-[#0F766E] hover:text-[#F2704F]"
     }`;
   };
 
   const mobileLinkClass = ({ isActive }) =>
     `block rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${focusRing} ${
       isActive
-        ? "bg-[#FFF1E0] font-bold text-[#F2704F] dark:bg-[#072A28] dark:text-[#2DD4BF]"
-        : "text-[#073B3A] hover:bg-[#FFF1E0] hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:bg-[#072A28] dark:hover:text-[#2DD4BF]"
+        ? "bg-[#FFF1E0] font-bold text-[#F2704F] dark:bg-[#072A28] dark:text-[#FF8A65]"
+        : "text-[#073B3A] hover:bg-[#FFF1E0] hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:bg-[#072A28] dark:hover:text-[#FF8A65]"
     }`;
 
   return (
