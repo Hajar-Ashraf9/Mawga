@@ -30,7 +30,7 @@ export default function OrdersTab({
     .filter((order) => statusFilter === "all" || order.status === statusFilter);
 
   return (
-    <section className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-4 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-6">
+    <section className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-4 dark:border-[#123B38] dark:bg-[#072A28] sm:p-6">
       <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
         {copy.ordersTitle}
       </h2>
@@ -43,8 +43,8 @@ export default function OrdersTab({
             onClick={() => setStatusFilter(status)}
             className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRing} ${
               statusFilter === status
-                ? "border-[#0F766E] bg-[#0F766E] text-white dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#062625]"
-                : "border-[#E8D8C3] bg-[#FFF8EE] text-[#5C7A76] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#B9D2CC]"
+                ? "border-[#0F766E] bg-[#0F766E] text-white dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#041817]"
+                : "border-[#E8D8C3] bg-[#FFF8EE] text-[#5C7A76] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC]"
             }`}
           >
             {label}
@@ -69,9 +69,9 @@ export default function OrdersTab({
           {filteredOrders.map((order) => (
               <article
                 key={order.id}
-                className="rounded-xl border border-[#E8D8C3] bg-[#FFF8EE]/70 p-4 dark:border-[#1C4F4B] dark:bg-[#062625]/50 sm:p-5"
+                className="rounded-xl border border-[#E8D8C3] bg-[#FFF8EE]/70 p-4 dark:border-[#123B38] dark:bg-[#041817]/50 sm:p-5"
               >
-                <div className="flex flex-col gap-3 border-b border-[#E8D8C3] pb-4 dark:border-[#1C4F4B] sm:flex-row sm:items-start sm:justify-between">
+                <div className="flex flex-col gap-3 border-b border-[#E8D8C3] pb-4 dark:border-[#123B38] sm:flex-row sm:items-start sm:justify-between">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
                       <p className="text-xs font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
@@ -92,7 +92,7 @@ export default function OrdersTab({
                     <select
                       value={order.status}
                       onChange={(event) => changeOrderStatus(order.id, event.target.value)}
-                      className={`mt-2 block min-w-44 rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm font-bold text-[#0F766E] outline-none dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:text-[#2DD4BF] ${focusRing}`}
+                      className={`mt-2 block min-w-44 rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm font-bold text-[#0F766E] outline-none dark:border-[#123B38] dark:bg-[#072A28] dark:text-[#2DD4BF] ${focusRing}`}
                     >
                       {Object.entries(statusLabels).map(([status, label]) => (
                         <option key={status} value={status}>
@@ -124,7 +124,7 @@ export default function OrdersTab({
                         </div>
                       )}
                     </dl>
-                    <div className="mt-4 rounded-xl border border-[#E8D8C3] p-3 dark:border-[#1C4F4B]">
+                    <div className="mt-4 rounded-xl border border-[#E8D8C3] p-3 dark:border-[#123B38]">
                       <p className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                         {copy.paymentTitle}
                       </p>
@@ -175,7 +175,7 @@ export default function OrdersTab({
                           <img
                             src={order.paymentProof}
                             alt={paymentCopy.paymentProofPreview}
-                            className="mt-2 max-h-56 w-full rounded-xl border border-[#E8D8C3] object-contain dark:border-[#1C4F4B]"
+                            className="mt-2 max-h-56 w-full rounded-xl border border-[#E8D8C3] object-contain dark:border-[#123B38]"
                           />
                         </div>
                       )}
@@ -191,7 +191,7 @@ export default function OrdersTab({
                           <button
                             type="button"
                             onClick={() => changePaymentStatus(order.id, "rejected")}
-                            className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-xs font-bold text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC] ${focusRing}`}
+                            className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-xs font-bold text-[#5C7A76] dark:border-[#123B38] dark:text-[#B9D2CC] ${focusRing}`}
                           >
                             {copy.rejectPayment}
                           </button>
@@ -217,7 +217,7 @@ export default function OrdersTab({
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 border-t border-[#E8D8C3] pt-3 font-heading text-xl font-bold text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#FFF4E6]">
+                    <p className="mt-4 border-t border-[#E8D8C3] pt-3 font-heading text-xl font-bold text-[#073B3A] dark:border-[#123B38] dark:text-[#FFF4E6]">
                       {copy.orderTotal}: <span className="text-[#0F766E] dark:text-[#2DD4BF]">{formatPrice(order.total)}</span>
                     </p>
                   </div>

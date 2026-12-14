@@ -5,9 +5,10 @@ import { FiImage } from "react-icons/fi";
 import { translations } from "../data/translations";
 import { getMenuItems } from "../services/menuService";
 import { addToCart } from "../store/cartSlice";
+import Reveal from "../components/Reveal";
 
 const focusRingPage =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
 export default function Menu() {
   const lang = useSelector((state) => state.language.lang);
@@ -42,7 +43,7 @@ export default function Menu() {
   return (
     <>
       {/* Page Header & Category Filter */}
-      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#062625] sm:pt-20 sm:pb-12">
+      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {menuPage.eyebrow}
@@ -64,10 +65,10 @@ export default function Menu() {
               type="button"
               onClick={() => setActiveCategory("all")}
               aria-pressed={activeCategory === "all"}
-              className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRingPage} ${
+              className={`btn-shine rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRingPage} ${
                 activeCategory === "all"
                   ? "border-[#0F766E] bg-[#FF8A65] text-[#073B3A] dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#073B3A]"
-                  : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                  : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
               }`}
             >
               {menuPage.allCategories}
@@ -81,10 +82,10 @@ export default function Menu() {
                   type="button"
                   onClick={() => setActiveCategory(cat.id)}
                   aria-pressed={selected}
-                  className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRingPage} ${
+                  className={`btn-shine rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRingPage} ${
                     selected
                       ? "border-[#0F766E] bg-[#FF8A65] text-[#073B3A] dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#073B3A]"
-                      : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                      : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
                   }`}
                 >
                   {cat.title}
@@ -96,7 +97,7 @@ export default function Menu() {
       </section>
 
       {/* Categorized Dotted-Leader Menu List */}
-      <section className="border-t border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
+      <section className="border-t border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#072A28] sm:py-20">
         <div className="mx-auto max-w-3xl space-y-14 px-4 sm:px-6">
           {loading ? (
             <p
@@ -111,26 +112,28 @@ export default function Menu() {
               if (dishes.length === 0) return null;
 
               return (
-                <div key={category.id}>
+                <Reveal key={category.id}>
                   <h2 className="font-heading text-2xl font-bold text-[#0F766E] dark:text-[#2DD4BF] sm:text-3xl">
                     {category.title}
                   </h2>
 
-                  <ul className="mt-5 divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#1C4F4B] dark:border-[#1C4F4B]">
-                    {dishes.map((dish) => {
+                  <ul className="mt-5 divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#123B38] dark:border-[#123B38]">
+                    {dishes.map((dish, index) => {
                       const dishName = lang === "ar" ? dish.nameAr : dish.nameEn;
                       return (
-                        <li
+                        <Reveal
+                          as="li"
                           key={dish.id}
-                          className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:py-6"
+                          delay={Math.min(index * 60, 240)}
+                          className="card-shine group flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:py-6"
                         >
-                          <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]">
+                          <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]">
                             {dish.imageUrl ? (
                               <img
                                 src={dish.imageUrl}
                                 alt={dishName}
                                 loading="lazy"
-                                className="h-44 w-full object-cover sm:h-24 sm:w-28"
+                                className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-24 sm:w-28"
                               />
                             ) : (
                               <div
@@ -149,9 +152,9 @@ export default function Menu() {
                               </h3>
                               <span
                                 aria-hidden="true"
-                                className="min-w-[1.5rem] flex-1 border-b-2 border-dotted border-[#E8D8C3] dark:border-[#1C4F4B]"
+                                className="min-w-[1.5rem] flex-1 border-b-2 border-dotted border-[#E8D8C3] dark:border-[#123B38]"
                               />
-                              <span className="shrink-0 font-heading text-lg font-bold text-[#0F766E] dark:text-[#2DD4BF] sm:text-xl">
+                              <span className="inline-block shrink-0 font-heading text-lg font-bold text-[#0F766E] transition-transform duration-300 group-hover:scale-110 dark:text-[#2DD4BF] sm:text-xl">
                                 {formatPrice(dish.price)}
                               </span>
                             </div>
@@ -161,16 +164,16 @@ export default function Menu() {
                             <button
                               type="button"
                               onClick={() => dispatch(addToCart(dish))}
-                              className={`mt-3 rounded-full border border-[#E8D8C3] px-5 py-2 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRingPage}`}
+                              className={`btn-shine mt-3 rounded-full border border-[#E8D8C3] px-5 py-2 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRingPage}`}
                             >
                               {menuPage.addToCart}
                             </button>
                           </div>
-                        </li>
+                        </Reveal>
                       );
                     })}
                   </ul>
-                </div>
+                </Reveal>
               );
             })
           )}
@@ -188,14 +191,14 @@ export default function Menu() {
       </section>
 
       {/* Bottom Booking Prompt */}
-      <section className="bg-[#FFF8EE] py-14 text-center transition-colors duration-300 dark:bg-[#062625] sm:py-16">
+      <section className="bg-[#FFF8EE] py-14 text-center transition-colors duration-300 dark:bg-[#041817] sm:py-16">
         <div className="mx-auto max-w-xl px-4 sm:px-6">
           <p className="text-base font-medium text-[#5C7A76] dark:text-[#B9D2CC] sm:text-lg">
             {menuPage.bookingPrompt}
           </p>
           <Link
             to="/reservation"
-            className={`mt-5 inline-block rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRingPage}`}
+            className={`btn-shine mt-5 inline-block rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRingPage}`}
           >
             {menuPage.bookingCta}
           </Link>

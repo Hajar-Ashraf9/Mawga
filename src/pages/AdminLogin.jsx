@@ -86,11 +86,11 @@ export default function AdminLogin() {
   };
 
   const focusRing =
-    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#FFF8EE] px-4 py-12 transition-colors duration-300 dark:bg-[#062625]">
-      <section className="w-full max-w-md rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+    <main className="flex min-h-screen items-center justify-center bg-[#FFF8EE] px-4 py-12 transition-colors duration-300 dark:bg-[#041817]">
+      <section className="w-full max-w-md rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
         <img
           src={logoFull}
           alt={translations[lang].hero.title}
@@ -117,7 +117,7 @@ export default function AdminLogin() {
                 placeholder={copy.passwordPlaceholder}
                 required
                 disabled={isLocked}
-                className={`w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#1C4F4B] dark:bg-[#062625] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                className={`w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 pe-12 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 disabled:cursor-not-allowed disabled:opacity-60 dark:border-[#123B38] dark:bg-[#041817] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
               />
               <button
                 type="button"
@@ -142,13 +142,13 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={isLocked}
-            className={`mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
+            className={`btn-shine mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
           >
             {copy.submit}
           </button>
         </form>
 
-        <p className="mt-5 rounded-xl border border-[#E8D8C3] px-4 py-3 text-xs leading-relaxed text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC]">
+        <p className="mt-5 rounded-xl border border-[#E8D8C3] px-4 py-3 text-xs leading-relaxed text-[#5C7A76] dark:border-[#123B38] dark:text-[#B9D2CC]">
           {copy.securityNotice}
         </p>
       </section>

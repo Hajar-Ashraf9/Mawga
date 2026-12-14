@@ -54,7 +54,7 @@ export default function ConfirmDialog({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#062625]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-center justify-center bg-[#041817]/75 p-4 backdrop-blur-sm"
       role="presentation"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) onCancel();
@@ -66,7 +66,7 @@ export default function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-message"
-        className="w-full max-w-md rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#1C4F4B] dark:bg-[#062625]"
+        className="w-full max-w-md rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#123B38] dark:bg-[#041817]"
       >
         <h2
           id="confirm-dialog-title"
@@ -85,7 +85,7 @@ export default function ConfirmDialog({
             ref={cancelRef}
             type="button"
             onClick={onCancel}
-            className={`rounded-full border border-[#E8D8C3] px-5 py-2.5 text-sm font-bold text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
+            className={`rounded-full border border-[#E8D8C3] px-5 py-2.5 text-sm font-bold text-[#0F766E] dark:border-[#123B38] dark:text-[#2DD4BF] ${focusRing}`}
           >
             {cancelLabel}
           </button>

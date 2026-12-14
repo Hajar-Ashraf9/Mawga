@@ -16,7 +16,7 @@ import Reveal from "../components/Reveal";
 import DishImage from "../components/DishImage";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
 export default function Cart() {
   const dispatch = useDispatch();
@@ -226,7 +226,7 @@ export default function Cart() {
 
   return (
     <>
-      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#062625] sm:pt-20 sm:pb-12">
+      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {copy.eyebrow}
@@ -237,12 +237,12 @@ export default function Cart() {
         </Reveal>
       </section>
 
-      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
+      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#072A28] sm:py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6">
           {completedOrder ? (
             <div
               role="status"
-              className="mx-auto max-w-xl rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-center dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-8"
+              className="mx-auto max-w-xl rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-center dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
             >
               <h2 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                 {copy.successTitle}
@@ -251,13 +251,13 @@ export default function Cart() {
                 {copy.successText}
               </p>
               {Array.isArray(completedOrder.items) && completedOrder.items.length > 0 && (
-                <ul className="mt-5 divide-y divide-[#E8D8C3] rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 text-start dark:divide-[#1C4F4B] dark:border-[#1C4F4B] dark:bg-[#0B3533]">
+                <ul className="mt-5 divide-y divide-[#E8D8C3] rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 text-start dark:divide-[#123B38] dark:border-[#123B38] dark:bg-[#072A28]">
                   {completedOrder.items.map((item, index) => (
                     <li
                       key={`${item.id ?? item.name ?? "item"}-${index}`}
                       className="flex items-center gap-3 py-3"
                     >
-                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]">
+                      <div className="shrink-0 overflow-hidden rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]">
                         <DishImage
                           dish={item}
                           menuImagesById={menuImagesById}
@@ -298,7 +298,7 @@ export default function Cart() {
               </p>
               <Link
                 to="/order-tracking"
-                className={`mt-5 inline-block rounded-full border border-[#0F766E] px-7 py-3 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-white dark:text-[#FFF4E6] dark:hover:text-[#062625] ${focusRing}`}
+                className={`mt-5 inline-block rounded-full border border-[#0F766E] px-7 py-3 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-white dark:text-[#FFF4E6] dark:hover:text-[#041817] ${focusRing}`}
               >
                 {copy.trackOrder}
               </Link>
@@ -325,13 +325,13 @@ export default function Cart() {
             </div>
           ) : (
             <>
-              <ul className="divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#1C4F4B] dark:border-[#1C4F4B]">
+              <ul className="divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#123B38] dark:border-[#123B38]">
                 {items.map((item) => {
                   const name = lang === "ar" ? item.nameAr : item.nameEn;
                   return (
                     <li key={item.id} className="py-5 sm:py-6">
                       <div className="flex flex-wrap items-center gap-3 sm:flex-nowrap sm:gap-4">
-                        <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]">
+                        <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]">
                           <DishImage
                             dish={item}
                             menuImagesById={menuImagesById}
@@ -361,7 +361,7 @@ export default function Cart() {
                               dispatch(changeQuantity({ id: item.id, qty: item.qty - 1 }))
                             }
                             aria-label={`${copy.decrease} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#123B38] dark:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiMinus aria-hidden="true" />
                           </button>
@@ -377,7 +377,7 @@ export default function Cart() {
                               dispatch(changeQuantity({ id: item.id, qty: item.qty + 1 }))
                             }
                             aria-label={`${copy.increase} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#123B38] dark:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiPlus aria-hidden="true" />
                           </button>
@@ -385,7 +385,7 @@ export default function Cart() {
                             type="button"
                             onClick={() => dispatch(removeFromCart(item.id))}
                             aria-label={`${copy.remove} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiTrash2 aria-hidden="true" />
                           </button>
@@ -411,7 +411,7 @@ export default function Cart() {
 
               <form
                 onSubmit={submitOrder}
-                className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-7"
+                className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#123B38] dark:bg-[#041817] sm:p-7"
               >
                 <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
                   {copy.checkoutTitle}
@@ -425,7 +425,7 @@ export default function Cart() {
                       onChange={updateCheckout}
                       placeholder={copy.namePlaceholder}
                       required
-                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
                   <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
@@ -437,7 +437,7 @@ export default function Cart() {
                       onChange={updateCheckout}
                       placeholder={copy.phonePlaceholder}
                       required
-                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                      className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
                   <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
@@ -449,7 +449,7 @@ export default function Cart() {
                       rows="3"
                       placeholder={copy.addressPlaceholder}
                       required
-                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
                   <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
@@ -460,7 +460,7 @@ export default function Cart() {
                       onChange={updateCheckout}
                       rows="3"
                       placeholder={copy.notesPlaceholder}
-                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                      className={`mt-2 w-full resize-y rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                     />
                   </label>
                 </div>
@@ -478,8 +478,8 @@ export default function Cart() {
                         key={value}
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-3 text-sm font-bold transition-colors ${
                           checkout.paymentMethod === value
-                            ? "border-[#0F766E] bg-[#FFF1E0] text-[#0F766E] dark:border-[#2DD4BF] dark:bg-[#0B3533] dark:text-[#2DD4BF]"
-                            : "border-[#E8D8C3] text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#FFF4E6]"
+                            ? "border-[#0F766E] bg-[#FFF1E0] text-[#0F766E] dark:border-[#2DD4BF] dark:bg-[#072A28] dark:text-[#2DD4BF]"
+                            : "border-[#E8D8C3] text-[#073B3A] dark:border-[#123B38] dark:text-[#FFF4E6]"
                         }`}
                       >
                         <input
@@ -507,7 +507,7 @@ export default function Cart() {
                         placeholder={copy.cardHolderPlaceholder}
                         required
                         autoComplete="cc-name"
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                       />
                     </label>
                     <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:col-span-2">
@@ -529,7 +529,7 @@ export default function Cart() {
                         maxLength="19"
                         required
                         autoComplete="cc-number"
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
@@ -552,7 +552,7 @@ export default function Cart() {
                         maxLength="7"
                         required
                         autoComplete="cc-exp"
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
@@ -573,7 +573,7 @@ export default function Cart() {
                         maxLength="4"
                         required
                         autoComplete="cc-csc"
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         dir="ltr"
                       />
                     </label>
@@ -591,7 +591,7 @@ export default function Cart() {
                         name="walletProvider"
                         value={checkout.walletProvider}
                         onChange={updateCheckout}
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28] ${focusRing}`}
                       >
                         <option value="vodafone">{copy.paymentVodafone}</option>
                         <option value="etisalat">{copy.paymentEtisalat}</option>
@@ -607,7 +607,7 @@ export default function Cart() {
                         onChange={updateCheckout}
                         placeholder={copy.walletMobilePlaceholder}
                         required
-                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                        className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none focus:border-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                       />
                     </label>
                   </div>
@@ -624,7 +624,7 @@ export default function Cart() {
                           onChange={updateCheckout}
                           placeholder={copy.paymentReferencePlaceholder}
                           required
-                          className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
+                          className={`mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#072A28] dark:placeholder:text-[#B9D2CC] ${focusRing}`}
                         />
                       </label>
                     )}
@@ -635,7 +635,7 @@ export default function Cart() {
                         accept="image/*"
                         onChange={handlePaymentProof}
                         required
-                        className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#0B3533] dark:file:bg-[#FF8A65] dark:file:text-[#062625] ${focusRing}`}
+                        className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] dark:border-[#123B38] dark:bg-[#072A28] dark:file:bg-[#FF8A65] dark:file:text-[#041817] ${focusRing}`}
                       />
                     </label>
                     {checkout.paymentProof && (
@@ -647,13 +647,13 @@ export default function Cart() {
                           <img
                             src={checkout.paymentProof}
                             alt={copy.paymentProofPreview}
-                            className="h-28 w-40 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#1C4F4B]"
+                            className="h-28 w-40 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#123B38]"
                           />
                         </div>
                         <button
                           type="button"
                           onClick={() => setCheckout((current) => ({ ...current, paymentProof: "" }))}
-                          className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#1C4F4B] dark:text-red-300 ${focusRing}`}
+                          className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#123B38] dark:text-red-300 ${focusRing}`}
                         >
                           {copy.removePaymentProof}
                         </button>
@@ -673,7 +673,7 @@ export default function Cart() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className={`mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-4 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
+                  className={`btn-shine mt-5 w-full rounded-full bg-[#FF8A65] px-8 py-4 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] disabled:cursor-not-allowed disabled:opacity-60 dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRing}`}
                 >
                   {submitting ? copy.loading : copy.submitOrder}
                 </button>
@@ -682,7 +682,7 @@ export default function Cart() {
               <div className="mt-8 text-center">
                 <Link
                   to="/menu"
-                  className={`inline-block rounded-full border border-[#E8D8C3] px-7 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
+                  className={`inline-block rounded-full border border-[#E8D8C3] px-7 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRing}`}
                 >
                   {copy.continueShopping}
                 </Link>

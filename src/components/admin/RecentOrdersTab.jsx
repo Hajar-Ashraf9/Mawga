@@ -2,7 +2,7 @@ import { FiClock } from "react-icons/fi";
 
 export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) {
   return (
-    <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+    <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
       <div className="flex items-center gap-3">
         <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
           <FiClock aria-hidden="true" />
@@ -21,19 +21,19 @@ export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) 
           {copy.ordersEmpty}
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-[#E8D8C3] dark:border-[#1C4F4B]">
-          <div className="hidden grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] gap-4 border-b border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-xs font-bold text-[#5C7A76] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#B9D2CC] md:grid">
+        <div className="mt-6 overflow-hidden rounded-xl border border-[#E8D8C3] dark:border-[#123B38]">
+          <div className="hidden grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] gap-4 border-b border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-xs font-bold text-[#5C7A76] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC] md:grid">
             <span>{copy.orderNumber}</span>
             <span>{copy.customer}</span>
             <span>{copy.orderDateHeader}</span>
             <span className="text-end">{copy.orderTotal}</span>
             <span className="text-end">{copy.orderStatus}</span>
           </div>
-          <ul className="divide-y divide-[#E8D8C3] dark:divide-[#1C4F4B]">
+          <ul className="divide-y divide-[#E8D8C3] dark:divide-[#123B38]">
             {orders.map((order) => (
               <li
                 key={order.id}
-                className="grid grid-cols-2 items-center gap-2 bg-[#FFF8EE]/50 px-4 py-3.5 dark:bg-[#062625]/40 md:grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] md:gap-4"
+                className="grid grid-cols-2 items-center gap-2 bg-[#FFF8EE]/50 px-4 py-3.5 dark:bg-[#041817]/40 md:grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] md:gap-4"
               >
                 <span
                   dir="ltr"
@@ -55,8 +55,8 @@ export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) 
                     order.status === "delivered"
                       ? "bg-[#FF8A65]/25 text-[#0F766E] dark:bg-[#FF8A65]/20 dark:text-[#2DD4BF]"
                       : order.status === "cancelled"
-                        ? "bg-[#FFF1E0] text-[#5C7A76] dark:bg-[#0B3533] dark:text-[#B9D2CC]"
-                        : "bg-[#FFF1E0] text-[#073B3A] dark:bg-[#0B3533] dark:text-[#FFF4E6]"
+                        ? "bg-[#FFF1E0] text-[#5C7A76] dark:bg-[#072A28] dark:text-[#B9D2CC]"
+                        : "bg-[#FFF1E0] text-[#073B3A] dark:bg-[#072A28] dark:text-[#FFF4E6]"
                   }`}
                 >
                   {order.statusLabel}

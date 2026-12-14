@@ -8,7 +8,7 @@
   }
 
   body {
-    @apply bg-[#FFF8EE] font-body text-[#173F3E] antialiased transition-colors duration-300 dark:bg-[#062625] dark:text-[#FFF4E6];
+    @apply bg-[#FFF8EE] font-body text-[#173F3E] antialiased transition-colors duration-300 dark:bg-[#041817] dark:text-[#FFF4E6];
   }
 
   h1,
@@ -19,39 +19,11 @@
   }
 }
 
-@keyframes wave-drift {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
-}
-
-@keyframes wave-drift-reverse {
-  0% {
-    transform: translateX(-50%);
-  }
-  100% {
-    transform: translateX(0);
-  }
-}
-
-.animate-wave-slow {
-  animation: wave-drift 20s linear infinite;
-}
-
-.animate-wave-slower {
-  animation: wave-drift-reverse 28s linear infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-wave-slow,
-  .animate-wave-slower,
   .animate-fade-up,
   .animate-fade-in,
   .animate-soft-float,
@@ -169,15 +141,15 @@
 }
 
 .hero-enter-title {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
 }
 
 .hero-enter-text {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
 }
 
 .hero-enter-actions {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
 }
 
 .hero-bubble {
@@ -276,6 +248,167 @@
   .reveal-rtl.reveal-visible {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+}
+
+/* Tasteful hover shine, lift, floating chips, cart pop, and page fade */
+.btn-shine {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  transition:
+    transform 250ms ease,
+    box-shadow 250ms ease,
+    background-color 250ms ease,
+    border-color 250ms ease,
+    color 250ms ease;
+}
+
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% 0;
+  width: 35%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 238, 0.55),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.btn-shine:active {
+  transform: scale(0.96);
+}
+
+.card-shine {
+  position: relative;
+  overflow: hidden;
+  transition:
+    opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 300ms ease,
+    box-shadow 300ms ease;
+}
+
+.card-shine::after {
+  content: "";
+  position: absolute;
+  inset: -30% auto -30% 0;
+  width: 35%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 248, 238, 0.35),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-shine:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 26px rgba(7, 59, 58, 0.16);
+  }
+
+  .btn-shine:hover::after {
+    animation: button-shine 850ms ease-out;
+  }
+
+  .card-shine:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 20px 40px rgba(7, 59, 58, 0.16);
+  }
+
+  .card-shine:hover::after {
+    animation: button-shine 900ms ease-out;
+  }
+}
+
+@keyframes cart-pop {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.35);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.cart-badge-pop {
+  animation: cart-pop 300ms ease;
+}
+
+@keyframes page-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.page-fade {
+  animation: page-fade-in 250ms ease-out both;
+}
+
+.nav-underline {
+  position: relative;
+}
+
+.nav-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 300ms ease;
+}
+
+[dir="rtl"] .nav-underline::after {
+  transform-origin: right;
+}
+
+.nav-underline:hover::after {
+  transform: scaleX(1);
+}
+
+.nav-underline[aria-current="page"]::after {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine,
+  .btn-shine:hover,
+  .card-shine:hover {
+    transform: none;
+  }
+
+  .btn-shine:active {
+    transform: none;
+  }
+
+  .btn-shine::after,
+  .card-shine::after {
+    animation: none;
+  }
+
+  .cart-badge-pop,
+  .page-fade {
+    animation: none;
+  }
+
+  .nav-underline::after {
     transition: none;
   }
 }

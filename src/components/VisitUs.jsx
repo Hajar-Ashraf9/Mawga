@@ -5,7 +5,7 @@ import { translations } from "../data/translations";
 import Reveal from "./Reveal";
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
 export default function VisitUs() {
   const lang = useSelector((state) => state.language.lang);
@@ -19,7 +19,7 @@ export default function VisitUs() {
     <section
       id="visit"
       aria-labelledby="visit-heading"
-      className="bg-[#FFF8EE] py-16 transition-colors duration-300 dark:bg-[#062625] sm:py-24"
+      className="bg-[#FFF8EE] py-16 transition-colors duration-300 dark:bg-[#041817] sm:py-24"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <Reveal className="text-center">
@@ -39,8 +39,8 @@ export default function VisitUs() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {/* Opening Hours */}
-          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#1C4F4B] dark:bg-[#0B3533]/45 sm:p-8">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]">
+          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
               <FiClock aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
@@ -55,8 +55,8 @@ export default function VisitUs() {
           </div>
 
           {/* Location & Phone */}
-          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#1C4F4B] dark:bg-[#0B3533]/45 sm:p-8">
-            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]">
+          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-8">
+            <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
               <FiMapPin aria-hidden="true" />
             </div>
             <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">

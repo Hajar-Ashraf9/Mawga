@@ -13,7 +13,7 @@ const valueIcons = {
 };
 
 const focusRingPage =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
 export default function About() {
   const lang = useSelector((state) => state.language.lang);
@@ -22,7 +22,7 @@ export default function About() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-[#FFF8EE] pt-14 pb-12 transition-colors duration-300 dark:bg-[#062625] sm:pt-20 sm:pb-16">
+      <section className="bg-[#FFF8EE] pt-14 pb-12 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-16">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {aboutPage.eyebrow}
@@ -37,7 +37,7 @@ export default function About() {
       </section>
 
       {/* Story Split Section */}
-      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
+      <section className="border-y border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#072A28] sm:py-20">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-2">
           <Reveal>
             <h2 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl">
@@ -51,14 +51,14 @@ export default function About() {
           </Reveal>
 
           <Reveal className="relative mx-auto w-full max-w-xl" delay={120}>
-            <div className="animate-fade-in overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-lg dark:border-[#1C4F4B] dark:bg-[#062625]">
+            <div className="animate-fade-in overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-lg dark:border-[#123B38] dark:bg-[#041817]">
               <img
                 src={seafoodImg}
                 alt={aboutPage.imageAlt}
                 className="animate-image-zoom aspect-[16/10] w-full object-cover"
               />
             </div>
-            <div className="animate-soft-float absolute -bottom-6 -start-3 hidden w-36 overflow-hidden rounded-2xl border-4 border-[#FFF1E0] shadow-xl dark:border-[#0B3533] sm:block">
+            <div className="animate-soft-float absolute -bottom-6 -start-3 hidden w-36 overflow-hidden rounded-2xl border-4 border-[#FFF1E0] shadow-xl dark:border-[#072A28] sm:block">
               <img
                 src={interiorImg}
                 alt=""
@@ -71,7 +71,7 @@ export default function About() {
       </section>
 
       {/* Core Values & CTAs */}
-      <section className="bg-[#FFF8EE] py-14 transition-colors duration-300 dark:bg-[#062625] sm:py-20">
+      <section className="bg-[#FFF8EE] py-14 transition-colors duration-300 dark:bg-[#041817] sm:py-20">
         <div className="mx-auto max-w-5xl px-4 sm:px-6">
           <Reveal as="h2" className="text-center font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl">
             {aboutPage.valuesTitle}
@@ -83,9 +83,9 @@ export default function About() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#1C4F4B] dark:bg-[#0B3533]/45 sm:p-7"
+                  className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-7"
                 >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
                     <Icon aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
@@ -108,7 +108,7 @@ export default function About() {
             </Link>
             <Link
               to="/reservation"
-              className={`w-full rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-8 py-3.5 text-center text-base font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] sm:w-auto ${focusRingPage}`}
+              className={`w-full rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-8 py-3.5 text-center text-base font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] sm:w-auto ${focusRingPage}`}
             >
               {aboutPage.bookCta}
             </Link>

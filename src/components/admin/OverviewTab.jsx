@@ -40,7 +40,7 @@ export default function OverviewTab({
   const mode = useSelector((state) => state.theme.mode);
   const isDark = mode === "dark";
   const chartStroke = isDark ? "#2DD4BF" : "#0F766E";
-  const chartGrid = isDark ? "#1C4F4B" : "#E8D8C3";
+  const chartGrid = isDark ? "#123B38" : "#E8D8C3";
   const chartTick = isDark ? "#B9D2CC" : "#5C7A76";
   const todayDate = new Intl.DateTimeFormat(lang === "ar" ? "ar-EG" : "en-EG", {
     weekday: "long",
@@ -76,7 +76,7 @@ export default function OverviewTab({
   return (
     <div className="space-y-8 animate-in fade-in duration-500">
       {/* 1. Welcome Header */}
-      <div className="flex flex-col gap-1 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 px-6 py-4 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-col gap-1 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 px-6 py-4 dark:border-[#123B38] dark:bg-[#072A28] sm:flex-row sm:items-center sm:justify-between">
         <p className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl">
           {copy.welcomeGreeting}
         </p>
@@ -92,7 +92,7 @@ export default function OverviewTab({
           return (
             <div
               key={card.id}
-              className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 text-center shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-7"
+              className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 text-center shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-7"
             >
               <div className="mx-auto inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
                 <Icon aria-hidden="true" />
@@ -118,7 +118,7 @@ export default function OverviewTab({
       </div>
 
       {/* Chart */}
-      <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+      <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
         <h2 className="mb-6 font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl">
           {copy.salesChartTitle}
         </h2>
@@ -147,8 +147,8 @@ export default function OverviewTab({
               />
               <Tooltip
                 contentStyle={{
-                  backgroundColor: isDark ? "#0B3533" : "#FFF8EE",
-                  border: isDark ? "1px solid #1C4F4B" : "1px solid #E8D8C3",
+                  backgroundColor: isDark ? "#072A28" : "#FFF8EE",
+                  border: isDark ? "1px solid #123B38" : "1px solid #E8D8C3",
                   borderRadius: "12px",
                   color: isDark ? "#FFF4E6" : "#073B3A",
                 }}
@@ -175,10 +175,10 @@ export default function OverviewTab({
       </div>
 
       {/* 2. Top-Selling Dishes (Delivered Orders Only) */}
-      <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+      <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#062625] dark:text-[#2DD4BF]">
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#041817] dark:text-[#2DD4BF]">
               <FiAward aria-hidden="true" />
             </span>
             <h2 className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl">
@@ -189,7 +189,7 @@ export default function OverviewTab({
             <button
               type="button"
               onClick={onGoToTopDishes}
-              className={`inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2 text-xs font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
+              className={`inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2 text-xs font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRing}`}
             >
               <span>{copy.viewAll}</span>
               <ArrowIcon aria-hidden="true" />
@@ -202,14 +202,14 @@ export default function OverviewTab({
             {copy.topDishesEmpty}
           </p>
         ) : (
-          <ul className="mt-5 divide-y divide-[#E8D8C3] dark:divide-[#1C4F4B]">
+          <ul className="mt-5 divide-y divide-[#E8D8C3] dark:divide-[#123B38]">
             {topDishes.map((dish, index) => (
               <li
                 key={dish.id}
                 className="flex flex-wrap items-center justify-between gap-3 py-3.5 first:pt-0 last:pb-0"
               >
                 <div className="flex min-w-0 items-center gap-3">
-                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF1E0] text-xs font-bold text-[#0F766E] dark:bg-[#062625] dark:text-[#2DD4BF]">
+                  <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#FFF1E0] text-xs font-bold text-[#0F766E] dark:bg-[#041817] dark:text-[#2DD4BF]">
                     {index + 1}
                   </span>
                   <div className="min-w-0">
@@ -231,7 +231,7 @@ export default function OverviewTab({
       </section>
 
       {/* 3. Recent Orders */}
-      <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8">
+      <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <h2 className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl">
             {copy.recentOrdersTitle}
@@ -240,7 +240,7 @@ export default function OverviewTab({
             <button
               type="button"
               onClick={onGoToRecentOrders}
-              className={`inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2 text-xs font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
+              className={`inline-flex items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2 text-xs font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRing}`}
             >
               <span>{copy.viewAll}</span>
               <ArrowIcon aria-hidden="true" />
@@ -253,7 +253,7 @@ export default function OverviewTab({
             {copy.ordersEmpty}
           </p>
         ) : (
-          <ul className="mt-5 divide-y divide-[#E8D8C3] dark:divide-[#1C4F4B]">
+          <ul className="mt-5 divide-y divide-[#E8D8C3] dark:divide-[#123B38]">
             {recentOrders.map((order) => (
               <li
                 key={order.id}
@@ -276,8 +276,8 @@ export default function OverviewTab({
                     order.status === "delivered"
                       ? "bg-[#FF8A65]/25 text-[#0F766E] dark:bg-[#FF8A65]/20 dark:text-[#2DD4BF]"
                       : order.status === "cancelled"
-                        ? "bg-[#FFF1E0] text-[#5C7A76] dark:bg-[#062625] dark:text-[#B9D2CC]"
-                        : "bg-[#FFF1E0] text-[#073B3A] dark:bg-[#062625] dark:text-[#FFF4E6]"
+                        ? "bg-[#FFF1E0] text-[#5C7A76] dark:bg-[#041817] dark:text-[#B9D2CC]"
+                        : "bg-[#FFF1E0] text-[#073B3A] dark:bg-[#041817] dark:text-[#FFF4E6]"
                   }`}
                 >
                   {order.statusLabel}
@@ -290,8 +290,8 @@ export default function OverviewTab({
 
       {/* 4. Small Extra Stats Row */}
       <div className="grid gap-4 sm:grid-cols-3">
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533]">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#062625] dark:text-[#2DD4BF]">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28]">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#041817] dark:text-[#2DD4BF]">
             <FiList aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -304,8 +304,8 @@ export default function OverviewTab({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533]">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#062625] dark:text-[#2DD4BF]">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28]">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#041817] dark:text-[#2DD4BF]">
             <FiClipboard aria-hidden="true" />
           </span>
           <div className="min-w-0">
@@ -318,8 +318,8 @@ export default function OverviewTab({
           </div>
         </div>
 
-        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533]">
-          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#062625] dark:text-[#2DD4BF]">
+        <div className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] px-5 py-4 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28]">
+          <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFF1E0] text-lg text-[#0F766E] dark:bg-[#041817] dark:text-[#2DD4BF]">
             <FiClock aria-hidden="true" />
           </span>
           <div className="min-w-0">

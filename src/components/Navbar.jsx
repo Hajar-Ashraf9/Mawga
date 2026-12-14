@@ -39,36 +39,43 @@ export default function Navbar() {
   const transparentOverHero = isHome && !scrolled && !mobileOpen;
 
   const headerBg = transparentOverHero
-    ? "border-transparent bg-gradient-to-b from-[#062625]/65 to-transparent"
+    ? "border-transparent bg-gradient-to-b from-[#041817]/65 to-transparent"
     : scrolled || mobileOpen
-      ? "border-[#E8D8C3] bg-[#FFF8EE]/95 shadow-sm backdrop-blur dark:border-[#1C4F4B] dark:bg-[#062625]/95"
-      : "border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#1C4F4B] dark:bg-[#062625]";
+      ? "border-[#E8D8C3] bg-[#FFF8EE]/95 shadow-sm backdrop-blur dark:border-[#123B38] dark:bg-[#041817]/95"
+      : "border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]";
 
   const focusRing = transparentOverHero
-    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#062625]"
-    : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+    ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041817]"
+    : "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
   const desktopLinkClass = ({ isActive }) => {
-    const base = `whitespace-nowrap rounded-md px-1.5 py-1 text-sm font-medium transition-colors lg:text-base ${focusRing}`;
+    const base = `nav-underline whitespace-nowrap rounded-md px-1.5 py-1 text-sm font-medium transition-colors lg:text-base ${focusRing}`;
     if (transparentOverHero) {
+      if (mode === "dark") {
+        return `${base} ${
+          isActive
+            ? "font-bold text-[#FF8A65]"
+            : "text-[#FFF4E6]/90 hover:text-[#FF8A65]"
+        }`;
+      }
       return `${base} ${
         isActive
-          ? "font-bold text-[#FF8A65]"
-          : "text-[#FFF4E6]/90 hover:text-[#FF8A65]"
+          ? "font-bold text-[#F2704F]"
+          : "text-[#0F766E] hover:text-[#F2704F]"
       }`;
     }
     return `${base} ${
       isActive
-        ? "font-bold text-[#0F766E] underline decoration-2 underline-offset-8 dark:text-[#2DD4BF]"
-        : "text-[#5C7A76] hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF]"
+        ? "font-bold text-[#F2704F] underline decoration-2 underline-offset-8 dark:text-[#2DD4BF]"
+        : "text-[#0F766E] hover:text-[#F2704F] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF]"
     }`;
   };
 
   const mobileLinkClass = ({ isActive }) =>
     `block rounded-lg px-3 py-2.5 text-base font-medium transition-colors ${focusRing} ${
       isActive
-        ? "bg-[#FFF1E0] font-bold text-[#0F766E] dark:bg-[#0B3533] dark:text-[#2DD4BF]"
-        : "text-[#073B3A] hover:bg-[#FFF1E0] hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:bg-[#0B3533] dark:hover:text-[#2DD4BF]"
+        ? "bg-[#FFF1E0] font-bold text-[#F2704F] dark:bg-[#072A28] dark:text-[#2DD4BF]"
+        : "text-[#073B3A] hover:bg-[#FFF1E0] hover:text-[#0F766E] dark:text-[#FFF4E6] dark:hover:bg-[#072A28] dark:hover:text-[#2DD4BF]"
     }`;
 
   return (
@@ -114,13 +121,13 @@ export default function Navbar() {
             title={copy.nav.cart}
             className={`relative inline-flex h-10 w-10 items-center justify-center rounded-full border text-lg transition-colors ${
               transparentOverHero
-                ? "border-[#FFF1E0]/35 bg-[#062625]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
-                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#0F766E] hover:border-[#0F766E] hover:bg-[#FFF1E0] dark:border-[#1C4F4B] dark:bg-[#0B3533]/70 dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#0B3533]"
+                ? "border-[#FFF1E0]/35 bg-[#041817]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
+                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#0F766E] hover:border-[#0F766E] hover:bg-[#FFF1E0] dark:border-[#123B38] dark:bg-[#072A28]/70 dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#072A28]"
             } ${focusRing}`}
           >
             <FiShoppingCart aria-hidden="true" />
             {cartCount > 0 && (
-              <span className="absolute -end-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#F2704F] px-1 text-[10px] font-bold leading-none text-white dark:bg-[#FFAB91] dark:text-[#073B3A]">
+              <span key={cartCount} className="cart-badge-pop absolute -end-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#F2704F] px-1 text-[10px] font-bold leading-none text-white dark:bg-[#FFAB91] dark:text-[#073B3A]">
                 {cartCount > 99 ? "99+" : cartCount}
               </span>
             )}
@@ -133,8 +140,8 @@ export default function Navbar() {
             title={copy.nav.switchLang}
             className={`inline-flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-bold transition-colors ${
               transparentOverHero
-                ? "border-[#FFF1E0]/35 bg-[#062625]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
-                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533]/70 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                ? "border-[#FFF1E0]/35 bg-[#041817]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
+                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28]/70 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
             } ${focusRing}`}
           >
             <FiGlobe
@@ -152,8 +159,8 @@ export default function Navbar() {
             title={mode === "light" ? copy.nav.switchToDark : copy.nav.switchToLight}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-lg transition-colors ${
               transparentOverHero
-                ? "border-[#FFF1E0]/35 bg-[#062625]/40 text-[#FF8A65] backdrop-blur-sm hover:border-[#FF8A65] hover:bg-[#062625]/70"
-                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#0F766E] hover:border-[#0F766E] hover:bg-[#FFF1E0] dark:border-[#1C4F4B] dark:bg-[#0B3533]/70 dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#0B3533]"
+                ? "border-[#FFF1E0]/35 bg-[#041817]/40 text-[#FF8A65] backdrop-blur-sm hover:border-[#FF8A65] hover:bg-[#041817]/70"
+                : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#0F766E] hover:border-[#0F766E] hover:bg-[#FFF1E0] dark:border-[#123B38] dark:bg-[#072A28]/70 dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#072A28]"
             } ${focusRing}`}
           >
             {mode === "light" ? <FiMoon /> : <FiSun />}
@@ -166,8 +173,8 @@ export default function Navbar() {
             aria-label={copy.nav.toggleMenu}
             className={`inline-flex h-10 w-10 items-center justify-center rounded-full border text-xl transition-colors md:hidden ${
               transparentOverHero
-                ? "border-[#FFF1E0]/35 bg-[#062625]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
-                : "border-[#E8D8C3] text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                ? "border-[#FFF1E0]/35 bg-[#041817]/40 text-[#FFF4E6] backdrop-blur-sm hover:border-[#FF8A65] hover:text-[#FF8A65]"
+                : "border-[#E8D8C3] text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
             } ${focusRing}`}
           >
             {mobileOpen ? <FiX /> : <FiMenu />}
@@ -177,7 +184,7 @@ export default function Navbar() {
 
       {/* Mobile navigation drawer */}
       {mobileOpen && (
-        <div className="border-t border-[#E8D8C3] bg-[#FFF8EE] px-4 py-4 dark:border-[#1C4F4B] dark:bg-[#062625] md:hidden">
+        <div className="border-t border-[#E8D8C3] bg-[#FFF8EE] px-4 py-4 dark:border-[#123B38] dark:bg-[#041817] md:hidden">
           <ul className="flex flex-col gap-1.5">
             {navItems.map((item) => (
               <li key={item.id}>

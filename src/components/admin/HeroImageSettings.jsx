@@ -131,7 +131,7 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
   return (
     <section
       aria-labelledby="hero-image-settings-title"
-      className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:p-8"
+      className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8"
     >
       <div className="flex items-center gap-3">
         <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
@@ -156,7 +156,7 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
         <img
           src={previewSrc}
           alt={previewLabel}
-          className="mt-3 h-64 w-full rounded-xl border border-[#E8D8C3] object-cover dark:border-[#1C4F4B] sm:h-80"
+          className="mt-3 h-64 w-full rounded-xl border border-[#E8D8C3] object-cover dark:border-[#123B38] sm:h-80"
         />
       </div>
 
@@ -167,7 +167,7 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
           type="file"
           accept="image/*"
           onChange={handleFileChange}
-          className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#1C4F4B] dark:bg-[#062625] dark:file:bg-[#FF8A65] dark:file:text-[#062625] ${focusRing}`}
+          className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] outline-none focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#041817] dark:file:bg-[#FF8A65] dark:file:text-[#041817] ${focusRing}`}
         />
       </label>
 
@@ -182,18 +182,18 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
       {success && (
         <p
           role="status"
-          className="mt-4 rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-sm font-bold text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF]"
+          className="mt-4 rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] px-4 py-3 text-sm font-bold text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]"
         >
           {success}
         </p>
       )}
 
-      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#E8D8C3] pt-6 dark:border-[#1C4F4B] sm:flex-row sm:justify-end">
+      <div className="mt-6 flex flex-col-reverse gap-3 border-t border-[#E8D8C3] pt-6 dark:border-[#123B38] sm:flex-row sm:justify-end">
         <button
           type="button"
           onClick={handleUseDefault}
           disabled={!canUseDefault}
-          className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#E8D8C3] px-6 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#1C4F4B] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`}
+          className={`inline-flex items-center justify-center gap-2 rounded-full border border-[#E8D8C3] px-6 py-3 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] disabled:cursor-not-allowed disabled:opacity-50 dark:border-[#123B38] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRing}`}
         >
           <FiTrash2 aria-hidden="true" />
           {heroCopy.useDefault}

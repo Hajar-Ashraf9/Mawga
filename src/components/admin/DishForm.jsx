@@ -74,12 +74,12 @@ export default function DishForm({
       role="dialog"
       aria-modal="true"
       aria-label={editingId ? copy.editDish : copy.addDish}
-      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#062625]/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[60] flex items-center justify-center overflow-y-auto bg-[#041817]/75 p-4 backdrop-blur-sm"
     >
       <form
         onSubmit={submitDish}
         noValidate
-        className="my-6 w-full max-w-2xl rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#1C4F4B] dark:bg-[#062625] sm:p-8"
+        className="my-6 w-full max-w-2xl rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
       >
         <div className="flex items-center gap-3">
           <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
@@ -204,14 +204,14 @@ export default function DishForm({
               </span>
             )}
           </label>
-          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 p-4 dark:border-[#1C4F4B] dark:bg-[#0B3533]/60 sm:col-span-2 sm:p-5">
+          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 p-4 dark:border-[#123B38] dark:bg-[#072A28]/60 sm:col-span-2 sm:p-5">
             <label className="block text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
               {copy.uploadImage}
               <input
                 type="file"
                 accept="image/*"
                 onChange={handleImageUpload}
-                className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:file:bg-[#FF8A65] dark:file:text-[#062625] ${focusRing}`}
+                className={`mt-2 block w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-3 py-2 text-sm file:me-3 file:rounded-full file:border-0 file:bg-[#FF8A65] file:px-4 file:py-2 file:text-sm file:font-bold file:text-[#073B3A] dark:border-[#123B38] dark:bg-[#041817] dark:file:bg-[#FF8A65] dark:file:text-[#041817] ${focusRing}`}
               />
             </label>
             {form.imageUrl && (
@@ -223,20 +223,20 @@ export default function DishForm({
                   <img
                     src={form.imageUrl}
                     alt={copy.imagePreview}
-                    className="h-28 w-40 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#1C4F4B]"
+                    className="h-28 w-40 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#123B38]"
                   />
                 </div>
                 <button
                   type="button"
                   onClick={() => setForm((current) => ({ ...current, imageUrl: "" }))}
-                  className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#1C4F4B] dark:text-red-300 ${focusRing}`}
+                  className={`rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-red-700 dark:border-[#123B38] dark:text-red-300 ${focusRing}`}
                 >
                   {copy.removeImage}
                 </button>
               </div>
             )}
           </div>
-          <label className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 px-4 py-3 text-sm font-bold text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#0B3533]/60 dark:text-[#FFF4E6] sm:col-span-2">
+          <label className="flex items-center gap-3 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 px-4 py-3 text-sm font-bold text-[#073B3A] dark:border-[#123B38] dark:bg-[#072A28]/60 dark:text-[#FFF4E6] sm:col-span-2">
             <input
               name="available"
               type="checkbox"
@@ -252,11 +252,11 @@ export default function DishForm({
             {error}
           </p>
         )}
-        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#E8D8C3] pt-6 dark:border-[#1C4F4B] sm:flex-row sm:justify-end">
+        <div className="mt-8 flex flex-col-reverse gap-3 border-t border-[#E8D8C3] pt-6 dark:border-[#123B38] sm:flex-row sm:justify-end">
           <button
             type="button"
             onClick={() => setFormOpen(false)}
-            className={`rounded-full border border-[#E8D8C3] px-6 py-3 text-sm font-bold text-[#0F766E] dark:border-[#1C4F4B] dark:text-[#2DD4BF] ${focusRing}`}
+            className={`rounded-full border border-[#E8D8C3] px-6 py-3 text-sm font-bold text-[#0F766E] dark:border-[#123B38] dark:text-[#2DD4BF] ${focusRing}`}
           >
             {copy.cancel}
           </button>

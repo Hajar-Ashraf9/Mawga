@@ -20,10 +20,10 @@ const galleryImages = {
 };
 
 const focusRingPage =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#062625]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
 const focusRingGrid =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#0B3533]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#072A28]";
 
 export default function Gallery() {
   const lang = useSelector((state) => state.language.lang);
@@ -50,7 +50,7 @@ export default function Gallery() {
   return (
     <>
       {/* Page Header & Filter Tabs */}
-      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#062625] sm:pt-20 sm:pb-12">
+      <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {galleryPage.eyebrow}
@@ -78,7 +78,7 @@ export default function Gallery() {
                   className={`rounded-full border px-5 py-2 text-sm font-bold transition-colors ${focusRingPage} ${
                     selected
                       ? "border-[#0F766E] bg-[#FF8A65] text-[#073B3A] dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#073B3A]"
-                      : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#0B3533]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
+                      : "border-[#E8D8C3] bg-[#FFF1E0]/60 text-[#073B3A] hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28]/60 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF]"
                   }`}
                 >
                   {galleryPage.filters[key]}
@@ -90,14 +90,14 @@ export default function Gallery() {
       </section>
 
       {/* Responsive Photo Grid */}
-      <section className="border-t border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533] sm:py-20">
+      <section className="border-t border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#072A28] sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {visibleItems.map((item, index) => (
               <Reveal as="figure"
                 key={item.id}
                 delay={(index % 3) * 90}
-                className="overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] transition-colors dark:border-[#1C4F4B] dark:bg-[#062625]"
+                className="group overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] transition-colors dark:border-[#123B38] dark:bg-[#041817]"
               >
                 <button
                   type="button"
@@ -109,7 +109,7 @@ export default function Gallery() {
                       src={galleryImages[item.id]}
                       alt={item.title}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   </div>
                   <figcaption className="p-5">
@@ -134,17 +134,17 @@ export default function Gallery() {
           aria-modal="true"
           aria-label={selectedItem.title}
           onClick={() => setSelectedItem(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#062625]/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#041817]/85 p-4 backdrop-blur-sm"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-2xl dark:border-[#1C4F4B] dark:bg-[#062625]"
+            className="relative w-full max-w-3xl overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-2xl dark:border-[#123B38] dark:bg-[#041817]"
           >
             <button
               type="button"
               onClick={() => setSelectedItem(null)}
               aria-label={galleryPage.closePreview}
-              className={`absolute end-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE]/90 text-xl text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#1C4F4B] dark:bg-[#062625]/90 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingPage}`}
+              className={`absolute end-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE]/90 text-xl text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817]/90 dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingPage}`}
             >
               <FiX aria-hidden="true" />
             </button>

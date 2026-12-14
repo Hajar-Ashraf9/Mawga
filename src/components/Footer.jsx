@@ -15,7 +15,7 @@ const footerLinks = [
 ];
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#0B3533]";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF1E0] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#072A28]";
 
 export default function Footer() {
   const lang = useSelector((state) => state.language.lang);
@@ -33,10 +33,10 @@ export default function Footer() {
         : "font-medium text-[#5C7A76] hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF]"
     }`;
 
-  const socialBtnClass = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#1C4F4B] dark:bg-[#062625] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#062625] ${focusRing}`;
+  const socialBtnClass = `inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRing}`;
 
   return (
-    <footer className="border-t border-[#E8D8C3] bg-[#FFF1E0] transition-colors duration-300 dark:border-[#1C4F4B] dark:bg-[#0B3533]">
+    <footer className="border-t border-[#E8D8C3] bg-[#FFF1E0] transition-colors duration-300 dark:border-[#123B38] dark:bg-[#041817]">
       <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
         <div className="grid gap-10 md:grid-cols-3">
           {/* Brand & Tagline */}
@@ -112,7 +112,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#E8D8C3] pt-6 text-center text-xs text-[#5C7A76] dark:border-[#1C4F4B] dark:text-[#B9D2CC]">
+        <div className="mt-10 border-t border-[#E8D8C3] pt-6 text-center text-xs text-[#5C7A76] dark:border-[#123B38] dark:text-[#B9D2CC]">
           {footer.copyright}
         </div>
       </div>
