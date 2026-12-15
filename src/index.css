@@ -284,29 +284,11 @@
   transform: scale(0.96);
 }
 
-.card-shine {
-  position: relative;
-  overflow: hidden;
+.card-hover-lift {
   transition:
     opacity 700ms cubic-bezier(0.22, 1, 0.36, 1),
     transform 300ms ease,
     box-shadow 300ms ease;
-}
-
-.card-shine::after {
-  content: "";
-  position: absolute;
-  inset: -30% auto -30% 0;
-  width: 35%;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 248, 238, 0.35),
-    transparent
-  );
-  transform: translateX(-140%) skewX(-18deg);
-  pointer-events: none;
-  z-index: 1;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -319,13 +301,9 @@
     animation: button-shine 850ms ease-out;
   }
 
-  .card-shine:hover {
+  .card-hover-lift:hover {
     transform: translateY(-4px);
     box-shadow: 0 20px 40px rgba(7, 59, 58, 0.16);
-  }
-
-  .card-shine:hover::after {
-    animation: button-shine 900ms ease-out;
   }
 }
 
@@ -390,7 +368,7 @@
 @media (prefers-reduced-motion: reduce) {
   .btn-shine,
   .btn-shine:hover,
-  .card-shine:hover {
+  .card-hover-lift:hover {
     transform: none;
   }
 
@@ -398,8 +376,7 @@
     transform: none;
   }
 
-  .btn-shine::after,
-  .card-shine::after {
+  .btn-shine::after {
     animation: none;
   }
 

@@ -66,7 +66,7 @@ export default function Home() {
                   as="li"
                   key={dish.id}
                   delay={index * 90}
-                  className="card-shine group flex flex-col overflow-hidden rounded-3xl border border-[#E8D8C3] bg-white shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#041817]"
+                  className="card-hover-lift group flex flex-col overflow-hidden rounded-3xl border border-[#E8D8C3] bg-white shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#041817]"
                 >
                   <div className="overflow-hidden bg-[#FFF8EE] dark:bg-[#041817]">
                     <DishImage

@@ -98,7 +98,7 @@ export default function Menu() {
 
       {/* Categorized Dotted-Leader Menu List */}
       <section className="border-t border-[#E8D8C3] bg-[#FFF1E0] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#072A28] sm:py-20">
-        <div className="mx-auto max-w-3xl space-y-14 px-4 sm:px-6">
+        <div className="mx-auto max-w-6xl space-y-14 px-4 sm:px-6">
           {loading ? (
             <p
               role="status"
@@ -117,7 +117,7 @@ export default function Menu() {
                     {category.title}
                   </h2>
 
-                  <ul className="mt-5 divide-y divide-[#E8D8C3] border-y border-[#E8D8C3] dark:divide-[#123B38] dark:border-[#123B38]">
+                  <ul className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                     {dishes.map((dish, index) => {
                       const dishName = lang === "ar" ? dish.nameAr : dish.nameEn;
                       return (
@@ -125,49 +125,45 @@ export default function Menu() {
                           as="li"
                           key={dish.id}
                           delay={Math.min(index * 60, 240)}
-                          className="card-shine group flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:gap-5 sm:py-6"
+                          className="card-hover-lift group flex flex-col overflow-hidden rounded-3xl border border-[#E8D8C3] bg-white shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#041817]"
                         >
-                          <div className="shrink-0 overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]">
+                          <div className="overflow-hidden bg-[#FFF8EE] dark:bg-[#041817]">
                             {dish.imageUrl ? (
                               <img
                                 src={dish.imageUrl}
                                 alt={dishName}
                                 loading="lazy"
-                                className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105 sm:h-24 sm:w-28"
+                                className="h-48 w-full object-cover transition-transform duration-500 group-hover:scale-105"
                               />
                             ) : (
                               <div
                                 aria-hidden="true"
-                                className="flex h-44 w-full items-center justify-center text-[#0F766E]/50 dark:text-[#2DD4BF]/50 sm:h-24 sm:w-28"
+                                className="flex h-48 w-full items-center justify-center text-[#0F766E]/50 dark:text-[#2DD4BF]/50"
                               >
                                 <FiImage className="text-2xl" />
                               </div>
                             )}
                           </div>
 
-                          <div className="min-w-0 flex-1">
-                            <div className="flex items-baseline gap-3">
-                              <h3 className="font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-2xl">
-                                {dishName}
-                              </h3>
-                              <span
-                                aria-hidden="true"
-                                className="min-w-[1.5rem] flex-1 border-b-2 border-dotted border-[#E8D8C3] dark:border-[#123B38]"
-                              />
-                              <span className="inline-block shrink-0 font-heading text-lg font-bold text-[#0F766E] transition-transform duration-300 group-hover:scale-110 dark:text-[#2DD4BF] sm:text-xl">
-                                {formatPrice(dish.price)}
-                              </span>
-                            </div>
-                            <p className="mt-1.5 max-w-2xl text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:text-base">
+                          <div className="flex min-w-0 flex-1 flex-col p-5 text-center sm:p-6">
+                            <h3 className="font-heading text-xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                              {dishName}
+                            </h3>
+                            <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
                               {lang === "ar" ? dish.descriptionAr : dish.descriptionEn}
                             </p>
-                            <button
-                              type="button"
-                              onClick={() => dispatch(addToCart(dish))}
-                              className={`btn-shine mt-3 rounded-full border border-[#E8D8C3] px-5 py-2 text-sm font-bold text-[#0F766E] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRingPage}`}
-                            >
-                              {menuPage.addToCart}
-                            </button>
+                            <div className="mt-4 flex items-center justify-between gap-3">
+                              <span className="inline-block shrink-0 font-heading text-xl font-bold text-[#F2704F] transition-transform duration-300 group-hover:scale-110 dark:text-[#FFAB91]">
+                                {formatPrice(dish.price)}
+                              </span>
+                              <button
+                                type="button"
+                                onClick={() => dispatch(addToCart(dish))}
+                                className={`btn-shine shrink-0 rounded-lg border border-[#0F766E] px-4 py-2 text-sm font-bold text-[#0F766E] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:border-[#2DD4BF] dark:text-[#2DD4BF] dark:hover:bg-[#2DD4BF] dark:hover:text-[#041817] ${focusRingPage}`}
+                              >
+                                {menuPage.addToCart}
+                              </button>
+                            </div>
                           </div>
                         </Reveal>
                       );
