@@ -38,11 +38,10 @@ export default function Navbar() {
   const isHome = pathname === "/";
   const transparentOverHero = isHome && !scrolled && !mobileOpen;
 
-  const headerBg = transparentOverHero
-    ? "border-transparent bg-gradient-to-b from-[#041817]/65 to-transparent"
-    : scrolled || mobileOpen
-      ? "border-[#E8D8C3] bg-[#FFF8EE]/95 shadow-sm backdrop-blur dark:border-[#123B38] dark:bg-[#041817]/95"
-      : "border-[#E8D8C3] bg-[#FFF8EE] dark:border-[#123B38] dark:bg-[#041817]";
+  const headerBg =
+    scrolled || mobileOpen
+      ? "bg-[#FFF8EE]/95 shadow-sm backdrop-blur dark:bg-[#041817]/95"
+      : "bg-[#FFF8EE] dark:bg-[#041817]";
 
   const focusRing = transparentOverHero
     ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041817]"
@@ -72,7 +71,7 @@ export default function Navbar() {
     }`;
 
   return (
-    <header className={`fixed inset-x-0 top-0 z-50 border-b transition-all duration-300 ${headerBg}`}>
+    <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${headerBg}`}>
       <nav
         aria-label={copy.brand}
         className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-4 sm:px-6"
