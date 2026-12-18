@@ -37,9 +37,9 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-[#E8D8C3] bg-[#FFF1E0] transition-colors duration-300 dark:border-[#123B38] dark:bg-[#041817]">
-      <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
-        <div className="grid gap-10 md:grid-cols-3">
-          {/* Brand & Tagline */}
+      <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="grid gap-8 sm:grid-cols-3 sm:gap-x-6 lg:gap-x-12">
+          {/* Brand, Tagline & Social */}
           <div>
             <Link
               to="/"
@@ -51,40 +51,11 @@ export default function Footer() {
                 className="block h-24 w-auto max-w-full object-contain"
               />
             </Link>
-            <p className="mt-3 max-w-xs text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
               {footer.tagline}
             </p>
-          </div>
 
-          {/* Route Links */}
-          <div>
-            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
-              {footer.linksTitle}
-            </h3>
-            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-2">
-              {footerLinks.map((item) => (
-                <li key={item.id}>
-                  <NavLink to={item.to} end={item.end} className={linkClass}>
-                    {nav[item.id]}
-                  </NavLink>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact & Social */}
-          <div>
-            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
-              {footer.contactTitle}
-            </h3>
-            <p className="mt-3 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
-              {visit.locationPrimary}
-            </p>
-            <p className="mt-1 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
-              {visit.hoursPrimary}
-            </p>
-
-            <div className="mt-5 flex items-center gap-3">
+            <div className="mt-4 flex items-center gap-3">
               <Link
                 to="/contact"
                 aria-label={footer.instagramLabel}
@@ -110,9 +81,38 @@ export default function Footer() {
               </a>
             </div>
           </div>
+
+          {/* Route Links */}
+          <div>
+            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+              {footer.linksTitle}
+            </h3>
+            <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-1 sm:grid-cols-1 lg:grid-cols-2">
+              {footerLinks.map((item) => (
+                <li key={item.id}>
+                  <NavLink to={item.to} end={item.end} className={linkClass}>
+                    {nav[item.id]}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Contact & Social */}
+          <div>
+            <h3 className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+              {footer.contactTitle}
+            </h3>
+            <p className="mt-3 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
+              {visit.locationPrimary}
+            </p>
+            <p className="mt-1 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
+              {visit.hoursPrimary}
+            </p>
+          </div>
         </div>
 
-        <div className="mt-10 border-t border-[#E8D8C3] pt-6 text-center text-xs text-[#5C7A76] dark:border-[#123B38] dark:text-[#B9D2CC]">
+        <div className="mt-8 border-t border-[#E8D8C3] pt-6 text-center text-xs text-[#5C7A76] dark:border-[#123B38] dark:text-[#B9D2CC]">
           {footer.copyright}
         </div>
       </div>

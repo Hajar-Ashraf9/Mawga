@@ -41,7 +41,7 @@ export default function Navbar() {
   const headerBg =
     scrolled || mobileOpen
       ? "bg-[#FFF8EE]/95 shadow-sm backdrop-blur dark:bg-[#041817]/95"
-      : "bg-[#FFF8EE] dark:bg-[#041817]";
+      : "bg-transparent";
 
   const focusRing = transparentOverHero
     ? "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A65] focus-visible:ring-offset-2 focus-visible:ring-offset-[#041817]"
