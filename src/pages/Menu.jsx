@@ -1,18 +1,22 @@
 import { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
+import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { FiImage } from "react-icons/fi";
 import { translations } from "../data/translations";
 import { getMenuItems } from "../services/menuService";
-import { addToCart } from "../store/cartSlice";
+import useAddToCartToast from "../hooks/useAddToCartToast";
+import Toast from "../components/admin/Toast";
 import Reveal from "../components/Reveal";
 
 const focusRingPage =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
 
+// Categories whose dishes are served with the rice/salad/bread described in menu.note.
+const servingNoteCategories = ["grills", "fried"];
+
 export default function Menu() {
   const lang = useSelector((state) => state.language.lang);
-  const dispatch = useDispatch();
+  const { addDish, isInCart, toast } = useAddToCartToast();
   const { menu, menuPage } = translations[lang];
   const [activeCategory, setActiveCategory] = useState("all");
   const [menuItems, setMenuItems] = useState([]);
@@ -42,6 +46,7 @@ export default function Menu() {
 
   return (
     <>
+      <Toast toast={toast} />
       {/* Page Header & Category Filter */}
       <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -158,10 +163,12 @@ export default function Menu() {
                               </span>
                               <button
                                 type="button"
-                                onClick={() => dispatch(addToCart(dish))}
-                                className={`btn-shine shrink-0 rounded-lg border border-[#0F766E] px-4 py-2 text-sm font-bold text-[#0F766E] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:border-[#2DD4BF] dark:text-[#2DD4BF] dark:hover:bg-[#2DD4BF] dark:hover:text-[#041817] ${focusRingPage}`}
+                                onClick={() => addDish(dish)}
+                                disabled={isInCart(dish.id)}
+ aria-disabled={isInCart(dish.id)}
+ className={`${isInCart(dish.id) ? "" : "btn-shine"} shrink-0 rounded-lg border border-[#0F766E] px-4 py-2 text-sm font-bold text-[#0F766E] transition-colors enabled:hover:bg-[#0F766E] enabled:hover:text-[#FFFFFF] dark:border-[#2DD4BF] dark:text-[#2DD4BF] dark:enabled:hover:bg-[#2DD4BF] dark:enabled:hover:text-[#041817] disabled:cursor-not-allowed disabled:border-[#E8D8C3] disabled:bg-[#FFF1E0] disabled:text-[#5C7A76] dark:disabled:border-[#123B38] dark:disabled:bg-[#072A28] dark:disabled:text-[#B9D2CC] ${focusRingPage}`}
                               >
-                                {menuPage.addToCart}
+                                {isInCart(dish.id) ? translations[lang].cartPage.inCart : menuPage.addToCart}
                               </button>
                             </div>
                           </div>
@@ -169,6 +176,12 @@ export default function Menu() {
                       );
                     })}
                   </ul>
+
+                  {servingNoteCategories.includes(category.id) && (
+                    <p className="mt-5 text-center text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
+                      {menu.note}
+                    </p>
+                  )}
                 </Reveal>
               );
             })
@@ -180,9 +193,6 @@ export default function Menu() {
             </p>
           )}
 
-          <p className="pt-2 text-center text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
-            {menu.note}
-          </p>
         </div>
       </section>
 

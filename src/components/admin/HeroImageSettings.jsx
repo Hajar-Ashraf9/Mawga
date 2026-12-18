@@ -131,10 +131,10 @@ export default function HeroImageSettings({ copy, focusRing = "" }) {
   return (
     <section
       aria-labelledby="hero-image-settings-title"
-      className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-6 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8"
+      className="rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-[0_14px_34px_rgba(7,59,58,0.10)] transition-colors dark:border-[#123B38] dark:bg-[#072A28] dark:shadow-none sm:p-8"
     >
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
+        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A]">
           <FiImage aria-hidden="true" />
         </span>
         <h2

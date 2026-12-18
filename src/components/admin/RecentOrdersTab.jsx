@@ -1,15 +1,23 @@
 import { FiClock } from "react-icons/fi";
+import {
+  adminCard,
+  adminIconChipPeach,
+  adminOrderNumberPill,
+  adminStatusPill,
+  adminTableHead,
+  adminTableWrap,
+} from "./adminStyles";
 
 export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) {
   return (
-    <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
+    <section className={`${adminCard} p-5 sm:p-8`}>
       <div className="flex items-center gap-3">
-        <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
+        <span className={adminIconChipPeach}>
           <FiClock aria-hidden="true" />
         </span>
-        <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+        <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
           {copy.recentOrdersTitle}
-        </h2>
+        </h1>
       </div>
 
       {loading ? (
@@ -21,8 +29,8 @@ export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) 
           {copy.ordersEmpty}
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-[#E8D8C3] dark:border-[#123B38]">
-          <div className="hidden grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] gap-4 border-b border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-xs font-bold text-[#5C7A76] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC] md:grid">
+        <div className={`mt-6 ${adminTableWrap}`}>
+          <div className={`hidden grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] gap-4 border-b border-[#E8D8C3] px-4 py-3 dark:border-[#123B38] md:grid ${adminTableHead}`}>
             <span>{copy.orderNumber}</span>
             <span>{copy.customer}</span>
             <span>{copy.orderDateHeader}</span>
@@ -33,12 +41,9 @@ export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) 
             {orders.map((order) => (
               <li
                 key={order.id}
-                className="grid grid-cols-2 items-center gap-2 bg-[#FFF8EE]/50 px-4 py-3.5 dark:bg-[#041817]/40 md:grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] md:gap-4"
+                className="grid grid-cols-2 items-center gap-2 px-4 py-3.5 md:grid-cols-[110px_minmax(0,1fr)_140px_110px_auto] md:gap-4"
               >
-                <span
-                  dir="ltr"
-                  className="font-heading text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]"
-                >
+                <span dir="ltr" className={adminOrderNumberPill}>
                   #{order.orderNumber}
                 </span>
                 <span className="truncate text-sm font-semibold text-[#073B3A] dark:text-[#FFF4E6]">
@@ -49,15 +54,15 @@ export default function RecentOrdersTab({ orders, loading, copy, formatPrice }) 
                 </span>
                 <span className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6] md:text-end">
                   {formatPrice(order.total)}
+                  {order.breakdown?.hasBreakdown && (
+                    <span className="block text-xs font-normal text-[#5C7A76] dark:text-[#B9D2CC]">
+                      {copy.subtotal} {formatPrice(order.breakdown.subtotal)} + {copy.deliveryFee}{" "}
+                      {formatPrice(order.breakdown.deliveryFee)}
+                    </span>
+                  )}
                 </span>
                 <span
-                  className={`col-span-2 justify-self-start rounded-full px-3 py-1 text-xs font-bold md:col-span-1 md:justify-self-end ${
-                    order.status === "delivered"
-                      ? "bg-[#FF8A65]/25 text-[#0F766E] dark:bg-[#FF8A65]/20 dark:text-[#2DD4BF]"
-                      : order.status === "cancelled"
-                        ? "bg-[#FFF1E0] text-[#5C7A76] dark:bg-[#072A28] dark:text-[#B9D2CC]"
-                        : "bg-[#FFF1E0] text-[#073B3A] dark:bg-[#072A28] dark:text-[#FFF4E6]"
-                  }`}
+                  className={`col-span-2 justify-self-start md:col-span-1 md:justify-self-end ${adminStatusPill(order.status)}`}
                 >
                   {order.statusLabel}
                 </span>

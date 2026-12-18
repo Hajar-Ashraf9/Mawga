@@ -1,3 +1,5 @@
+import { DELIVERY_FEE } from "../config/delivery";
+
 const clone = (value) => JSON.parse(JSON.stringify(value));
 const ORDERS_STORAGE_KEY = "mawga_orders";
 const ORDER_STATUSES = new Set(["new", "preparing", "on_the_way", "delivered", "cancelled"]);
@@ -81,14 +83,59 @@ export function formatOrderNumber(order) {
   return id.toLowerCase().startsWith("order-") ? id.slice(-8) : id;
 }
 
+export function calculateTotals(subtotal) {
+  const safeSubtotal = Number(subtotal) || 0;
+  return {
+    subtotal: safeSubtotal,
+    deliveryFee: DELIVERY_FEE,
+    total: safeSubtotal + DELIVERY_FEE,
+    hasBreakdown: true,
+  };
+}
+
+// Old saved orders have no deliveryFee: they keep their stored total only.
+export function getOrderBreakdown(order) {
+  const total = Number(order?.total) || 0;
+  if (typeof order?.deliveryFee === "number" && typeof order?.subtotal === "number") {
+    return {
+      subtotal: order.subtotal,
+      deliveryFee: order.deliveryFee,
+      total,
+      hasBreakdown: true,
+    };
+  }
+  return { subtotal: total, deliveryFee: 0, total, hasBreakdown: false };
+}
+
+// Sales exclude the delivery fee: subtotal for new orders, total for old ones.
+export function getSalesAmount(order) {
+  return typeof order?.subtotal === "number"
+    ? order.subtotal
+    : Number(order?.total) || 0;
+}
+
+// For cancelled orders: "none" | "refund" | "verify" (payment wording).
+export function getCancelledPaymentState(order) {
+  const prepaid = order?.paymentMethod === "wallet" || order?.paymentMethod === "visa";
+  if (!prepaid || order?.paymentStatus === "rejected") return "none";
+  return order?.paymentStatus === "verified" ? "refund" : "verify";
+}
+
 export async function createOrder(order) {
   if (!order || typeof order !== "object" || Array.isArray(order) || !Array.isArray(order.items)) {
     throw new Error("Invalid order data.");
   }
 
   const orders = readOrders();
+  const subtotal = order.items.reduce(
+    (sum, item) => sum + (Number(item.price) || 0) * (Number(item.qty) || 0),
+    0
+  );
   const newOrder = {
     ...clone(order),
+    subtotal,
+    deliveryFee: DELIVERY_FEE,
+    total: subtotal + DELIVERY_FEE,
     id: order.id || `order-${Date.now()}`,
     status: normalizeOrderStatus(order.status || "new"),
     createdAt: order.createdAt || new Date().toISOString(),

@@ -79,10 +79,10 @@ export default function DishForm({
       <form
         onSubmit={submitDish}
         noValidate
-        className="my-6 w-full max-w-2xl rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
+        className="my-6 w-full max-w-2xl rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-[0_20px_50px_rgba(7,59,58,0.25)] dark:border-[#123B38] dark:bg-[#072A28] sm:p-8"
       >
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
+          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A]">
             <FiList aria-hidden="true" />
           </span>
           <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">

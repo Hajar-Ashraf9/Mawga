@@ -66,7 +66,7 @@ export default function ConfirmDialog({
         aria-modal="true"
         aria-labelledby="confirm-dialog-title"
         aria-describedby="confirm-dialog-message"
-        className="w-full max-w-md rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-2xl dark:border-[#123B38] dark:bg-[#041817]"
+        className="w-full max-w-md rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 shadow-[0_20px_50px_rgba(7,59,58,0.25)] dark:border-[#123B38] dark:bg-[#072A28]"
       >
         <h2
           id="confirm-dialog-title"

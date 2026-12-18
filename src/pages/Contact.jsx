@@ -17,9 +17,9 @@ export default function Contact() {
     contact.mapQuery
   )}`;
   const cardClass =
-    "card-lift animate-fade-up flex h-full min-h-[250px] flex-col rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-start shadow-[0_12px_30px_rgba(15,118,110,0.08)] dark:border-[#123B38] dark:bg-[#041817] sm:p-7";
+    "card-lift animate-fade-up flex h-full flex-col rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-start shadow-[0_12px_30px_rgba(15,118,110,0.08)] dark:border-[#123B38] dark:bg-[#041817] sm:p-7";
   const iconClass =
-    "inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF1E0] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#072A28] dark:text-[#2DD4BF]";
+    "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FF8A65]/25 text-xl text-[#F2704F] dark:bg-[#FF8A65]/15 dark:text-[#FFAB91]";
   const linkClass =
     "mt-auto self-start inline-flex min-h-11 items-center justify-center rounded-full bg-[#FF8A65] px-5 py-2.5 text-center text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF]";
 
@@ -46,7 +46,7 @@ export default function Contact() {
         </Reveal>
       </section>
 
-      <section className="border-y border-[#E8D8C3] bg-[#FFF8EE] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#041817] sm:pt-28 sm:pb-20">
+      <section className="border-y border-[#E8D8C3] bg-[#FFF8EE] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#041817] sm:py-20">
         <div className="mx-auto grid max-w-[1000px] gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <Reveal as="article" className={cardClass}>
             <span className={iconClass}><FiPhone aria-hidden="true" /></span>

@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { formatOrderNumber } from "../../services/orderService";
+import { formatOrderNumber, getOrderBreakdown, normalizeOrderStatus } from "../../services/orderService";
+import OrderBreakdown from "../OrderBreakdown";
+import { adminCard, adminStatusPill } from "./adminStyles";
 
 export default function OrdersTab({
   orders,
@@ -30,10 +32,10 @@ export default function OrdersTab({
     .filter((order) => statusFilter === "all" || order.status === statusFilter);
 
   return (
-    <section className="mt-8 rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-4 dark:border-[#123B38] dark:bg-[#072A28] sm:p-6">
-      <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+    <section className={`${adminCard} p-4 sm:p-6`}>
+      <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
         {copy.ordersTitle}
-      </h2>
+      </h1>
       <div className="mt-5 flex flex-wrap gap-2" role="group" aria-label={copy.filterByStatus}>
         {statusFilters.map(([status, label]) => (
           <button
@@ -43,8 +45,8 @@ export default function OrdersTab({
             onClick={() => setStatusFilter(status)}
             className={`rounded-full border px-4 py-2 text-sm font-bold transition-colors ${focusRing} ${
               statusFilter === status
-                ? "border-[#0F766E] bg-[#0F766E] text-white dark:border-[#2DD4BF] dark:bg-[#FF8A65] dark:text-[#041817]"
-                : "border-[#E8D8C3] bg-[#FFF8EE] text-[#5C7A76] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC]"
+                ? "border-[#FF8A65] bg-[#FF8A65] text-[#073B3A]"
+                : "border-[#E8D8C3] bg-[#FFF1E0] text-[#5C7A76] hover:border-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC] dark:hover:border-[#2DD4BF]"
             }`}
           >
             {label}
@@ -69,7 +71,7 @@ export default function OrdersTab({
           {filteredOrders.map((order) => (
               <article
                 key={order.id}
-                className="rounded-xl border border-[#E8D8C3] bg-[#FFF8EE]/70 p-4 dark:border-[#123B38] dark:bg-[#041817]/50 sm:p-5"
+                className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/60 p-4 dark:border-[#123B38] dark:bg-[#041817]/50 sm:p-5"
               >
                 <div className="flex flex-col gap-3 border-b border-[#E8D8C3] pb-4 dark:border-[#123B38] sm:flex-row sm:items-start sm:justify-between">
                   <div>
@@ -77,11 +79,9 @@ export default function OrdersTab({
                       <p className="text-xs font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                         {copy.orderNumber} #{formatOrderNumber(order)}
                       </p>
-                      {order.status === "new" && (
-                        <span className="rounded-full bg-[#F2704F] px-2.5 py-1 text-xs font-bold text-white dark:bg-[#FFAB91] dark:text-[#073B3A]">
-                          {copy.statusNew}
-                        </span>
-                      )}
+                      <span className={adminStatusPill(order.status)}>
+                        {statusLabels[order.status] || copy.statusNew}
+                      </span>
                     </div>
                     <p className="mt-1 text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
                       {formatDate(order.createdAt)}
@@ -162,7 +162,7 @@ export default function OrdersTab({
                                   : "text-amber-700 dark:text-amber-300"
                             }`}
                           >
-                            {getPaymentStatusLabel(order.paymentStatus)}
+                            {getPaymentStatusLabel(order)}
                           </dd>
                         </div>
                       </dl>
@@ -180,14 +180,17 @@ export default function OrdersTab({
                         </div>
                       )}
                       <div className="mt-3 flex flex-wrap gap-2">
-                        <button
-                          type="button"
-                          onClick={() => changePaymentStatus(order.id, "verified")}
-                          className={`rounded-full bg-[#FF8A65] px-4 py-2 text-xs font-bold text-[#073B3A] dark:bg-[#FF8A65] dark:text-[#073B3A] ${focusRing}`}
-                        >
-                          {copy.verifyPayment}
-                        </button>
-                        {order.paymentMethod !== "cash" && (
+                        {normalizeOrderStatus(order.status || "new") !== "cancelled" && (
+                          <button
+                            type="button"
+                            onClick={() => changePaymentStatus(order.id, "verified")}
+                            className={`rounded-full bg-[#FF8A65] px-4 py-2 text-xs font-bold text-[#073B3A] dark:bg-[#FF8A65] dark:text-[#073B3A] ${focusRing}`}
+                          >
+                            {copy.verifyPayment}
+                          </button>
+                        )}
+                        {order.paymentMethod !== "cash" &&
+                          normalizeOrderStatus(order.status || "new") !== "cancelled" && (
                           <button
                             type="button"
                             onClick={() => changePaymentStatus(order.id, "rejected")}
@@ -217,9 +220,12 @@ export default function OrdersTab({
                         </li>
                       ))}
                     </ul>
-                    <p className="mt-4 border-t border-[#E8D8C3] pt-3 font-heading text-xl font-bold text-[#073B3A] dark:border-[#123B38] dark:text-[#FFF4E6]">
-                      {copy.orderTotal}: <span className="text-[#0F766E] dark:text-[#2DD4BF]">{formatPrice(order.total)}</span>
-                    </p>
+                    <OrderBreakdown
+                      breakdown={getOrderBreakdown(order)}
+                      labels={{ subtotal: copy.subtotal, deliveryFee: copy.deliveryFee, total: copy.orderTotal }}
+                      formatPrice={formatPrice}
+                      className="mt-4 border-t border-[#E8D8C3] pt-3 dark:border-[#123B38]"
+                    />
                   </div>
                 </div>
               </article>

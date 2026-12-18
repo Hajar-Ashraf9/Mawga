@@ -15,6 +15,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { translations } from "../data/translations";
+import logoIcon from "../assets/mawga-logo-icon.png";
 import { logoutAdmin } from "../store/authSlice";
 import { toggleLanguage } from "../store/languageSlice";
 import { toggleTheme } from "../store/themeSlice";
@@ -26,7 +27,10 @@ import {
 } from "../services/menuService";
 import {
   formatOrderNumber,
+  getCancelledPaymentState,
+  getOrderBreakdown,
   getOrders,
+  getSalesAmount,
   normalizeOrderStatus,
   updateOrderStatus,
   updatePaymentStatus,
@@ -309,7 +313,7 @@ export default function Admin() {
         if (order.status !== "delivered") return acc;
 
         const orderTime = new Date(order.createdAt).getTime();
-        const amount = Number(order.total) || 0;
+        const amount = getSalesAmount(order);
 
         if (orderTime >= today) acc.today += amount;
         if (orderTime >= today) acc.todayCount += 1;
@@ -346,7 +350,7 @@ export default function Admin() {
       const orderDate = new Date(order.createdAt);
       orderDate.setHours(0, 0, 0, 0);
       const dayData = last7Days.find((day) => day.timestamp === orderDate.getTime());
-      if (dayData) dayData.amount += Number(order.total) || 0;
+      if (dayData) dayData.amount += getSalesAmount(order);
     });
 
     return last7Days;
@@ -393,6 +397,7 @@ export default function Admin() {
           dishMap.set(key, {
             id: key,
             name: displayName,
+            imageUrl: matchedMenuDish?.imageUrl || "",
             count: qty,
             sales,
           });
@@ -416,6 +421,7 @@ export default function Admin() {
         orderNumber: formatOrderNumber(order),
         customerName: order.customerName || "—",
         total: order.total,
+        breakdown: getOrderBreakdown(order),
         status: normalizedStatus,
         statusLabel: statusLabels[normalizedStatus] || copy.statusNew,
         formattedDate: formatDate(order.createdAt),
@@ -448,7 +454,14 @@ export default function Admin() {
     return "-";
   };
 
-  const getPaymentStatusLabel = (status) => {
+  const getPaymentStatusLabel = (order) => {
+    const status = order.paymentStatus;
+    if (normalizeOrderStatus(order.status || "new") === "cancelled") {
+      const state = getCancelledPaymentState(order);
+      if (state === "refund") return copy.paymentCancelledRefund;
+      if (state === "verify") return copy.paymentCancelledVerify;
+      return copy.paymentCancelledNone;
+    }
     if (status === "verified") return copy.paymentVerified;
     if (status === "rejected") return copy.paymentRejected;
     if (status === "cash_on_delivery") return paymentCopy.paymentCashPending;
@@ -477,10 +490,10 @@ export default function Admin() {
   const inputClass = `mt-2 w-full rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-3 text-base font-normal outline-none transition-colors focus:border-[#0F766E] focus:ring-2 focus:ring-[#0F766E]/20 dark:border-[#123B38] dark:bg-[#041817] dark:placeholder:text-[#B9D2CC] ${focusRing}`;
   const tabs = [
     { id: "overview", label: copy.tabs.overview, icon: FiHome },
-    { id: "top-dishes", label: copy.tabs.topDishes, icon: FiAward },
-    { id: "recent-orders", label: copy.tabs.recentOrders, icon: FiClock },
     { id: "orders", label: copy.tabs.orders, icon: FiClipboard },
     { id: "menu", label: copy.tabs.menu, icon: FiList },
+    { id: "top-dishes", label: copy.tabs.topDishes, icon: FiAward },
+    { id: "recent-orders", label: copy.tabs.recentOrders, icon: FiClock },
   ];
 
   const handleTabKeyDown = (event) => {
@@ -516,41 +529,20 @@ export default function Admin() {
   };
 
   const brandMark = (
-    <svg
-      viewBox="0 0 36 28"
-      fill="none"
-      aria-hidden="true"
-      className="h-7 w-9 shrink-0 text-[#0F766E] dark:text-[#2DD4BF]"
-    >
-      <path
-        d="M25 14c-3.5-5-9.5-7.5-16-6.5C11 11 11 17 9 20.5c6.5 1 12.5-1.5 16-6.5Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M9 14 3.5 9.5v9L9 14Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <circle cx="20.5" cy="13.5" r="1.25" fill="currentColor" />
-      <path
-        d="M27.5 3.5v4.5a2 2 0 0 0 4 0v-.5"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-    </svg>
+    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#FFF1E0] p-1">
+      <img src={logoIcon} alt="" aria-hidden="true" className="h-full w-full object-contain" />
+    </span>
   );
 
+  const sidebarControlClass = `inline-flex h-10 items-center gap-2 rounded-full border border-[#FFF4E6]/20 bg-[#FFF4E6]/10 text-[#FFF4E6] transition-colors hover:border-[#FF8A65] hover:text-[#FF8A65] ${focusRingSidebar}`;
+
   return (
-    <div className="min-h-screen bg-[#FFF8EE] text-[#073B3A] transition-colors duration-300 dark:bg-[#041817] dark:text-[#FFF4E6] lg:flex">
+    <div className="min-h-screen bg-[#041817] text-[#073B3A] transition-colors duration-300 dark:text-[#FFF4E6] lg:flex lg:gap-5 lg:p-5">
       {/* Mobile top bar */}
-      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#E8D8C3] bg-[#FFF1E0]/95 px-4 py-3 backdrop-blur dark:border-[#123B38] dark:bg-[#072A28]/95 lg:hidden">
+      <div className="sticky top-0 z-30 flex items-center justify-between border-b border-[#123B38] bg-[#073B3A] px-4 py-3 dark:bg-[#072A28] lg:hidden">
         <div className="flex items-center gap-2.5">
           {brandMark}
-          <span className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+          <span className="font-heading text-2xl font-bold text-[#FFF4E6]">
             {brandName}
           </span>
         </div>
@@ -560,7 +552,7 @@ export default function Admin() {
           aria-expanded={sidebarOpen}
           aria-controls="admin-sidebar"
           aria-label={publicNavCopy.toggleMenu}
-          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingSidebar}`}
+          className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFF4E6]/20 bg-[#FFF4E6]/10 text-xl text-[#FFF4E6] transition-colors hover:border-[#FF8A65] hover:text-[#FF8A65] ${focusRingSidebar}`}
         >
           <FiMenu aria-hidden="true" />
         </button>
@@ -578,7 +570,7 @@ export default function Admin() {
       {/* Sidebar */}
       <aside
         id="admin-sidebar"
-        className={`fixed inset-y-0 start-0 z-50 flex w-64 shrink-0 flex-col justify-between border-e border-[#E8D8C3] bg-[#FFF1E0] p-5 transition-transform duration-300 dark:border-[#123B38] dark:bg-[#072A28] lg:sticky lg:top-0 lg:h-screen lg:translate-x-0 ${
+        className={`fixed inset-y-0 start-0 z-50 flex w-72 shrink-0 flex-col justify-between rounded-e-3xl border border-[#123B38] bg-[#073B3A] p-5 shadow-2xl transition-transform duration-300 dark:bg-[#072A28] lg:sticky lg:top-5 lg:h-[calc(100vh-2.5rem)] lg:w-64 lg:translate-x-0 lg:rounded-[2rem] lg:shadow-none ${
           sidebarOpen
             ? "translate-x-0"
             : lang === "ar"
@@ -590,7 +582,7 @@ export default function Admin() {
           <div className="flex items-center justify-between gap-2 pb-6">
             <div className="flex items-center gap-2.5">
               {brandMark}
-              <span className="font-heading text-3xl font-bold tracking-wide text-[#073B3A] dark:text-[#FFF4E6]">
+              <span className="font-heading text-3xl font-bold tracking-wide text-[#FFF4E6]">
                 {brandName}
               </span>
             </div>
@@ -598,7 +590,7 @@ export default function Admin() {
               type="button"
               onClick={() => setSidebarOpen(false)}
               aria-label={publicNavCopy.toggleMenu}
-              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#E8D8C3] text-lg text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#B9D2CC] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] lg:hidden ${focusRingSidebar}`}
+              className={`inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#FFF4E6]/20 text-lg text-[#FFF4E6] transition-colors hover:border-[#FF8A65] hover:text-[#FF8A65] lg:hidden ${focusRingSidebar}`}
             >
               <FiX aria-hidden="true" />
             </button>
@@ -627,18 +619,16 @@ export default function Admin() {
                     setActiveTab(tab.id);
                     setSidebarOpen(false);
                   }}
-                  className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-start text-sm font-bold transition-colors ${focusRingSidebar} ${
+                  className={`flex w-full items-center gap-3 rounded-2xl px-4 py-3 text-start text-sm font-bold transition-colors ${focusRingSidebar} ${
                     isActive
-                      ? "bg-[#FF8A65] text-[#073B3A] shadow-sm"
-                      : "text-[#5C7A76] hover:bg-[#FFF8EE] hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:bg-[#041817]/60 dark:hover:text-[#2DD4BF]"
+                      ? "bg-[#FFF1E0] text-[#073B3A] shadow-md"
+                      : "text-[#FFF4E6] hover:bg-[#FFF4E6]/10"
                   }`}
                 >
                   <Icon
                     aria-hidden="true"
                     className={`shrink-0 text-lg ${
-                      isActive
-                        ? "text-[#073B3A]"
-                        : "text-[#0F766E] dark:text-[#2DD4BF]"
+                      isActive ? "text-[#F2704F]" : "text-[#FFF4E6]"
                     }`}
                   />
                   <span>{tab.label}</span>
@@ -648,16 +638,16 @@ export default function Admin() {
           </nav>
         </div>
 
-        <div className="space-y-3 border-t border-[#E8D8C3] pt-4 dark:border-[#123B38]">
+        <div className="space-y-3 border-t border-[#FFF4E6]/15 pt-4">
           <div className="flex items-center justify-between gap-2">
             <button
               type="button"
               onClick={() => dispatch(toggleLanguage())}
               aria-label={publicNavCopy.switchLang}
               title={publicNavCopy.switchLang}
-              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-3.5 text-sm font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRingSidebar}`}
+              className={`${sidebarControlClass} px-3.5 text-sm font-bold`}
             >
-              <FiGlobe aria-hidden="true" className="text-[#0F766E] dark:text-[#2DD4BF]" />
+              <FiGlobe aria-hidden="true" className="text-[#FF8A65]" />
               <span>{publicNavCopy.langBadge}</span>
             </button>
 
@@ -666,15 +656,15 @@ export default function Admin() {
               onClick={() => dispatch(toggleTheme())}
               aria-label={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
               title={mode === "light" ? publicNavCopy.switchToDark : publicNavCopy.switchToLight}
-              className={`inline-flex h-10 items-center gap-2 rounded-full border border-[#E8D8C3] bg-[#FFF8EE] px-3 text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF] dark:hover:border-[#2DD4BF] ${focusRingSidebar}`}
+              className={`${sidebarControlClass} px-3`}
             >
               <FiSun
                 aria-hidden="true"
                 className={`text-base transition-opacity ${mode === "light" ? "opacity-100" : "opacity-45"}`}
               />
-              <span className="h-5 w-9 rounded-full bg-[#E8D8C3] p-0.5 transition-colors dark:bg-[#123B38]">
+              <span className="h-5 w-9 rounded-full bg-[#FFF4E6]/25 p-0.5 transition-colors">
                 <span
-                  className={`block h-4 w-4 rounded-full bg-[#0F766E] transition-transform dark:bg-[#FF8A65] ${
+                  className={`block h-4 w-4 rounded-full bg-[#FF8A65] transition-transform ${
                     mode === "dark"
                       ? lang === "ar"
                         ? "-translate-x-4"
@@ -693,7 +683,7 @@ export default function Admin() {
           <button
             type="button"
             onClick={logout}
-            className={`flex w-full items-center justify-center gap-2.5 rounded-xl border border-[#E8D8C3] bg-[#FFF8EE] px-4 py-2.5 text-sm font-bold text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:bg-[#FF8A65] hover:text-[#073B3A] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC] dark:hover:border-[#2DD4BF] dark:hover:bg-[#FF8A65] dark:hover:text-[#041817] ${focusRingSidebar}`}
+            className={`flex w-full items-center justify-center gap-2.5 rounded-2xl border border-[#FFF4E6]/20 bg-[#FFF4E6]/10 px-4 py-2.5 text-sm font-bold text-[#FFF4E6] transition-colors hover:border-[#FF8A65] hover:bg-[#FF8A65] hover:text-[#073B3A] ${focusRingSidebar}`}
           >
             <FiLogOut aria-hidden="true" className="text-base" />
             <span>{copy.logout}</span>
@@ -702,13 +692,15 @@ export default function Admin() {
       </aside>
 
       {/* Main content */}
-      <main className="min-w-0 flex-1 px-4 py-6 sm:px-8 sm:py-8 lg:px-10 lg:py-10">
+      <main className="min-w-0 flex-1 bg-[#FFF1E0] px-4 py-6 transition-colors dark:bg-[#041817] sm:px-8 sm:py-8 lg:rounded-[2rem] lg:border lg:border-[#E8D8C3] lg:px-10 lg:py-9 lg:shadow-[0_20px_50px_rgba(0,0,0,0.25)] dark:lg:border-[#123B38]">
         <div className="mx-auto max-w-6xl">
-          <header className="mb-8">
-            <h1 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl">
-              {copy.title}
-            </h1>
-          </header>
+          {activeTab === "overview" && (
+            <header className="mb-8">
+              <h1 className="font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl">
+                {tabs.find((tab) => tab.id === activeTab)?.label ?? copy.title}
+              </h1>
+            </header>
+          )}
 
           <div
             id="admin-tab-panel"

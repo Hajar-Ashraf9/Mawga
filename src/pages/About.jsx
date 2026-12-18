@@ -1,7 +1,7 @@
 import { useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { FiAnchor, FiHeart, FiSun } from "react-icons/fi";
-import seafoodImg from "../assets/mawga-seafood.png";
+import seafoodImg from "../assets/mawga-terrace.png";
 import interiorImg from "../assets/gallery-interior.jpg";
 import { translations } from "../data/translations";
 import Reveal from "../components/Reveal";
@@ -50,20 +50,20 @@ export default function About() {
             </div>
           </Reveal>
 
-          <Reveal className="relative mx-auto w-full max-w-xl" delay={120}>
-            <div className="animate-fade-in overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-lg dark:border-[#123B38] dark:bg-[#041817]">
+          <Reveal className="mx-auto grid w-full max-w-xl gap-4 sm:grid-cols-5" delay={120}>
+            <div className="overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:col-span-3">
               <img
                 src={seafoodImg}
                 alt={aboutPage.imageAlt}
-                className="animate-image-zoom aspect-[16/10] w-full object-cover"
+                className="aspect-[4/3] h-full w-full object-cover sm:aspect-auto"
               />
             </div>
-            <div className="animate-soft-float absolute -bottom-6 -start-3 hidden w-36 overflow-hidden rounded-2xl border-4 border-[#FFF1E0] shadow-xl dark:border-[#072A28] sm:block">
+            <div className="overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:col-span-2">
               <img
                 src={interiorImg}
                 alt=""
                 loading="lazy"
-                className="aspect-square w-full object-cover"
+                className="aspect-[4/3] h-full w-full object-cover sm:aspect-auto"
               />
             </div>
           </Reveal>
@@ -83,9 +83,9 @@ export default function About() {
               return (
                 <div
                   key={item.id}
-                  className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-7"
+                  className="card-hover-lift rounded-3xl border border-[#E8D8C3] bg-white p-6 shadow-sm dark:border-[#123B38] dark:bg-[#072A28] sm:p-7"
                 >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
+                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FF8A65]/25 text-xl text-[#F2704F] dark:bg-[#FF8A65]/15 dark:text-[#FFAB91]">
                     <Icon aria-hidden="true" />
                   </div>
                   <h3 className="mt-4 font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">

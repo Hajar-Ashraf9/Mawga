@@ -1,5 +1,11 @@
 import { useMemo, useState } from "react";
 import { FiEdit2, FiList, FiPlus, FiTrash2 } from "react-icons/fi";
+import {
+  adminCard,
+  adminIconChipPeach,
+  adminTableHead,
+  adminTableWrap,
+} from "./adminStyles";
 
 export default function MenuTab({
   items,
@@ -33,15 +39,15 @@ export default function MenuTab({
   }, [items, search, categoryFilter]);
 
   return (
-    <section className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0] p-5 shadow-sm transition-colors dark:border-[#123B38] dark:bg-[#072A28] sm:p-8">
+    <section className={`${adminCard} p-5 sm:p-8`}>
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#FF8A65] text-xl text-[#073B3A] shadow-sm">
+          <span className={adminIconChipPeach}>
             <FiList aria-hidden="true" />
           </span>
-          <h2 className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+          <h1 className="font-heading text-3xl sm:text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
             {copy.menuTitle}
-          </h2>
+          </h1>
         </div>
         <button
           type="button"
@@ -92,8 +98,8 @@ export default function MenuTab({
           {copy.noDishesFound}
         </p>
       ) : (
-        <div className="mt-6 overflow-hidden rounded-xl border border-[#E8D8C3] dark:border-[#123B38]">
-          <div className="hidden grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] gap-4 border-b border-[#E8D8C3] bg-[#FFF8EE] px-5 py-3.5 text-xs font-bold text-[#5C7A76] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#B9D2CC] md:grid">
+        <div className={`mt-6 ${adminTableWrap}`}>
+          <div className={`hidden grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] gap-4 border-b border-[#E8D8C3] px-5 py-3.5 dark:border-[#123B38] md:grid ${adminTableHead}`}>
             <span>{copy.dishHeader}</span>
             <span>{copy.category}</span>
             <span>{copy.price}</span>
@@ -106,14 +112,14 @@ export default function MenuTab({
               return (
                 <li
                   key={item.id}
-                  className="grid gap-4 bg-[#FFF8EE]/60 px-5 py-4 transition-colors hover:bg-[#FFF1E0]/70 dark:bg-[#041817]/40 dark:hover:bg-[#072A28]/70 md:grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] md:items-center"
+                  className="grid gap-4 px-5 py-4 transition-colors hover:bg-[#FFF1E0]/70 dark:hover:bg-[#041817]/70 md:grid-cols-[minmax(220px,1fr)_120px_110px_150px_110px] md:items-center"
                 >
                   <div className="flex min-w-0 items-center gap-4">
                     {item.imageUrl ? (
                       <img
                         src={item.imageUrl}
                         alt={name}
-                        className="h-16 w-16 shrink-0 rounded-xl border border-[#E8D8C3] object-cover dark:border-[#123B38]"
+                        className="h-16 w-16 shrink-0 rounded-2xl border border-[#E8D8C3] object-cover dark:border-[#123B38]"
                       />
                     ) : (
                       <div className="h-16 w-16 shrink-0 rounded-xl border border-[#E8D8C3] bg-[#FFF1E0] dark:border-[#123B38] dark:bg-[#041817]" />

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
-import { FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
+import { FiClock, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
 import { translations } from "../data/translations";
 import {
   changeQuantity,
@@ -10,10 +10,17 @@ import {
   selectCartItems,
   selectCartTotal,
 } from "../store/cartSlice";
-import { createOrder, formatOrderNumber } from "../services/orderService";
+import {
+  calculateTotals,
+  createOrder,
+  formatOrderNumber,
+  getOrderBreakdown,
+} from "../services/orderService";
+import { DELIVERY_TIME_MAX, DELIVERY_TIME_MIN } from "../config/delivery";
 import { getMenuItems } from "../services/menuService";
 import Reveal from "../components/Reveal";
 import DishImage from "../components/DishImage";
+import OrderBreakdown from "../components/OrderBreakdown";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
@@ -23,6 +30,8 @@ export default function Cart() {
   const lang = useSelector((state) => state.language.lang);
   const items = useSelector(selectCartItems);
   const total = useSelector(selectCartTotal);
+  const itemsCount = items.reduce((count, item) => count + item.qty, 0);
+  const cartBreakdown = calculateTotals(total);
   const copy = translations[lang].cartPage;
   const visit = translations[lang].visit;
   const [checkout, setCheckout] = useState({
@@ -64,6 +73,14 @@ export default function Cart() {
 
   const formatPrice = (price) =>
     lang === "ar" ? `${price} ج.م` : `${price} EGP`;
+
+  const deliveryTimeText = `${DELIVERY_TIME_MIN}–${DELIVERY_TIME_MAX} ${copy.deliveryTimeUnit}`;
+  const breakdownLabels = {
+    itemsCount: copy.itemsCount,
+    subtotal: copy.subtotal,
+    deliveryFee: copy.deliveryFee,
+    total: copy.total,
+  };
 
   const updateCheckout = (event) => {
     setCheckout((current) => ({
@@ -155,7 +172,6 @@ export default function Cart() {
         address: checkout.address.trim(),
         notes: checkout.notes.trim(),
         items: orderItems,
-        total,
         status: "new",
         paymentMethod: checkout.paymentMethod,
         paymentReference:
@@ -190,6 +206,7 @@ export default function Cart() {
 
   const buildWhatsAppHref = () => {
     if (!completedOrder) return "";
+    const orderBreakdown = getOrderBreakdown(completedOrder);
     const itemLines = completedOrder.items.map(
       (item) => `• ${item.name} × ${item.qty} — ${formatPrice(item.price * item.qty)}`
     );
@@ -203,7 +220,10 @@ export default function Cart() {
       `${copy.whatsappItems}:`,
       ...itemLines,
       `${copy.whatsappNotes}: ${completedOrder.notes || "-"}`,
-      `${copy.whatsappTotal}: ${formatPrice(completedOrder.total)}`,
+      `${copy.subtotal}: ${formatPrice(orderBreakdown.subtotal)}`,
+      `${copy.deliveryFee}: ${formatPrice(orderBreakdown.deliveryFee)}`,
+      `${copy.whatsappTotal}: ${formatPrice(orderBreakdown.total)}`,
+      `${copy.deliveryTime}: ${deliveryTimeText}`,
       `${copy.paymentMethodTitle}: ${completedOrder.paymentMethod === "cash"
         ? copy.paymentCash
         : completedOrder.paymentMethod === "visa"
@@ -282,8 +302,17 @@ export default function Cart() {
                   ))}
                 </ul>
               )}
-              <p className="mt-4 font-heading text-xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
-                {copy.total}: {formatPrice(completedOrder.total)}
+              <OrderBreakdown
+                breakdown={getOrderBreakdown(completedOrder)}
+                labels={breakdownLabels}
+                formatPrice={formatPrice}
+                className="mt-4 text-start"
+              />
+              <p className="mt-3 inline-flex items-center justify-center gap-1.5 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                <FiClock aria-hidden="true" />
+                <span>
+                  {copy.deliveryTime}: {deliveryTimeText}
+                </span>
               </p>
               <p className="mt-2 text-sm font-bold text-[#5C7A76] dark:text-[#B9D2CC]">
                 {copy.orderNumberLabel}:{" "}
@@ -404,9 +433,20 @@ export default function Cart() {
                 >
                   {copy.clearCart}
                 </button>
-                <p className="font-heading text-2xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">
-                  {copy.total}: <span className="text-[#0F766E] dark:text-[#2DD4BF]">{formatPrice(total)}</span>
-                </p>
+                <div className="w-full rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#123B38] dark:bg-[#041817] sm:w-80">
+                  <OrderBreakdown
+                    breakdown={cartBreakdown}
+                    labels={breakdownLabels}
+                    formatPrice={formatPrice}
+                    itemsCount={itemsCount}
+                  />
+                  <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                    <FiClock aria-hidden="true" />
+                    <span>
+                      {copy.deliveryTime}: {deliveryTimeText}
+                    </span>
+                  </p>
+                </div>
               </div>
 
               <form
