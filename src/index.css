@@ -87,18 +87,6 @@
   animation: image-zoom 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.card-lift {
-  transition:
-    transform 300ms ease,
-    box-shadow 300ms ease,
-    border-color 300ms ease;
-}
-
-.card-lift:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 18px 45px rgba(7,59,58, 0.12);
-}
-
 @keyframes hero-rise {
   from {
     opacity: 0;
@@ -116,14 +104,58 @@
     transform: translate3d(0, 24px, 0) scale(0.8);
   }
   15% {
-    opacity: 0.32;
+    opacity: 0.55;
   }
   85% {
-    opacity: 0.18;
+    opacity: 0.3;
   }
   100% {
     opacity: 0;
     transform: translate3d(18px, -180px, 0) scale(1.15);
+  }
+}
+
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes hero-word-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-image-in {
+  from {
+    opacity: 0;
+    transform: translateX(44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes hero-image-in-rtl {
+  from {
+    opacity: 0;
+    transform: translateX(-44px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
   }
 }
 
@@ -137,19 +169,28 @@
 }
 
 .hero-enter-tag {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
+  animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 0ms both;
 }
 
 .hero-enter-title {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 60ms both;
+  animation: hero-title-in 1000ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
 }
 
-.hero-enter-text {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+.hero-word {
+  display: inline-block;
+  animation: hero-word-in 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .hero-enter-actions {
-  animation: hero-rise 250ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+  animation: hero-rise 800ms cubic-bezier(0.22, 1, 0.36, 1) 1000ms both;
+}
+
+.hero-image-enter {
+  animation: hero-image-in 1100ms cubic-bezier(0.22, 1, 0.36, 1) 250ms both;
+}
+
+[dir="rtl"] .hero-image-enter {
+  animation-name: hero-image-in-rtl;
 }
 
 .hero-bubble {
@@ -162,6 +203,10 @@
 
 .hero-bubble-slow {
   animation: bubble-rise 13s ease-in-out 5s infinite;
+}
+
+.hero-bubble-fast {
+  animation: bubble-rise 7s ease-in-out 1s infinite;
 }
 
 .hero-primary-shine {
@@ -203,6 +248,9 @@
   .hero-enter-title,
   .hero-enter-text,
   .hero-enter-actions,
+  .hero-word,
+  .hero-image-enter,
+  .hero-bubble-fast,
   .hero-bubble,
   .hero-bubble-delayed,
   .hero-bubble-slow {
@@ -387,5 +435,80 @@
 
   .nav-underline::after {
     transition: none;
+  }
+}
+
+/* Heading wipe-in: runs on load, or when its Reveal parent becomes visible */
+@keyframes heading-wipe {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heading-wipe-rtl {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+    clip-path: inset(0 0 0 100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.heading-reveal {
+  animation: heading-wipe 900ms cubic-bezier(0.22, 1, 0.36, 1) 120ms both;
+}
+
+[dir="rtl"] .heading-reveal {
+  animation-name: heading-wipe-rtl;
+}
+
+.reveal .heading-reveal {
+  animation-play-state: paused;
+}
+
+.reveal-visible .heading-reveal {
+  animation-play-state: running;
+}
+
+/* Gentle attention pulse for the main call-to-action */
+@keyframes cta-pulse {
+  0%,
+  72%,
+  100% {
+    transform: scale(1);
+  }
+  86% {
+    transform: scale(1.045);
+  }
+}
+
+.cta-pulse {
+  animation: cta-pulse 4s ease-in-out 1.5s infinite;
+}
+
+.cta-pulse:hover,
+.cta-pulse:focus-visible {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-reveal,
+  .cta-pulse {
+    animation: none;
+  }
+
+  .group:hover img {
+    transform: none;
   }
 }

@@ -21,7 +21,7 @@ export default function VisitUs() {
       aria-labelledby="visit-heading"
       className="bg-[#FFF8EE] py-16 transition-colors duration-300 dark:bg-[#041817] sm:py-24"
     >
-      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         <Reveal className="text-center">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {visit.eyebrow}
@@ -39,7 +39,7 @@ export default function VisitUs() {
 
         <div className="mt-12 grid gap-6 md:grid-cols-2">
           {/* Opening Hours */}
-          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-8">
+          <div className="rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-7">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
               <FiClock aria-hidden="true" />
             </div>
@@ -55,7 +55,7 @@ export default function VisitUs() {
           </div>
 
           {/* Location & Phone */}
-          <div className="rounded-2xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-8">
+          <div className="rounded-3xl border border-[#E8D8C3] bg-[#FFF1E0]/45 p-6 dark:border-[#123B38] dark:bg-[#072A28]/45 sm:p-7">
             <div className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#E8D8C3] bg-[#FFF8EE] text-xl text-[#0F766E] dark:border-[#123B38] dark:bg-[#041817] dark:text-[#2DD4BF]">
               <FiMapPin aria-hidden="true" />
             </div>

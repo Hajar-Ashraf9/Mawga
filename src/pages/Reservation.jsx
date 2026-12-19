@@ -214,7 +214,7 @@ export default function Reservation() {
           {confirmation ? (
             <Reveal
               as="section"
-              className="animate-fade-up card-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
+              className="animate-fade-up card-hover-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
             >
               <div role="status" aria-live="polite" className="text-center">
                 <FiCheckCircle
@@ -302,7 +302,7 @@ export default function Reservation() {
           ) : (
           <Reveal as="form"
             onSubmit={submitReservation}
-            className="animate-fade-up card-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
+            className="animate-fade-up card-hover-lift rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:p-8"
           >
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">

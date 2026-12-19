@@ -17,7 +17,7 @@ export default function Contact() {
     contact.mapQuery
   )}`;
   const cardClass =
-    "card-lift animate-fade-up flex h-full flex-col rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-start shadow-[0_12px_30px_rgba(15,118,110,0.08)] dark:border-[#123B38] dark:bg-[#041817] sm:p-7";
+    "card-hover-lift animate-fade-up flex h-full flex-col rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-6 text-start shadow-sm dark:border-[#123B38] dark:bg-[#041817] sm:p-7";
   const iconClass =
     "inline-flex h-11 w-11 items-center justify-center rounded-full bg-[#FF8A65]/25 text-xl text-[#F2704F] dark:bg-[#FF8A65]/15 dark:text-[#FFAB91]";
   const linkClass =
@@ -47,7 +47,7 @@ export default function Contact() {
       </section>
 
       <section className="border-y border-[#E8D8C3] bg-[#FFF8EE] py-14 transition-colors duration-300 dark:border-[#123B38] dark:bg-[#041817] sm:py-20">
-        <div className="mx-auto grid max-w-[1000px] gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
+        <div className="mx-auto grid max-w-5xl gap-5 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-4">
           <Reveal as="article" className={cardClass}>
             <span className={iconClass}><FiPhone aria-hidden="true" /></span>
             <h2 className="mt-4 font-heading text-xl font-bold text-[#073B3A] dark:text-[#FFF4E6]">{contact.callTitle}</h2>

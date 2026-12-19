@@ -51,7 +51,7 @@ export default function Home() {
             </p>
             <h2
               id="home-menu-heading"
-              className="mt-2 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl"
+              className="heading-reveal mt-2 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl"
             >
               {homeHighlight.title}
             </h2>
@@ -130,7 +130,7 @@ export default function Home() {
           </p>
           <h2
             id="home-booking-heading"
-            className="mt-2 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl"
+            className="heading-reveal mt-2 font-heading text-3xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-4xl"
           >
             {homeBooking.title}
           </h2>
@@ -140,7 +140,7 @@ export default function Home() {
           <div className="mt-8">
             <Link
               to="/reservation"
-              className={`btn-shine inline-block rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRingPage}`}
+              className={`btn-shine cta-pulse inline-block rounded-full bg-[#FF8A65] px-8 py-3.5 text-base font-bold text-[#073B3A] transition-colors hover:bg-[#0F766E] hover:text-[#FFFFFF] dark:bg-[#FF8A65] dark:text-[#073B3A] dark:hover:bg-[#0F766E] dark:hover:text-[#FFFFFF] ${focusRingPage}`}
             >
               {homeBooking.cta}
             </Link>

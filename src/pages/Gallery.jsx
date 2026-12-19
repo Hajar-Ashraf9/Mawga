@@ -97,7 +97,7 @@ export default function Gallery() {
               <Reveal as="figure"
                 key={item.id}
                 delay={(index % 3) * 90}
-                className="group overflow-hidden rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] transition-colors dark:border-[#123B38] dark:bg-[#041817]"
+                className="group overflow-hidden rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] transition-colors dark:border-[#123B38] dark:bg-[#041817]"
               >
                 <button
                   type="button"

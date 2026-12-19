@@ -53,7 +53,7 @@ export default function Menu() {
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {menuPage.eyebrow}
           </p>
-          <h1 className="mt-2 font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl">
+          <h1 className="heading-reveal mt-2 font-heading text-4xl font-bold text-[#073B3A] dark:text-[#FFF4E6] sm:text-5xl">
             {menuPage.title}
           </h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC] sm:text-lg">
@@ -118,7 +118,7 @@ export default function Menu() {
 
               return (
                 <Reveal key={category.id}>
-                  <h2 className="font-heading text-2xl font-bold text-[#0F766E] dark:text-[#2DD4BF] sm:text-3xl">
+                  <h2 className="heading-reveal font-heading text-2xl font-bold text-[#0F766E] dark:text-[#2DD4BF] sm:text-3xl">
                     {category.title}
                   </h2>
 
@@ -197,7 +197,7 @@ export default function Menu() {
       </section>
 
       {/* Bottom Booking Prompt */}
-      <section className="bg-[#FFF8EE] py-14 text-center transition-colors duration-300 dark:bg-[#041817] sm:py-16">
+      <section className="bg-[#FFF8EE] py-14 text-center transition-colors duration-300 dark:bg-[#041817] sm:py-20">
         <div className="mx-auto max-w-xl px-4 sm:px-6">
           <p className="text-base font-medium text-[#5C7A76] dark:text-[#B9D2CC] sm:text-lg">
             {menuPage.bookingPrompt}
