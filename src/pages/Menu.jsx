@@ -16,7 +16,7 @@ const servingNoteCategories = ["grills", "fried"];
 
 export default function Menu() {
   const lang = useSelector((state) => state.language.lang);
-  const { addDish, isInCart, toast } = useAddToCartToast();
+  const { addDish, isInCart, toast, toastAction } = useAddToCartToast();
   const { menu, menuPage } = translations[lang];
   const [activeCategory, setActiveCategory] = useState("all");
   const [menuItems, setMenuItems] = useState([]);
@@ -46,7 +46,7 @@ export default function Menu() {
 
   return (
     <>
-      <Toast toast={toast} />
+      <Toast toast={toast} action={toastAction} />
       {/* Page Header & Category Filter */}
       <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
@@ -151,7 +151,7 @@ export default function Menu() {
                           </div>
 
                           <div className="flex min-w-0 flex-1 flex-col p-5 text-center sm:p-6">
-                            <h3 className="font-heading text-xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                            <h3 className="font-heading text-xl font-semibold leading-relaxed text-[#0F766E] dark:text-[#2DD4BF]">
                               {dishName}
                             </h3>
                             <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">

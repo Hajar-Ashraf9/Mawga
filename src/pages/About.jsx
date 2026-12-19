@@ -22,7 +22,7 @@ export default function About() {
   return (
     <>
       {/* Page Header */}
-      <section className="bg-[#FFF8EE] pt-14 pb-12 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-16">
+      <section className="bg-[#FFF8EE] pt-14 pb-8 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-10">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
             {aboutPage.eyebrow}

@@ -416,7 +416,7 @@ export default function OrderTracking() {
   };
 
   return (
-    <section className="min-h-screen bg-[#FFF8EE] px-4 pb-16 pt-14 transition-colors duration-300 dark:bg-[#041817] sm:px-6 sm:pt-20">
+    <section className="bg-[#FFF8EE] px-4 pb-14 pt-14 transition-colors duration-300 dark:bg-[#041817] sm:px-6 sm:pb-20 sm:pt-20">
       <div className="mx-auto max-w-4xl">
         <header className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">

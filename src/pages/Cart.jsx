@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { FiClock, FiMinus, FiPlus, FiTrash2 } from "react-icons/fi";
@@ -21,6 +21,7 @@ import { getMenuItems } from "../services/menuService";
 import Reveal from "../components/Reveal";
 import DishImage from "../components/DishImage";
 import OrderBreakdown from "../components/OrderBreakdown";
+import Toast from "../components/admin/Toast";
 
 const focusRing =
   "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F766E] focus-visible:ring-offset-2 focus-visible:ring-offset-[#FFF8EE] dark:focus-visible:ring-[#2DD4BF] dark:focus-visible:ring-offset-[#041817]";
@@ -53,6 +54,62 @@ export default function Cart() {
   const [submitting, setSubmitting] = useState(false);
   const [completedOrder, setCompletedOrder] = useState(null);
   const [menuImagesById, setMenuImagesById] = useState(() => new Map());
+  const [toast, setToast] = useState("");
+  const [confirmingClear, setConfirmingClear] = useState(false);
+  const toastTimerRef = useRef(null);
+  const clearButtonRef = useRef(null);
+  const restoreClearFocusRef = useRef(false);
+  const [confirmingRemoveId, setConfirmingRemoveId] = useState(null);
+  const removeButtonsRef = useRef(new Map());
+  const restoreRemoveFocusIdRef = useRef(null);
+
+  useEffect(() => () => clearTimeout(toastTimerRef.current), []);
+
+  // Return focus to the clear button after the confirmation is cancelled.
+  useEffect(() => {
+    if (!confirmingClear && restoreClearFocusRef.current) {
+      restoreClearFocusRef.current = false;
+      clearButtonRef.current?.focus();
+    }
+  }, [confirmingClear]);
+
+  // Return focus to the dish's delete button after its confirmation is cancelled.
+  useEffect(() => {
+    const restoreId = restoreRemoveFocusIdRef.current;
+    if (confirmingRemoveId === null && restoreId !== null) {
+      restoreRemoveFocusIdRef.current = null;
+      removeButtonsRef.current.get(restoreId)?.focus();
+    }
+  }, [confirmingRemoveId]);
+
+  const cancelRemove = () => {
+    restoreRemoveFocusIdRef.current = confirmingRemoveId;
+    setConfirmingRemoveId(null);
+  };
+
+  const showToast = (message) => {
+    setToast(message);
+    clearTimeout(toastTimerRef.current);
+    toastTimerRef.current = setTimeout(() => setToast(""), 3000);
+  };
+
+  const removeItem = (item) => {
+    setConfirmingRemoveId(null);
+    dispatch(removeFromCart(item.id));
+    const name = lang === "ar" ? item.nameAr : item.nameEn;
+    showToast(`${name} — ${copy.removedFromCart}`);
+  };
+
+  const cancelClear = () => {
+    restoreClearFocusRef.current = true;
+    setConfirmingClear(false);
+  };
+
+  const confirmClear = () => {
+    dispatch(clearCart());
+    setConfirmingClear(false);
+    showToast(copy.cartCleared);
+  };
 
   useEffect(() => {
     let active = true;
@@ -246,6 +303,7 @@ export default function Cart() {
 
   return (
     <>
+      <Toast toast={toast} />
       <section className="bg-[#FFF8EE] pt-14 pb-10 transition-colors duration-300 dark:bg-[#041817] sm:pt-20 sm:pb-12">
         <Reveal className="mx-auto max-w-3xl px-4 text-center sm:px-6">
           <p className="text-sm font-bold tracking-wide text-[#0F766E] dark:text-[#2DD4BF]">
@@ -412,35 +470,125 @@ export default function Cart() {
                           </button>
                           <button
                             type="button"
-                            onClick={() => dispatch(removeFromCart(item.id))}
+                            ref={(node) => {
+                              if (node) removeButtonsRef.current.set(item.id, node);
+                              else removeButtonsRef.current.delete(item.id);
+                            }}
+                            onClick={() => setConfirmingRemoveId(item.id)}
                             aria-label={`${copy.remove} ${name}`}
+                            aria-expanded={confirmingRemoveId === item.id}
                             className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#5C7A76] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
                           >
                             <FiTrash2 aria-hidden="true" />
                           </button>
                         </div>
                       </div>
+                      {confirmingRemoveId === item.id && (
+                        <div
+                          role="group"
+                          aria-label={`${copy.removeConfirm} ${name}`}
+                          onKeyDown={(event) => {
+                            if (event.key === "Escape") cancelRemove();
+                          }}
+                          className="animate-fade-in mt-3 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#F2704F]/50 bg-[#FFF8EE] px-4 py-3 dark:border-[#FFAB91]/40 dark:bg-[#041817]"
+                        >
+                          <p className="flex items-center gap-2 text-sm font-bold text-[#073B3A] dark:text-[#FFF4E6]">
+                            <FiTrash2 aria-hidden="true" className="shrink-0 text-[#F2704F] dark:text-[#FFAB91]" />
+                            {copy.removeConfirm}
+                          </p>
+                          <div className="flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              onClick={() => removeItem(item)}
+                              className={`inline-flex min-h-11 items-center justify-center rounded-full bg-[#FF8A65] px-4 py-2 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#F2704F] dark:hover:bg-[#FFAB91] ${focusRing}`}
+                            >
+                              {copy.removeConfirmYes}
+                            </button>
+                            <button
+                              type="button"
+                              autoFocus
+                              onClick={cancelRemove}
+                              className={`inline-flex min-h-11 items-center justify-center rounded-full border border-[#E8D8C3] px-4 py-2 text-sm font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRing}`}
+                            >
+                              {copy.clearConfirmNo}
+                            </button>
+                          </div>
+                        </div>
+                      )}
                     </li>
                   );
                 })}
               </ul>
 
-              <div className="mt-8 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-                <button
-                  type="button"
-                  onClick={() => dispatch(clearCart())}
-                  className={`text-sm font-bold text-[#5C7A76] underline decoration-2 underline-offset-4 transition-colors hover:text-[#0F766E] dark:text-[#B9D2CC] dark:hover:text-[#2DD4BF] ${focusRing}`}
-                >
-                  {copy.clearCart}
-                </button>
-                <div className="w-full rounded-3xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#123B38] dark:bg-[#041817] sm:w-80">
+              <div className="mt-6 flex flex-col items-end gap-5">
+                {confirmingClear ? (
+                  <div
+                    role="group"
+                    aria-labelledby="clear-cart-title"
+                    onKeyDown={(event) => {
+                      if (event.key === "Escape") cancelClear();
+                    }}
+                    className="animate-fade-in w-full rounded-3xl border border-[#F2704F]/50 bg-[#FFF8EE] p-5 text-start shadow-sm dark:border-[#FFAB91]/40 dark:bg-[#041817] sm:max-w-xs"
+                  >
+                    <div className="flex items-start gap-3">
+                      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#FF8A65]/20 text-lg text-[#F2704F] dark:bg-[#FF8A65]/15 dark:text-[#FFAB91]">
+                        <FiTrash2 aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <p
+                          id="clear-cart-title"
+                          className="font-heading text-lg font-bold text-[#073B3A] dark:text-[#FFF4E6]"
+                        >
+                          {copy.clearConfirmTitle}
+                        </p>
+                        <p className="mt-1 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">
+                          {copy.clearConfirmText}
+                        </p>
+                      </div>
+                    </div>
+                    <div className="mt-4 flex flex-wrap gap-2">
+                      <button
+                        type="button"
+                        onClick={confirmClear}
+                        className={`inline-flex min-h-11 items-center justify-center rounded-full bg-[#FF8A65] px-5 py-2 text-sm font-bold text-[#073B3A] transition-colors hover:bg-[#F2704F] dark:hover:bg-[#FFAB91] ${focusRing}`}
+                      >
+                        {copy.clearConfirmYes}
+                      </button>
+                      <button
+                        type="button"
+                        autoFocus
+                        onClick={cancelClear}
+                        className={`inline-flex min-h-11 items-center justify-center rounded-full border border-[#E8D8C3] px-5 py-2 text-sm font-bold text-[#073B3A] transition-colors hover:border-[#0F766E] hover:text-[#0F766E] dark:border-[#123B38] dark:text-[#FFF4E6] dark:hover:border-[#2DD4BF] dark:hover:text-[#2DD4BF] ${focusRing}`}
+                      >
+                        {copy.clearConfirmNo}
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <button
+                    ref={clearButtonRef}
+                    type="button"
+                    onClick={() => setConfirmingClear(true)}
+                    className={`inline-flex min-h-11 items-center justify-center gap-2 rounded-full border border-[#E8D8C3] px-5 py-2 text-sm font-bold text-[#5C7A76] transition-colors hover:border-[#F2704F] hover:text-[#F2704F] dark:border-[#123B38] dark:text-[#B9D2CC] dark:hover:border-[#FFAB91] dark:hover:text-[#FFAB91] ${focusRing}`}
+                  >
+                    <FiTrash2 aria-hidden="true" />
+                    {copy.clearCart}
+                  </button>
+                )}
+                <div className="w-full rounded-2xl border border-[#E8D8C3] bg-[#FFF8EE] p-5 dark:border-[#123B38] dark:bg-[#041817] sm:p-7">
                   <OrderBreakdown
                     breakdown={cartBreakdown}
                     labels={breakdownLabels}
                     formatPrice={formatPrice}
                     itemsCount={itemsCount}
+                    large
                   />
-                  <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                  {cartBreakdown.hasBreakdown && (
+                    <p className="mt-2 text-end text-sm text-[#5C7A76] dark:text-[#B9D2CC]">
+                      {copy.includesDelivery} ({formatPrice(cartBreakdown.deliveryFee)})
+                    </p>
+                  )}
+                  <p className="mt-3 flex items-center gap-1.5 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                     <FiClock aria-hidden="true" />
                     <span>
                       {copy.deliveryTime}: {deliveryTimeText}

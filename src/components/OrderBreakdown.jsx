@@ -5,6 +5,7 @@ export default function OrderBreakdown({
   labels,
   formatPrice,
   itemsCount,
+  large = false,
   className = "",
 }) {
   const { subtotal, deliveryFee, total, hasBreakdown } = breakdown;
@@ -31,7 +32,7 @@ export default function OrderBreakdown({
           </div>
         </>
       )}
-      <div className="flex items-center justify-between gap-3 border-t border-[#E8D8C3] pt-3 font-heading text-xl font-bold text-[#073B3A] dark:border-[#123B38] dark:text-[#FFF4E6]">
+      <div className={`flex items-center justify-between gap-3 border-t border-[#E8D8C3] font-heading font-bold ${large ? "pt-4 text-2xl" : "pt-3 text-xl"} text-[#073B3A] dark:border-[#123B38] dark:text-[#FFF4E6]`}>
         <dt>{labels.total}</dt>
         <dd className="text-[#F2704F] dark:text-[#FFAB91]">{formatPrice(total)}</dd>
       </div>

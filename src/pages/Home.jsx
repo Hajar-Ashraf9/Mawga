@@ -18,7 +18,7 @@ const focusRingPage =
 
 export default function Home() {
   const lang = useSelector((state) => state.language.lang);
-  const { addDish, isInCart, toast } = useAddToCartToast();
+  const { addDish, isInCart, toast, toastAction } = useAddToCartToast();
   const { menu, homeHighlight, homeBooking } = translations[lang];
   const [highlightedDishes, setHighlightedDishes] = useState([]);
   const ArrowIcon = lang === "ar" ? FiArrowLeft : FiArrowRight;
@@ -37,7 +37,7 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Toast toast={toast} />
+      <Toast toast={toast} action={toastAction} />
 
       {/* Short Menu Highlight */}
       <section
@@ -80,7 +80,7 @@ export default function Home() {
                     />
                   </div>
                   <div className="flex min-w-0 flex-1 flex-col p-5 text-center sm:p-6">
-                    <h3 className="font-heading text-xl font-bold text-[#0F766E] dark:text-[#2DD4BF]">
+                    <h3 className="font-heading text-xl font-semibold leading-relaxed text-[#0F766E] dark:text-[#2DD4BF]">
                       {dishName}
                     </h3>
                     <p className="mt-2 flex-1 text-sm leading-relaxed text-[#5C7A76] dark:text-[#B9D2CC]">

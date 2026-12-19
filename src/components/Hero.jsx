@@ -43,8 +43,8 @@ export default function Hero() {
             {hero.title}
           </h1>
 
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-[#173F3E] dark:text-[#B9D2CC] sm:text-lg">
-            {hero.subtitle.split(" ").map((word, index) => (
+          <p className="mt-5 max-w-xl [text-wrap:pretty] text-base leading-relaxed text-[#173F3E] dark:text-[#B9D2CC] sm:text-lg">
+            {hero.subtitle.replace(/ (\S+)$/, "\u00A0$1").split(" ").map((word, index) => (
               <span key={`${word}-${index}`}>
                 <span
                   className="hero-word"

@@ -22,12 +22,17 @@ export default function useAddToCartToast() {
       const name = lang === "ar" ? dish.nameAr : dish.nameEn;
       setToast(`${name} — ${translations[lang].cartPage.addedToCart}`);
       clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(() => setToast(""), 2200);
+      timerRef.current = setTimeout(() => setToast(""), 3000);
     },
     [dispatch, lang, cartIds]
   );
 
   const isInCart = useCallback((id) => cartIds.has(id), [cartIds]);
 
-  return { addDish, isInCart, toast };
+  const toastAction = useMemo(
+    () => ({ to: "/cart", label: translations[lang].cartPage.viewCart }),
+    [lang]
+  );
+
+  return { addDish, isInCart, toast, toastAction };
 }
