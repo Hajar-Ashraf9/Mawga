@@ -52,11 +52,8 @@ const cartSlice = createSlice({
       const { id, qty } = action.payload;
       const item = state.items.find((cartItem) => cartItem.id === id);
       if (!item) return;
-      if (qty <= 0) {
-        state.items = state.items.filter((cartItem) => cartItem.id !== id);
-      } else {
-        item.qty = qty;
-      }
+      // Minimum is 1; removing a dish only happens through removeFromCart.
+      item.qty = Math.max(1, qty);
       saveCart(state.items);
     },
     clearCart: (state) => {

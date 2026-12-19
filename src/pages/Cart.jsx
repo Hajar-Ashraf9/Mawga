@@ -31,7 +31,7 @@ export default function Cart() {
   const lang = useSelector((state) => state.language.lang);
   const items = useSelector(selectCartItems);
   const total = useSelector(selectCartTotal);
-  const itemsCount = items.reduce((count, item) => count + item.qty, 0);
+  const itemsCount = items.length;
   const cartBreakdown = calculateTotals(total);
   const copy = translations[lang].cartPage;
   const visit = translations[lang].visit;
@@ -436,6 +436,14 @@ export default function Cart() {
                           <p className="mt-1 text-sm font-bold text-[#0F766E] dark:text-[#2DD4BF]">
                             {formatPrice(item.price)}
                           </p>
+                          {item.qty >= 2 && (
+                            <p
+                              dir="ltr"
+                              className={`mt-1 text-sm font-bold text-[#173F3E] dark:text-[#FFF4E6] ${lang === "ar" ? "text-right" : "text-left"}`}
+                            >
+                              {item.price} × {item.qty} = {formatPrice(item.price * item.qty)}
+                            </p>
+                          )}
                         </div>
 
                         <div
@@ -447,8 +455,9 @@ export default function Cart() {
                             onClick={() =>
                               dispatch(changeQuantity({ id: item.id, qty: item.qty - 1 }))
                             }
+                            disabled={item.qty <= 1}
                             aria-label={`${copy.decrease} ${name}`}
-                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] dark:border-[#123B38] dark:text-[#2DD4BF] ${focusRing}`}
+                            className={`inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#E8D8C3] text-[#0F766E] transition-colors hover:border-[#0F766E] disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#E8D8C3] dark:border-[#123B38] dark:text-[#2DD4BF] dark:disabled:hover:border-[#123B38] ${focusRing}`}
                           >
                             <FiMinus aria-hidden="true" />
                           </button>
